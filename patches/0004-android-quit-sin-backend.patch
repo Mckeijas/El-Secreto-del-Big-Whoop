@@ -1,0 +1,30 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Big Whoop <bigwhoop@localhost>
+Date: Fri, 4 Dec 2026 16:40:31 +0100
+Subject: [PATCH] ANDROID: Do not crash on quit when the backend was never
+ initialized
+
+Big Whoop: commands like --add return from scummvm_main() without calling
+initBackend(), so _mixerManager is null and OSystem_Android::quit()
+dereferenced it (SIGSEGV after 'scummvm_main exited with code 0').
+Seen on an AYN Odin 2 Portal.
+---
+ backends/platform/android/android.cpp | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/backends/platform/android/android.cpp b/backends/platform/android/android.cpp
+index eba6a5834a..07b83e4363 100644
+--- a/backends/platform/android/android.cpp
++++ b/backends/platform/android/android.cpp
+@@ -783,6 +783,11 @@ void OSystem_Android::quit() {
+ 
+ 	AndroidMixerManager *mixerManager = dynamic_cast<AndroidMixerManager *>(_mixerManager);
+ 
++	// Command-line commands such as --add exit before initBackend(): there is
++	// no mixer and no timer thread to stop.
++	if (!mixerManager)
++		return;
++
+ 	mixerManager->signalQuit();
+ 	_timer_thread_exit = true;
+ 

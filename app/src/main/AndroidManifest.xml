@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:tools="http://schemas.android.com/tools">
+
+	<!-- Acceso a todos los archivos (Android 11+): ScummVM y la ruleta leen la carpeta de juegos
+	     con rutas normales. App personal, sin Play Store, así que no hay que justificarlo. -->
+	<uses-permission
+		android:name="android.permission.MANAGE_EXTERNAL_STORAGE"
+		tools:ignore="ScopedStorage" />
+
+
+	<!-- Las actividades y permisos de ScummVM vienen del módulo scummvm-glue. -->
+	<application
+		android:allowBackup="true"
+		android:appCategory="game"
+		android:enableOnBackInvokedCallback="@bool/enableOnBackInvokedCallback"
+		android:icon="@mipmap/ic_launcher"
+		android:roundIcon="@mipmap/ic_launcher"
+		android:isGame="true"
+		android:label="@string/nombre_app"
+		android:requestLegacyExternalStorage="true">
+
+		<activity
+			android:name=".MainActivity"
+			android:configChanges="orientation|keyboard|keyboardHidden|navigation|screenSize|smallestScreenSize|screenLayout"
+			android:exported="true"
+			android:theme="@android:style/Theme.Material.NoActionBar">
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LAUNCHER" />
+			</intent-filter>
+		</activity>
+
+		<!-- Panel de la segunda pantalla (D-005). Va en su propia tarea para poder abrirse en otro
+		     display; no sale en recientes y no se abre desde fuera. -->
+		<activity
+			android:name=".PanelActivity"
+			android:configChanges="orientation|keyboard|keyboardHidden|navigation|screenSize|smallestScreenSize|screenLayout|density"
+			android:excludeFromRecents="true"
+			android:exported="false"
+			android:launchMode="singleInstance"
+			android:resizeableActivity="true"
+			android:taskAffinity="${applicationId}.panel"
+			android:theme="@android:style/Theme.Material.NoActionBar" />
+
+		<!-- Invisible: se abre y se cierra al momento para devolver el foco del mando a la pantalla
+		     principal después de abrir el panel en la segunda (D-021). -->
+		<activity
+			android:name=".FocoActivity"
+			android:excludeFromRecents="true"
+			android:exported="false"
+			android:noHistory="true"
+			android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+		<!-- Guardar y cargar desde el panel de la segunda pantalla (D-021): va en el proceso de
+		     ScummVM para poder llamar al motor, como el menú de pausa. Solo lo usa la propia app. -->
+		<receiver
+			android:name=".ReceptorOrdenes"
+			android:exported="false"
+			android:process=":scummvm" />
+
+		<!-- Menú de pausa propio (D-008, parche 0006): lo abre ScummVMActivity al pulsar Start.
+		     Va en el proceso de ScummVM para poder llamarle directamente, en su propia tarea
+		     (si no, saldría la ruleta debajo) y transparente, para ver el juego detrás. -->
+		<activity
+			android:name=".PausaActivity"
+			android:configChanges="orientation|keyboard|keyboardHidden|navigation|screenSize|smallestScreenSize|screenLayout|density"
+			android:excludeFromRecents="true"
+			android:exported="false"
+			android:launchMode="singleTask"
+			android:noHistory="true"
+			android:process=":scummvm"
+			android:taskAffinity="${applicationId}.pausa"
+			android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen">
+			<intent-filter>
+				<action android:name="org.scummvm.scummvm.action.LAUNCHER_MENU" />
+				<category android:name="android.intent.category.DEFAULT" />
+			</intent-filter>
+		</activity>
+	</application>
+
+</manifest>

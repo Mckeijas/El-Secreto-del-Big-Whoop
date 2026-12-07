@@ -1,0 +1,69 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Big Whoop <bigwhoop@localhost>
+Date: Sun, 6 Dec 2026 23:04:09 +0100
+Subject: [PATCH] ANDROID: Big Whoop gamepad layer: the D-pad can move the
+ mouse
+
+Big Whoop (D-033): engines bind the D-pad in their own keymaps (SCUMM
+and SCI walk with it, others use it as arrow keys), and a game keymap
+wins over the global virtual mouse. On a handheld without an analog
+stick (Retroid Pocket Classic) the cursor could not be moved at all.
+
+New key of the gamepad layer: bw_mando_cruceta=raton. The D-pad is
+then sent as the global VMOUSEUP/DOWN/LEFT/RIGHT actions before any
+keymap sees it, in every engine. Without the key (profile "original",
+used by Escape from Monkey Island) the D-pad is left to ScummVM.
+
+To test: Leisure Suit Larry or Monkey Island with the Classic profile:
+the D-pad moves the cursor over the whole screen; L1 slows it down.
+---
+ backends/platform/android/events.cpp | 22 +++++++++++++++++++++-
+ 1 file changed, 21 insertions(+), 1 deletion(-)
+
+diff --git a/backends/platform/android/events.cpp b/backends/platform/android/events.cpp
+index 18b88f2414..e9ea02fc6f 100644
+--- a/backends/platform/android/events.cpp
++++ b/backends/platform/android/events.cpp
+@@ -113,7 +113,11 @@ enum {
+ //   bw_mando_<button>=<action>  button: a b x y l1 r1 l2 r2 select l3 r3
+ //   action: clic_izq clic_der clic_medio esc punto espacio intro f5 rueda_arriba rueda_abajo
+ //           cursor_lento nada   (no key: the button is left to ScummVM)
+-// Start, Guide, the D-pad and the sticks are not touched (menu and cursor, as before).
++//   bw_mando_cruceta=raton  the D-pad moves the mouse in every game (D-033). Engines bind the
++//           D-pad in their own keymaps (to walk, or as arrow keys), and those win over the global
++//           virtual mouse, so without a stick (Retroid Pocket Classic) there was no way to move the
++//           cursor. Without the key the D-pad is left to ScummVM (Escape from Monkey Island).
++// Start, Guide and the sticks are not touched (menu and cursor, as before).
+ enum {
+ 	kBigWhoopButtonL2 = 100,
+ 	kBigWhoopButtonR2 = 101
+@@ -143,6 +147,10 @@ static const char *bigWhoopPadKey(int button) {
+ 	case Common::JOYSTICK_BUTTON_BACK: return "bw_mando_select";
+ 	case Common::JOYSTICK_BUTTON_LEFT_STICK: return "bw_mando_l3";
+ 	case Common::JOYSTICK_BUTTON_RIGHT_STICK: return "bw_mando_r3";
++	case Common::JOYSTICK_BUTTON_DPAD_UP:
++	case Common::JOYSTICK_BUTTON_DPAD_DOWN:
++	case Common::JOYSTICK_BUTTON_DPAD_LEFT:
++	case Common::JOYSTICK_BUTTON_DPAD_RIGHT: return "bw_mando_cruceta";
+ 	default: return nullptr;
+ 	}
+ }
+@@ -214,6 +222,18 @@ static BigWhoopPadResult bigWhoopTranslatePad(Common::Event &event, const Common
+ 		if (!down)
+ 			return kBigWhoopPadSwallow;
+ 		out.type = action == "rueda_arriba" ? Common::EVENT_WHEELUP : Common::EVENT_WHEELDOWN;
++	} else if (action == "raton") {
++		// The events of the global VMOUSEUP/DOWN/LEFT/RIGHT actions (VirtualMouse::kCustomActionVirtualAxis*,
++		// private there): full speed while held, L1 (cursor_lento) slows it down.
++		out.type = Common::EVENT_CUSTOM_BACKEND_ACTION_AXIS;
++		switch (button) {
++		case Common::JOYSTICK_BUTTON_DPAD_UP:    out.customType = 10000; break;
++		case Common::JOYSTICK_BUTTON_DPAD_DOWN:  out.customType = 10001; break;
++		case Common::JOYSTICK_BUTTON_DPAD_LEFT:  out.customType = 10002; break;
++		case Common::JOYSTICK_BUTTON_DPAD_RIGHT: out.customType = 10003; break;
++		default: return kBigWhoopPadSwallow;
++		}
++		out.joystick.position = down ? Common::JOYAXIS_MAX : 0;
+ 	} else if (action == "cursor_lento") {
+ 		// Same event the global VMOUSESLOW action sends: the virtual mouse watches for it.
+ 		out.type = Common::EVENT_CUSTOM_BACKEND_ACTION_AXIS;

@@ -1,0 +1,12 @@
+# Credenciales de DESARROLLADOR de ScreenScraper para Big Whoop (D-020).
+# Cópialo como screenscraper.properties (en esta misma carpeta), rellénalo y compila.
+# screenscraper.properties nunca va a git. Sin él, la APK no puede pedir vídeos.
+#
+# Cómo conseguirlas: en el foro de screenscraper.fr, pide acceso a la API para un programa
+# gratuito (Big Whoop, launcher de ScummVM para Android, sin ánimo de lucro). Te darán un devid y
+# un devpassword. softname es el nombre del programa tal como lo registres.
+#
+# Tu cuenta de usuario de ScreenScraper NO va aquí: se escribe en la app (Ajustes, X → Vídeos).
+devid=
+devpassword=
+softname=BigWhoop

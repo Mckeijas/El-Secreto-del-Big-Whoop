@@ -1,0 +1,32 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Big Whoop <bigwhoop@localhost>
+Date: Fri, 4 Dec 2026 15:50:32 +0100
+Subject: [PATCH] BASE: Accept a target name in --game, as documented for
+ --list-saves
+
+Big Whoop: the help text says --list-saves takes --game=TARGET, but
+processSettings() rejected any --game value that is not a game id, so
+targets such as 'indy3-fm' or 'toltecs-es' failed with 'Unrecognized game'.
+listSaves() already handles targets; only the early check is relaxed.
+---
+ base/commandLine.cpp | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/base/commandLine.cpp b/base/commandLine.cpp
+index 4fc59d7ede..4af180bcb9 100644
+--- a/base/commandLine.cpp
++++ b/base/commandLine.cpp
+@@ -2043,11 +2043,11 @@ bool processSettings(Common::String &command, Common::StringMap &settings, Commo
+ 
+ #ifndef DISABLE_COMMAND_LINE
+ 
+-	// Check the --game argument refers to a known game id.
++	// Check the --game argument refers to a known game id or to a target.
+ 	QualifiedGameDescriptor gameOption;
+ 	if (settings.contains("game")) {
+ 		gameOption = findGameMatchingName(settings["game"]);
+-		if (gameOption.gameId.empty()) {
++		if (gameOption.gameId.empty() && !ConfMan.hasGameDomain(settings["game"])) {
+ 			usage("Unrecognized game '%s'. Use the --list-games command for a list of accepted values.\n", settings["game"].c_str());
+ 		}
+ 	}

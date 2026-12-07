@@ -1,0 +1,59 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Big Whoop <bigwhoop@localhost>
+Date: Thu, 3 Dec 2026 00:43:22 +0100
+Subject: [PATCH] ANDROID: Keep the text output of command-line commands in a
+ file
+
+Big Whoop: --list-saves, --add and --detect print their results to stdout,
+which Android discards. Redirect stdout to <ScummVM data dir>/command-output.txt
+while such a command runs, so the external launcher can read the save list and
+the detection summary. Normal game runs are not affected.
+---
+ backends/platform/android/jni-android.cpp | 27 ++++++++++++++++++++++-
+ 1 file changed, 26 insertions(+), 1 deletion(-)
+
+diff --git a/backends/platform/android/jni-android.cpp b/backends/platform/android/jni-android.cpp
+index 6378c82d0b..5f52a848bb 100644
+--- a/backends/platform/android/jni-android.cpp
++++ b/backends/platform/android/jni-android.cpp
+@@ -37,6 +37,9 @@
+ // for the Android port
+ #define FORBIDDEN_SYMBOL_EXCEPTION_printf
+ 
++// Allow redirecting stdout to a file for command-line commands (see JNI::main)
++#define FORBIDDEN_SYMBOL_EXCEPTION_stdout
++
+ #include <android/bitmap.h>
+ 
+ #include "backends/platform/android/android.h"
+@@ -934,7 +937,29 @@ jint JNI::main(JNIEnv *env, jobject self, jobjectArray args) {
+ 
+ 	LOGI("Entering scummvm_main with %d args", argc);
+ 
+-	res = scummvm_main(argc, argv);
++	{
++		// When run as a command (--list-saves, --add, --detect...) the text output
++		// goes to stdout, which Android discards. Keep it in
++		// <ScummVM data dir>/command-output.txt so an external launcher can read it.
++		// (In its own block so the goto cleanup above does not jump over it.)
++		bool stdoutRedirected = false;
++		for (int i = 1; i < nargs; ++i) {
++			if (argv[i] && (strncmp(argv[i], "--list-saves", 12) == 0 ||
++			                strncmp(argv[i], "--add", 5) == 0 ||
++			                strncmp(argv[i], "--detect", 8) == 0)) {
++				Common::String outPath = getScummVMBasePath() + "/command-output.txt";
++				stdoutRedirected = freopen(outPath.c_str(), "w", stdout) != nullptr;
++				break;
++			}
++		}
++
++		res = scummvm_main(argc, argv);
++
++		if (stdoutRedirected) {
++			fflush(stdout);
++			freopen("/dev/null", "w", stdout);
++		}
++	}
+ 
+ 	LOGI("scummvm_main exited with code %d", res);
+ 

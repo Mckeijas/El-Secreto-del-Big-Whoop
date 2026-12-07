@@ -1,0 +1,41 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Big Whoop <bigwhoop@localhost>
+Date: Fri, 4 Dec 2026 17:26:57 +0100
+Subject: [PATCH] ENGINES: ANDROID: No splash logo or orange window background
+
+Big Whoop: games are started from the launcher's own front-end, so the
+orange ScummVM logo (engines/engine.cpp) and the orange window background
+showed on every game start. Both are replaced by black / nothing.
+---
+ dists/android/res/values/colors.xml | 2 +-
+ engines/engine.cpp                  | 4 +++-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/dists/android/res/values/colors.xml b/dists/android/res/values/colors.xml
+index a147d5be92..334c6b93c6 100644
+--- a/dists/android/res/values/colors.xml
++++ b/dists/android/res/values/colors.xml
+@@ -10,7 +10,7 @@
+ 	<!--   a secondary color for controls like checkboxes and text fields -->
+ 	<!-- <color name="colorAccent">#FFCC5500</color> -->
+ 
+-    <color name="colorBackground">#FFCC6600</color>
++    <color name="colorBackground">#FF000000</color>
+ 	<!-- <color name="blurb">#FF000000</color> -->
+ </resources>
+ 
+diff --git a/engines/engine.cpp b/engines/engine.cpp
+index 7b918fe474..f16a356435 100644
+--- a/engines/engine.cpp
++++ b/engines/engine.cpp
+@@ -287,7 +287,9 @@ void initCommonGFX(bool is3D) {
+ 
+ // Please leave the splash screen in working order for your releases, even if they're commercial.
+ // This is a proper and good way to show your appreciation for our hard work over these years.
+-bool splash = false;
++// Big Whoop: the launcher opens games directly from its own front-end, so the
++// logo would show on every game start. ScummVM is credited in the launcher.
++bool splash = true;
+ 
+ #include "logo_data.h"
+ 

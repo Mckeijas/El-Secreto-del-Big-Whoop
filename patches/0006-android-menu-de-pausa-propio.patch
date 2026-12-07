@@ -1,0 +1,240 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Big Whoop <bigwhoop@localhost>
+Date: Fri, 4 Dec 2026 17:44:22 +0100
+Subject: [PATCH] ANDROID: Let an external launcher replace the Global Main
+ Menu
+
+Big Whoop: when the game was started with the MENU_TITLE extra, the Start
+button opens the launcher's own pause menu (ACTION_LAUNCHER_MENU) instead of
+the GMM. That menu runs in the ScummVM process and calls
+ScummVMActivity.launcherMenuAction(): save, load and options run on the
+main thread from pollEvent(), like the GMM does; quit sends EVENT_QUIT.
+Without a launcher menu the GMM opens as before.
+---
+ backends/platform/android/events.cpp          | 46 +++++++++-
+ .../org/scummvm/scummvm/ScummVMActivity.java  | 83 +++++++++++++++++++
+ .../org/scummvm/scummvm/ScummVMEvents.java    | 16 ++++
+ 3 files changed, 144 insertions(+), 1 deletion(-)
+
+diff --git a/backends/platform/android/events.cpp b/backends/platform/android/events.cpp
+index b6d6414c0c..50f2f7c398 100644
+--- a/backends/platform/android/events.cpp
++++ b/backends/platform/android/events.cpp
+@@ -42,6 +42,10 @@
+ #include "backends/graphics/android/android-graphics.h"
+ #include "backends/platform/android/jni-android.h"
+ 
++#include "engines/dialogs.h"
++#include "engines/engine.h"
++#include "gui/gui-manager.h"
++
+ // floating point. use sparingly
+ template<class T>
+ static inline T scalef(T in, float numerator, float denominator) {
+@@ -89,9 +93,39 @@ enum {
+ 	JE_MOUSE_WHEEL_DOWN = 23,
+ 	JE_TV_REMOTE = 24,
+ 	JE_QUIT = 0x1000,
+-	JE_MENU = 0x1001
++	JE_MENU = 0x1001,
++	JE_LAUNCHER_MENU = 0x1100
+ };
+ 
++// Big Whoop: action asked for by the launcher's pause menu (ScummVMActivity.MENU_ACTION_*).
++// It is set from the Java thread and run on the main thread, in pollEvent(), the same way
++// EVENT_MAINMENU opens the Global Main Menu from inside the event loop.
++static volatile int s_launcherMenuAction = 0;
++
++static void launcherMenuAction(int action) {
++	if (!g_engine || g_engine->isPaused() || g_gui.isActive())
++		return;
++
++	switch (action) {
++	case 1:
++		g_engine->saveGameDialog();
++		break;
++	case 2:
++		g_engine->loadGameDialog();
++		break;
++	case 3: {
++		GUI::ConfigDialog dialog;
++		dialog.runModal();
++		g_system->applyBackendSettings();
++		g_engine->applyGameSettings();
++		g_engine->syncSoundSettings();
++		break;
++	}
++	default:
++		break;
++	}
++}
++
+ // meta modifier
+ enum {
+ 	AMETA_CTRL_MASK  = AMETA_CTRL_ON  | AMETA_CTRL_LEFT_ON  | AMETA_CTRL_RIGHT_ON,
+@@ -1449,6 +1483,10 @@ void OSystem_Android::pushEvent(int type, int arg1, int arg2, int arg3,
+ 		pushEvent(ev0);
+ 		break;
+ 
++	case JE_LAUNCHER_MENU:
++		s_launcherMenuAction = arg1;
++		break;
++
+ 	default:
+ 		LOGE("unknown jevent type: %d", type);
+ 		break;
+@@ -1483,6 +1521,12 @@ bool OSystem_Android::pollEvent(Common::Event &event) {
+ 			sem_wait(&JNI::pause_sem);
+ 			LOGD("main thread woke up");
+ 		}
++
++		if (s_launcherMenuAction != 0) {
++			int menuAction = s_launcherMenuAction;
++			s_launcherMenuAction = 0;
++			launcherMenuAction(menuAction);
++		}
+ 	}
+ 
+ 	_event_queue_lock->lock();
+diff --git a/backends/platform/android/org/scummvm/scummvm/ScummVMActivity.java b/backends/platform/android/org/scummvm/scummvm/ScummVMActivity.java
+index b31647582b..9c3f034fdb 100644
+--- a/backends/platform/android/org/scummvm/scummvm/ScummVMActivity.java
++++ b/backends/platform/android/org/scummvm/scummvm/ScummVMActivity.java
+@@ -1248,6 +1248,7 @@ public class ScummVMActivity extends Activity {
+ 		}
+ 
+ 		_events = new ScummVMEvents(this, _scummvm, mouseHelper);
++		_current = this;
+ 
+ 		setupTouchModeBtn(_events.getTouchMode());
+ 
+@@ -1321,6 +1322,84 @@ public class ScummVMActivity extends Activity {
+ 		};
+ 	}
+ 
++	/**
++	 * Big Whoop: when the intent that started the game carries this extra (the game title), the
++	 * Start button opens the external launcher's own pause menu (an activity of this package that
++	 * answers ACTION_LAUNCHER_MENU) instead of ScummVM's Global Main Menu.
++	 */
++	public static final String EXTRA_MENU_TITLE = "org.scummvm.scummvm.extra.MENU_TITLE";
++	public static final String ACTION_LAUNCHER_MENU = "org.scummvm.scummvm.action.LAUNCHER_MENU";
++
++	/** What the launcher's menu can ask for (see launcherMenuAction() in events.cpp). */
++	public static final int MENU_ACTION_SAVE = 1;
++	public static final int MENU_ACTION_LOAD = 2;
++	public static final int MENU_ACTION_OPTIONS = 3;
++	public static final int MENU_ACTION_QUIT = 4;
++
++	private static ScummVMActivity _current;
++	private int _launcherMenuFound = 0; // 0 = not checked yet, 1 = found, -1 = none
++
++	/**
++	 * True when this package has a launcher menu and a game is running: the intent carries
++	 * EXTRA_MENU_TITLE, or its command line ends with a game target (not with an option).
++	 */
++	boolean hasLauncherMenu() {
++		if (_launcherMenuFound == 0) {
++			Intent menu = new Intent(ACTION_LAUNCHER_MENU);
++			menu.setPackage(getPackageName());
++			_launcherMenuFound = getPackageManager().queryIntentActivities(menu, 0).isEmpty() ? -1 : 1;
++		}
++		if (_launcherMenuFound < 0) {
++			return false;
++		}
++		Intent intent = getIntent();
++		if (intent == null) {
++			return false;
++		}
++		if (intent.hasExtra(EXTRA_MENU_TITLE)) {
++			return true;
++		}
++		String[] args = argsFromIntent(intent);
++		return args != null && args.length > 1 && !args[args.length - 1].startsWith("-");
++	}
++
++	void openLauncherMenu() {
++		Intent menu = new Intent(ACTION_LAUNCHER_MENU);
++		menu.setPackage(getPackageName());
++		menu.putExtra(EXTRA_MENU_TITLE, getIntent().getStringExtra(EXTRA_MENU_TITLE));
++		menu.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
++		try {
++			Bundle options = null;
++			if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
++				// Same screen as the game (dual-screen devices)
++				options = android.app.ActivityOptions.makeBasic()
++					.setLaunchDisplayId(getWindowManager().getDefaultDisplay().getDisplayId())
++					.toBundle();
++			}
++			startActivity(menu, options);
++		} catch (android.content.ActivityNotFoundException ex) {
++			Log.w(ScummVM.LOG_TAG, "No launcher menu, opening the Global Main Menu", ex);
++			_scummvm.pushEvent(ScummVMEvents.JE_MENU, 0, 0, 0, 0, 0, 0);
++		}
++	}
++
++	/**
++	 * Called by the launcher's menu, which runs in this same process. The game is paused while
++	 * the menu is shown; the action runs when it closes. Returns false if no game is running.
++	 */
++	public static boolean launcherMenuAction(int action) {
++		ScummVMActivity activity = _current;
++		if (activity == null || activity._scummvm == null || activity._events == null) {
++			return false;
++		}
++		if (action == MENU_ACTION_QUIT) {
++			activity._events.sendQuitEvent();
++		} else {
++			activity._scummvm.pushEvent(ScummVMEvents.JE_LAUNCHER_MENU, action, 0, 0, 0, 0, 0);
++		}
++		return true;
++	}
++
+ 	@Override
+ 	protected void onNewIntent(Intent intent) {
+ //		Log.d(ScummVM.LOG_TAG, "onNewIntent: " + intent.getData());
+@@ -1426,6 +1505,10 @@ public class ScummVMActivity extends Activity {
+ 
+ 		super.onDestroy();
+ 
++		if (_current == this) {
++			_current = null;
++		}
++
+ 		SAFFSTree.setIOBusyListener(null);
+ 
+ 		if (isScreenKeyboardShown()) {
+diff --git a/backends/platform/android/org/scummvm/scummvm/ScummVMEvents.java b/backends/platform/android/org/scummvm/scummvm/ScummVMEvents.java
+index d304d1ac51..c692e8a530 100644
+--- a/backends/platform/android/org/scummvm/scummvm/ScummVMEvents.java
++++ b/backends/platform/android/org/scummvm/scummvm/ScummVMEvents.java
+@@ -75,6 +75,7 @@ public class ScummVMEvents implements
+ 	public static final int JE_TV_REMOTE = 24;
+ 	public static final int JE_QUIT = 0x1000;
+ 	public static final int JE_MENU = 0x1001;
++	public static final int JE_LAUNCHER_MENU = 0x1100;
+ 
+ 	public static final int JACTION_DOWN = 0;
+ 	public static final int JACTION_MOVE = 1;
+@@ -420,6 +421,21 @@ public class ScummVMEvents implements
+ 			return false;
+ 		}
+ 
++		// Big Whoop: Start (or Menu, which some handhelds send for Start) opens the launcher's
++		// pause menu instead of the Global Main Menu
++		if (keyCode == KeyEvent.KEYCODE_BUTTON_START || keyCode == KeyEvent.KEYCODE_MENU) {
++			boolean launcherMenu = _activity.hasLauncherMenu();
++			if (action == KeyEvent.ACTION_UP) {
++				android.util.Log.i(ScummVM.LOG_TAG, "Big Whoop: key " + keyCode + " launcherMenu=" + launcherMenu);
++			}
++			if (launcherMenu) {
++				if (action == KeyEvent.ACTION_UP && e.getRepeatCount() == 0) {
++					_activity.openLauncherMenu();
++				}
++				return true;
++			}
++		}
++
+ 		if (keyCode == KeyEvent.KEYCODE_BACK) {
+ 			if (_mouseHelper != null) {
+ 				if (MouseHelper.isMouse(e)) {

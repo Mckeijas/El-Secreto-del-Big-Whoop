@@ -1,0 +1,32 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Big Whoop <bigwhoop@localhost>
+Date: Sun, 6 Dec 2026 19:16:47 +0100
+Subject: [PATCH] ANDROID: Never show the on-screen menu icon
+
+Big Whoop (D-029): inside a game the top right corner showed the
+ScummVM menu icon. The launcher has its own pause menu (Start), so the
+icon is never shown now. The input mode icon (touch/mouse) stays, and
+onscreen_control=false still hides everything.
+
+To test: start any game: no menu icon in the top right corner; Start
+opens the Big Whoop pause menu.
+---
+ backends/platform/android/android.cpp | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/backends/platform/android/android.cpp b/backends/platform/android/android.cpp
+index 07b83e4363..11579e789a 100644
+--- a/backends/platform/android/android.cpp
++++ b/backends/platform/android/android.cpp
+@@ -525,8 +525,9 @@ void OSystem_Android::updateOnScreenControls() {
+ 	int enableMask = SHOW_ON_SCREEN_ALL;
+ 	if (!ConfMan.getBool("onscreen_control")) {
+ 		enableMask = SHOW_ON_SCREEN_NONE;
+-	} else if (!_engineRunning) {
+-		// Don't show the menu icon if the engine is not running
++	} else {
++		// Big Whoop (D-029): never show the menu icon. In a game, Start opens the launcher's own
++		// pause menu; the ScummVM global menu is not offered. The input mode icon stays.
+ 		enableMask &= ~SHOW_ON_SCREEN_MENU;
+ 	}
+ 	JNI::showOnScreenControls(enableMask);

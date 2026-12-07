@@ -1,0 +1,92 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Big Whoop <bigwhoop@localhost>
+Date: Sun, 6 Dec 2026 19:03:02 +0100
+Subject: [PATCH] ANDROID: Send a hat-axis D-pad as D-pad buttons too
+
+Big Whoop (D-028): many gamepads (Xbox style, and the Odin 2's
+built-in one) report the D-pad as a hat axis (ABS_HAT0X/Y), never as
+D-pad buttons. ScummVM's keymaps bind "JOY_UP", "JOY_DOWN"... which
+are buttons: the global virtual mouse, the GUI, and engines such as
+Escape from Monkey Island, which has no mouse at all and is played
+with the arrows. With those gamepads the D-pad did nothing.
+
+Now every change of the hat also sends D-pad button down/up events
+(threshold: a third of the axis). The hat axis event is still sent.
+
+To test: Escape from Monkey Island on an Odin 2: the D-pad walks
+Guybrush and moves through the menus.
+---
+ backends/platform/android/android.h  |  2 ++
+ backends/platform/android/events.cpp | 33 ++++++++++++++++++++++++++++
+ 2 files changed, 35 insertions(+)
+
+diff --git a/backends/platform/android/android.h b/backends/platform/android/android.h
+index 6f6f319f55..4625866ece 100644
+--- a/backends/platform/android/android.h
++++ b/backends/platform/android/android.h
+@@ -217,6 +217,8 @@ public:
+ 	void setPause(bool pause);
+ 
+ 	void pushEvent(int type, int arg1, int arg2, int arg3, int arg4, int arg5, int arg6);
++	// Big Whoop: a D-pad sent as a hat axis also becomes D-pad buttons (events.cpp)
++	void bigWhoopHatAsDpad(int hatAxis, const Common::Event &axisEvent);
+ 	void pushEvent(const Common::Event &event);
+ 	void pushEvent(const Common::Event &event1, const Common::Event &event2);
+ 	void pushDelayedTouchMouseBtnEvents();
+diff --git a/backends/platform/android/events.cpp b/backends/platform/android/events.cpp
+index 865ccb95ee..18b88f2414 100644
+--- a/backends/platform/android/events.cpp
++++ b/backends/platform/android/events.cpp
+@@ -804,6 +804,37 @@ static const Common::KeyCode jkeymap[] = {
+ 	Common::KEYCODE_PASTE // AKEYCODE_PASTE
+ };
+ 
++// Big Whoop (D-028): many gamepads (Xbox style, the Odin 2's built-in one) send the D-pad as a hat
++// axis, not as D-pad buttons. ScummVM's keymaps (the global virtual mouse, the GUI, and engines like
++// Escape from Monkey Island) bind "JOY_UP"... which are buttons, so that D-pad did nothing. Here
++// each hat change also becomes D-pad button presses and releases. The axis event is still sent.
++static int bigWhoopHatState[2] = { 0, 0 };
++
++void OSystem_Android::bigWhoopHatAsDpad(int hatAxis, const Common::Event &axisEvent) {
++	static const Common::JoystickButton buttons[2][2] = {
++		{ Common::JOYSTICK_BUTTON_DPAD_LEFT, Common::JOYSTICK_BUTTON_DPAD_RIGHT },
++		{ Common::JOYSTICK_BUTTON_DPAD_UP,   Common::JOYSTICK_BUTTON_DPAD_DOWN }
++	};
++	const int32 position = axisEvent.joystick.position;
++	const int now = position > Common::JOYAXIS_MAX / 3 ? 1 : (position < -Common::JOYAXIS_MAX / 3 ? -1 : 0);
++	int &before = bigWhoopHatState[hatAxis];
++	if (now == before)
++		return;
++
++	Common::Event button = axisEvent;
++	if (before != 0) {
++		button.type = Common::EVENT_JOYBUTTON_UP;
++		button.joystick.button = buttons[hatAxis][before > 0 ? 1 : 0];
++		pushEvent(button);
++	}
++	if (now != 0) {
++		button.type = Common::EVENT_JOYBUTTON_DOWN;
++		button.joystick.button = buttons[hatAxis][now > 0 ? 1 : 0];
++		pushEvent(button);
++	}
++	before = now;
++}
++
+ void OSystem_Android::pushEvent(int type, int arg1, int arg2, int arg3,
+                                           int arg4, int arg5, int arg6) {
+ 	Common::Event ev0;
+@@ -1797,12 +1828,14 @@ void OSystem_Android::pushEvent(int type, int arg1, int arg2, int arg3,
+ 				ev0.joystick.axis = Common::JOYSTICK_AXIS_HAT_X;
+ 				ev0.joystick.position = CLIP<int32>(arg2, Common::JOYAXIS_MIN, Common::JOYAXIS_MAX);
+ 				pushEvent(ev0);
++				bigWhoopHatAsDpad(0, ev0);
+ 				break;
+ 
+ 			case JE_JOY_AXIS_HAT_Y_bf:
+ 				ev0.joystick.axis = Common::JOYSTICK_AXIS_HAT_Y;
+ 				ev0.joystick.position = CLIP<int32>(arg2, Common::JOYAXIS_MIN, Common::JOYAXIS_MAX);
+ 				pushEvent(ev0);
++				bigWhoopHatAsDpad(1, ev0);
+ 				break;
+ 
+ 			case JE_JOY_AXIS_Z_bf:

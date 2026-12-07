@@ -1,0 +1,84 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Big Whoop <bigwhoop@localhost>
+Date: Sat, 5 Dec 2026 21:07:11 +0100
+Subject: [PATCH] GOB: Fascination: choose "F1 Demo / F2 Game" with a click
+
+Big Whoop (D-017): the CD version of Fascination starts on a screen
+that only listens to the keyboard, "F1 Demo" and "F2 Game" (INTRO.TOT).
+On a handheld there is no keyboard, so while INTRO.TOT runs a left
+click (a tap, or the gamepad button that clicks) on the top half of
+the screen presses F1, and on the bottom half F2. Nothing changes in
+any other screen or game.
+
+To test: Fascination CD, at the first screen: tap "F2 Game", the game
+starts; tap "F1 Demo", the demo plays.
+---
+ engines/gob/util.cpp | 26 ++++++++++++++++++++++++++
+ engines/gob/util.h   |  4 ++++
+ 2 files changed, 30 insertions(+)
+
+diff --git a/engines/gob/util.cpp b/engines/gob/util.cpp
+index 4282bc50b9..85a98832fe 100644
+--- a/engines/gob/util.cpp
++++ b/engines/gob/util.cpp
+@@ -95,6 +95,30 @@ void Util::initInput() {
+ 	_keyBufferHead = _keyBufferTail = 0;
+ }
+ 
++// Big Whoop (D-017): the CD version of Fascination starts on a screen that only listens to the
++// keyboard: "F1 Demo" (top half) and "F2 Game" (bottom half), in INTRO.TOT. A handheld has no
++// keyboard, so a click (a tap, or the gamepad's click) on either half presses that key.
++void Util::fascinationIntroChoice(const Common::Event &mouse, bool down) {
++	if (_vm->getGameType() != kGameTypeFascination || !_vm->isCurrentTot("INTRO.TOT"))
++		return;
++
++	Common::Event key;
++	key.type = down ? Common::EVENT_KEYDOWN : Common::EVENT_KEYUP;
++	if (down) {
++		// The screen is 320x200: "F1 Demo" is above the middle, "F2 Game" below it
++		const bool top = mouse.mouse.y < 100;
++		_fascinationIntroKey = top ? Common::KeyState(Common::KEYCODE_F1, Common::ASCII_F1)
++		                           : Common::KeyState(Common::KEYCODE_F2, Common::ASCII_F2);
++		key.kbd = _fascinationIntroKey;
++		keyDown(key);
++		addKeyToBuffer(key.kbd);
++	} else if (_fascinationIntroKey.keycode != Common::KEYCODE_INVALID) {
++		key.kbd = _fascinationIntroKey;
++		keyUp(key);
++		_fascinationIntroKey = Common::KeyState();
++	}
++}
++
+ void Util::processInput(bool scroll) {
+ 	Common::Event event;
+ 	Common::EventManager *eventMan = g_system->getEventManager();
+@@ -113,12 +137,14 @@ void Util::processInput(bool scroll) {
+ 			break;
+ 		case Common::EVENT_LBUTTONDOWN:
+ 			_mouseButtons = (MouseButtons) (((uint32) _mouseButtons) | ((uint32) kMouseButtonsLeft));
++			fascinationIntroChoice(event, true);
+ 			break;
+ 		case Common::EVENT_RBUTTONDOWN:
+ 			_mouseButtons = (MouseButtons) (((uint32) _mouseButtons) | ((uint32) kMouseButtonsRight));
+ 			break;
+ 		case Common::EVENT_LBUTTONUP:
+ 			_mouseButtons = (MouseButtons) (((uint32) _mouseButtons) & ~((uint32) kMouseButtonsLeft));
++			fascinationIntroChoice(event, false);
+ 			break;
+ 		case Common::EVENT_RBUTTONUP:
+ 			_mouseButtons = (MouseButtons) (((uint32) _mouseButtons) & ~((uint32) kMouseButtonsRight));
+diff --git a/engines/gob/util.h b/engines/gob/util.h
+index c24755229b..3130368f92 100644
+--- a/engines/gob/util.h
++++ b/engines/gob/util.h
+@@ -181,6 +181,10 @@ protected:
+ 	void checkJoystick();
+ 
+ 	void keyDown(const Common::Event &event);
++
++	// Big Whoop: Fascination's "F1 Demo / F2 Game" screen by touch (util.cpp)
++	Common::KeyState _fascinationIntroKey;
++	void fascinationIntroChoice(const Common::Event &mouse, bool down);
+ 	void keyUp(const Common::Event &event);
+ };
+ 

@@ -1,0 +1,2110 @@
+<?xml version='1.0' encoding='utf-8'?>
+<gameList>
+	<game>
+		<path>./0sistema.scummvm</path>
+		<name>0-Presentación ScummVM</name>
+		<desc>Lanzado en 2001, ScummVM es una colección de motores de juegos de aventura de apuntar y hacer clic. Originalmente diseñado para jugar solo juegos de aventura de LucasArts que usan el sistema SCUMM (VM significa máquina virtual), ahora es compatible con otros motores como el de Sierra On-Line de las serie King's Quest y Leisure Suit Larry, Adventure Soft con su serie Simon the Sorcerer y las de Humongous con sus excelentes juegos para niños Freddi Fish y Pajama Sam. Finalmente, también ofrece soporte para traducciones no oficiales de los juegos.</desc>
+		<map>./other/map/0sistema.pdf</map>
+		<manual>./other/manual/0sistema.pdf</manual>
+		<news>./other/news/0sistema.pdf</news>
+		<titleshot>./other/titleshot/0sistema.png</titleshot>
+		<fanart>./other/fanart/0sistema.png</fanart>
+		<thumbnail_>./other/thumbnail/0sistema.png</thumbnail_>
+		<image>./snaps/0sistema.png</image>
+		<video>./snaps/0sistema.mp4</video>
+		<marquee>./marquees/0sistema.png</marquee>
+		<releasedate>20010101T000000</releasedate>
+		<developer>The ScummVM Project</developer>
+		<publisher>The ScummVM Project</publisher>
+		<genre>Motor de juego</genre>
+		<lang>en</lang>
+	</game>
+	<game>
+		<path>./Leisure_Suit_Larry_3/lsl3-amiga.svm</path>
+		<fanart>./other/fanart/Leisure_Suit_Larry_3/lsl3-amiga.png</fanart>
+		<manual>./other/manual/Leisure_Suit_Larry_3/lsl3-amiga.pdf</manual>
+		<map>./other/map/Leisure_Suit_Larry_3/lsl3-amiga.pdf</map>
+		<news>./other/news/Leisure_Suit_Larry_3/lsl3-amiga.pdf</news>
+		<thumbnail_>./other/thumbnail/Leisure_Suit_Larry_3/lsl3-amiga.png</thumbnail_>
+		<titleshot>./other/titleshot/Leisure_Suit_Larry_3/lsl3-amiga.png</titleshot>
+		<name>Leisure Suit Larry 3</name>
+	</game>
+	<game>
+		<path>./Broken_Sword_1/sword1.scummvm</path>
+		<fanart>./other/fanart/Broken_Sword_1/sword1.png</fanart>
+		<manual>./other/manual/Broken_Sword_1/sword1.pdf</manual>
+		<map>./other/map/Broken_Sword_1/sword1.pdf</map>
+		<news>./other/news/Broken_Sword_1/sword1.pdf</news>
+		<thumbnail_>./other/thumbnail/Broken_Sword_1/sword1.png</thumbnail_>
+		<titleshot>./other/titleshot/Broken_Sword_1/sword1.png</titleshot>
+		<name>Broken Sword I: The Shadow of the Templars</name>
+		<desc>El turista norteamericano George Stobbart ve cómo sus vacaciones en París son interrumpidas en la explosión de un café. Junto a la periodista francesa Nicole Collard viajara a puntos de todo el globo como Irlanda, España o Marib con el objetivo de desvelar una conspiración para dominar el mundo relacionada con los templarios.</desc>
+		<image>./snaps/sword1.jpg</image>
+		<video>./snaps/sword1.mp4</video>
+		<marquee>./marquees/sword1-marquee.png</marquee>
+		<releasedate>19961014T000000</releasedate>
+		<developer>Revolution Software</developer>
+		<publisher>Virgin</publisher>
+		<genre>Aventura</genre>
+		<lang>en</lang>
+	</game>
+	<game>
+		<path>./sq2.scummvm.zip</path>
+		<name>Space Quest II: Vohaul's Revenge</name>
+		<lang>en</lang>
+		<desc>Roger Wilco, el conserje espacial que salvó Xenon, es secuestrado por Sludge Vohaul, el villano detrás de los Sarien, que quiere invadir Xenon con vendedores de seguros clonados. Roger escapa en el planeta Labion y tiene que llegar al asteroide de Vohaul para detenerlo. Humor de ciencia ficción de los Two Guys from Andromeda.</desc>
+		<releasedate>19870101T000000</releasedate>
+		<developer>Sierra On-Line</developer>
+		<publisher>Sierra On-Line</publisher>
+		<genre>Aventura gráfica</genre>
+	</game>
+	<game>
+		<path>./sq2.scummvm</path>
+		<name>sq2</name>
+		<lang>en</lang>
+	</game>
+	<game>
+		<path>./_Guias para pasarte un juego/Conquests of the Longbow - The Legend of Robin Hood - Patch.7z</path>
+		<name>Conquests of the Longbow - The Legend of Robin Hood - Patch</name>
+		<lang>en</lang>
+	</game>
+	<game>
+		<path>./_Guias para pasarte un juego/Leisure Suit Larry 1 - claves.rar</path>
+		<name>Leisure Suit Larry 1 - claves</name>
+		<lang>en</lang>
+	</game>
+	<game>
+		<path>./_Guias para pasarte un juego/Lost in Time - claves.rar</path>
+		<name>Lost in Time - claves</name>
+		<lang>en</lang>
+	</game>
+	<game>
+		<path>./Maniac_Mansion_2/tentacle.scummvm</path>
+		<name>Day of the Tentacle</name>
+		<lang>en</lang>
+		<desc>Secuela de Maniac Mansion. El Tentáculo Púrpura bebe residuos tóxicos, le salen brazos y decide conquistar el mundo. Bernard, Hoagie y Laverne viajan en el tiempo en los Chron-O-Johns del Dr. Fred para impedirlo, pero acaban repartidos entre el pasado, el presente y el futuro, y tienen que ayudarse pasándose objetos entre épocas.</desc>
+		<releasedate>19930101T000000</releasedate>
+		<developer>LucasArts</developer>
+		<publisher>LucasArts</publisher>
+		<genre>Aventura gráfica</genre>
+	</game>
+	<game>
+		<path>./_Guias para pasarte un juego.7z</path>
+		<name>_Guias para pasarte un juego</name>
+		<lang>en</lang>
+	</game>
+	<game>
+		<path>./Maniac_Mansion_2/___tentacle-es.scummvm</path>
+		<name>___tentacle-es</name>
+		<lang>en</lang>
+	</game>
+	<game>
+		<path>./Indiana_Jones_and_the_Fate_of_Atlantis/atlantis-fm.scummvm</path>
+		<name>atlantis-fm</name>
+		<lang>en</lang>
+	</game>
+	<game>
+		<path>./_Maniac_Mansion_2/tentacle.scummvm</path>
+		<name>tentacle</name>
+		<lang>en</lang>
+	</game>
+	<game>
+		<path>./Gobliiins_1.zip</path>
+		<name>Gobliiins_1</name>
+		<lang>en</lang>
+	</game>
+	<game>
+		<path>./Grim Fandango/grim.scummvm</path>
+		<name>Grim Fandango [ESP]</name>
+		<desc>El juego sigue a Manny Calavera, un parca del Departamento de la Muerte en la Tierra de los Muertos. Aprende que el sistema para el que trabaja es corrupto, después de que una mujer que llevó una gran vida, Mercedes (Meche) Colomar, no llega directamente al séptimo nivel de la otra vida, la tierra del descanso eterno. Manny debe hacer un viaje de cuatro años para descubrir quién está detrás de la corrupción, encontrar a Meche y ganarse un lugar en la tierra del descanso eterno.</desc>
+		<emulator>libretro</emulator>
+		<core>scummvm_nuevo</core>
+		<image>./snaps/grim.jpg</image>
+		<video>./snaps/grim-video.mp4</video>
+		<marquee>./marquees/grim-marquee.png</marquee>
+		<thumbnail>./images/grim-thumb.png</thumbnail>
+		<rating>0.9</rating>
+		<releasedate>19980101T000000</releasedate>
+		<developer>LucasArts</developer>
+		<publisher>LucasArts</publisher>
+		<players>1</players>
+		<md5>0d7a0182b5297ae66d9f4b62d5bff957</md5>
+		<lang>es</lang>
+	</game>
+	<game>
+		<path>./King's Quest I - Quest for the Crown SCI (DOS Spanish)/kq1sci.scummvm</path>
+		<name>King's Quest I: Quest for the Crown</name>
+		<lang>en</lang>
+		<desc>Nueva versión con gráficos mejorados del primer King's Quest. El rey Edward de Daventry encarga al caballero Graham recuperar los tres tesoros perdidos del reino: un espejo mágico, un escudo y un cofre que nunca se vacía. Si lo consigue, será el próximo rey.</desc>
+		<releasedate>19900101T000000</releasedate>
+		<developer>Sierra On-Line</developer>
+		<publisher>Sierra On-Line</publisher>
+		<genre>Aventura gráfica</genre>
+	</game>
+	<game>
+		<path>./Leisure_Suit_Larry_3 - copia/lsl3-amiga.scummvm</path>
+		<name>lsl3-amiga</name>
+		<lang>en</lang>
+	</game>
+	<game>
+		<path>./Space_Quest_1 - copia/sq1-amiga.scummvm</path>
+		<name>sq1-amiga</name>
+		<lang>en</lang>
+	</game>
+	<game>
+		<path>./The_Legend_of_Kyrandia_3/kyra3.scummvm</path>
+		<name>The Legend of Kyrandia 3 - Malcolm's Revenge</name>
+		<desc>Gracias a un afortunado incidente que libera de su prisión mágica a nuestro bufón favorito, Malcolm regresa al mundo de los vivos con la intención de vengarse de Kallak y Marko, así como de demostrar su inocencia en el asesinato del antiguo y muerto rey.</desc>
+		<image>./snaps/kyra3.jpg</image>
+		<video>./snaps/kyra3.mp4</video>
+		<marquee>./marquees/kyra3-marquee.png</marquee>
+		<fanart>./other/fanart/The_Legend_of_Kyrandia_3/kyra3.png</fanart>
+		<titleshot>./other/titleshot/The_Legend_of_Kyrandia_3/kyra3.png</titleshot>
+		<manual>./other/manual/The_Legend_of_Kyrandia_3/kyra3.pdf</manual>
+		<map>./other/map/The_Legend_of_Kyrandia_3/kyra3.pdf</map>
+		<releasedate>19940101T000000</releasedate>
+		<developer>Westwood Studios, Inc.</developer>
+		<genre>Aventura</genre>
+		<lang>en</lang>
+		<news>./other/news/The_Legend_of_Kyrandia_3/kyra3.pdf</news>
+		<thumbnail_>./other/thumbnail/The_Legend_of_Kyrandia_3/kyra3.png</thumbnail_>
+	</game>
+	<game>
+		<path>./The_7th_Guest/The 7th Guest CD DOS.scummvm</path>
+		<name>The 7th Guest CD DOS</name>
+		<lang>en</lang>
+	</game>
+	<game>
+		<path>./The_7th_Guest/T7G_v1_Full.zip</path>
+		<name>T7G_v1_Full</name>
+		<lang>en</lang>
+	</game>
+	<game>
+		<path>./Indiana_Jones_and_the_Fate_of_Atlantis/_Indiana_Jones_and_the_Fate_of_Atlantis.zip</path>
+		<name>_Indiana_Jones_and_the_Fate_of_Atlantis</name>
+		<lang>en</lang>
+	</game>
+	<game>
+		<path>./_Amazon_Guardians_of_Eden/amazon-cd.scummvm</path>
+		<name>amazon-cd</name>
+		<lang>en</lang>
+	</game>
+	<game>
+		<path>./3_Skulls_of_the_Toltecs/toltecs-es.scummvm</path>
+		<name>3 Skulls of the Toltecs</name>
+		<image>./snaps/toltecs.png</image>
+		<video>./snaps/toltecs.mp4</video>
+		<marquee>./marquees/toltecs-es-marquee.png</marquee>
+		<fanart>./other/fanart/3_Skulls_of_the_Toltecs/toltecs-es.png</fanart>
+		<titleshot>./other/titleshot/3_Skulls_of_the_Toltecs/toltecs-es.png</titleshot>
+		<manual>./other/manual/3_Skulls_of_the_Toltecs/toltecs-es.pdf</manual>
+		<map>./other/map/3_Skulls_of_the_Toltecs/toltecs-es.pdf</map>
+		<rating>0</rating>
+		<releasedate>19960101T000000</releasedate>
+		<genre>Aventura gráfica</genre>
+		<lang>es</lang>
+		<news>./other/news/3_Skulls_of_the_Toltecs/toltecs-es.pdf</news>
+		<thumbnail_>./other/thumbnail/3_Skulls_of_the_Toltecs/toltecs-es.png</thumbnail_>
+		<desc>Aventura del oeste creada en España por Revistronic. El torpe Fenimore Fillmore llega a un pueblo del Lejano Oeste y se ve metido en la búsqueda de las tres calaveras de oro de los toltecas, un tesoro que también persiguen bandidos, soldados y algún que otro listillo. Humor, dibujos animados y muchos personajes estrafalarios.</desc>
+		<developer>Revistronic</developer>
+		<publisher>Warner Interactive</publisher>
+	</game>
+	<game>
+		<path>./Bargon_Attack/bargon-es.scummvm</path>
+		<name>Bargon Attack</name>
+		<image>./snaps/bargon.png</image>
+		<video>./snaps/bargon.mp4</video>
+		<marquee>./marquees/bargon-es-marquee.png</marquee>
+		<fanart>./other/fanart/Bargon_Attack/bargon-es.png</fanart>
+		<titleshot>./other/titleshot/Bargon_Attack/bargon-es.png</titleshot>
+		<manual>./other/manual/Bargon_Attack/bargon-es.pdf</manual>
+		<map>./other/map/Bargon_Attack/bargon-es.pdf</map>
+		<rating>0</rating>
+		<releasedate>19920101T000000</releasedate>
+		<genre>Aventura gráfica</genre>
+		<lang>es</lang>
+		<news>./other/news/Bargon_Attack/bargon-es.pdf</news>
+		<thumbnail_>./other/thumbnail/Bargon_Attack/bargon-es.png</thumbnail_>
+		<desc>Aventura de humor de Coktel Vision. Los Bargon, unos extraterrestres de aspecto ridículo, invaden París y el protagonista, un joven aficionado a los videojuegos, descubre que la clave para detenerlos está en un juego de ordenador. Le toca recorrer la ciudad ocupada para acabar con la invasión.</desc>
+		<developer>Coktel Vision</developer>
+		<publisher>Coktel Vision</publisher>
+	</game>
+	<game>
+		<path>./Beneath_Steel_Sky/sky.scummvm</path>
+		<name>Beneath A Steel Sky</name>
+		<desc>En Beneath a Steel Sky se narra la historia de un joven llamado Robert, que es el único superviviente de un accidente de helicóptero. Robert es adoptado por un grupo local de aborígenes australianos, que le enseñan las habilidades que necesita para sobrevivir en este nuevo duro entorno; el protagonista pasa a llamarse Robert Foster por el descubrimiento de una lata vacía de cerveza dorada de Foster's Lager, una cerveza australiana, que se encuentra cerca del lugar del accidente. Con los años, Foster se entera de la ingeniería y la tecnología y construye un robot llamado Joey. La personalidad de Joey se almacena en un pequeño circuito impreso, que puede ser fácilmente insertado y retirado en distintos tipos de cuerpos de robot. Esto le permite cambiar de cuerpo cuando la situación lo requiere.</desc>
+		<image>./snaps/sky.png</image>
+		<video>./snaps/sky.mp4</video>
+		<marquee>./marquees/sky-marquee.png</marquee>
+		<fanart>./other/fanart/Beneath_Steel_Sky/sky.png</fanart>
+		<titleshot>./other/titleshot/Beneath_Steel_Sky/sky.png</titleshot>
+		<manual>./other/manual/Beneath_Steel_Sky/sky.pdf</manual>
+		<map>./other/map/Beneath_Steel_Sky/sky.pdf</map>
+		<rating>0</rating>
+		<releasedate>19940301T000000</releasedate>
+		<developer>Revolution Software</developer>
+		<publisher>Virgin</publisher>
+		<genre>Aventura</genre>
+		<lang>es</lang>
+		<news>./other/news/Beneath_Steel_Sky/sky.pdf</news>
+		<thumbnail_>./other/thumbnail/Beneath_Steel_Sky/sky.png</thumbnail_>
+	</game>
+	<game>
+		<path>./Blade_Runner/bladerunner-win-es.scummvm</path>
+		<name>Blade Runner</name>
+		<desc>Blade Runner es un juego de aventuras de "point &amp; click" de 1997 desarrollado por Westwood Studios y publicado por Virgin Interactive para Microsoft Windows. El juego no es una adaptación directa de la película Blade Runner (1982) de Ridley Scott, sino que en cambio cuenta una historia original, que sucede paralela a la trama de la película, ocasionalmente cruzándose con ella.</desc>
+		<emulator>libretro</emulator>
+		<core>scummvm_nuevo</core>
+		<image>./snaps/bladerunner-win-es.jpg</image>
+		<video>./snaps/bladerunner-win-es.mp4</video>
+		<marquee>./marquees/bladerunner-win-es-marquee.png</marquee>
+		<fanart>./other/fanart/Blade_Runner/bladerunner-win-es.png</fanart>
+		<titleshot>./other/titleshot/Blade_Runner/bladerunner-win-es.png</titleshot>
+		<manual>./other/manual/Blade_Runner/bladerunner-win-es.pdf</manual>
+		<map>./other/map/Blade_Runner/bladerunner-win-es.pdf</map>
+		<rating>0</rating>
+		<releasedate>19971031T000000</releasedate>
+		<developer>Westwood Studios</developer>
+		<publisher>Virgin</publisher>
+		<genre>Aventura gráfica</genre>
+		<lang>es</lang>
+		<news>./other/news/Blade_Runner/bladerunner-win-es.pdf</news>
+		<thumbnail_>./other/thumbnail/Blade_Runner/bladerunner-win-es.png</thumbnail_>
+	</game>
+	<game>
+		<path>./Broken Sword - La Leyenda de los Templarios (CD Spanish)/sword.scummvm</path>
+		<name>Broken Sword I: La Leyenda de los Templarios [ES]</name>
+		<desc>El turista norteamericano George Stobbart ve cómo sus vacaciones en París son interrumpidas en la explosión de un café. Junto a la periodista francesa Nicole Collard viajara a puntos de todo el globo como Irlanda, España o Marib con el objetivo de desvelar una conspiración para dominar el mundo relacionada con los templarios.</desc>
+		<image>./snaps/sword1.jpg</image>
+		<video>./snaps/sword1.mp4</video>
+		<marquee>./marquees/sword1-marquee.png</marquee>
+		<fanart>./other/fanart/Broken_Sword_1/sword1.png</fanart>
+		<titleshot>./other/titleshot/Broken_Sword_1/sword1.png</titleshot>
+		<manual>./other/manual/Broken_Sword_1/sword1.pdf</manual>
+		<map>./other/map/Broken_Sword_1/sword1.pdf</map>
+		<rating>0</rating>
+		<releasedate>19961014T000000</releasedate>
+		<developer>Revolution Software</developer>
+		<publisher>Virgin</publisher>
+		<genre>Aventura</genre>
+		<lang>es</lang>
+		<news>./other/news/Broken_Sword_1/sword1.pdf</news>
+		<thumbnail_>./other/thumbnail/Broken_Sword_1/sword1.png</thumbnail_>
+	</game>
+	<game>
+		<path>./Broken_Sword_2/sword2.scummvm</path>
+		<name>Broken Sword II: The Smoking Mirror</name>
+		<desc>George vuelve a París tras pasar unos meses en EEUU cuidando de su padre enfermo, para encontrarse con que Nico tiene planes inmediatos para él. No habrá romántico recibimiento, sino que irán a ver al profesor Oubier, famoso arqueólogo, para pedirle su opinión sobre una extraña piedra maya que Nico había encontrado mientras elaboraba un reportaje. Sin embargo, alguien tiende una trampa a nuestros héroes, Nico es secuestrada y el bueno de George tendrá que involucrarse en una nueva aventura para frenar una conspiración en torno a tres piedras mayas, un eclipse de Sol y el malvado dios Tezcatlipoca.</desc>
+		<image>./snaps/sword2.jpg</image>
+		<video>./snaps/sword2.mp4</video>
+		<marquee>./marquees/sword2-marquee.png</marquee>
+		<fanart>./other/fanart/Broken_Sword_2/sword2.png</fanart>
+		<titleshot>./other/titleshot/Broken_Sword_2/sword2.png</titleshot>
+		<manual>./other/manual/Broken_Sword_2/sword2.pdf</manual>
+		<map>./other/map/Broken_Sword_2/sword2.pdf</map>
+		<rating>0</rating>
+		<releasedate>19970101T000000</releasedate>
+		<developer>Revolution Software Ltd.</developer>
+		<genre>Aventura</genre>
+		<lang>es</lang>
+		<news>./other/news/Broken_Sword_2/sword2.pdf</news>
+		<thumbnail_>./other/thumbnail/Broken_Sword_2/sword2.png</thumbnail_>
+	</game>
+	<game>
+		<path>./Castle_of_Dr_Brain/castlebrain-es.scummvm</path>
+		<name>Castle of Doctor Brain</name>
+		<desc>Castillo del D.R Brain es uno de los juegos mas interesantes y originales del genero. Tu misión en el juego es escapar del castillo del Dr. Brain. Para hacerlo, tendrás que resolver una serie de puzzles y acertijos. Comienzas con problemas sencillos de memoria y de matemáticas, pero mientras vayas progresando encontrarás verdaderos acertijos destrozamentes. Los acertijos son tan originales y variados que sentirás las ganas de resolver uno para ver que esconde el siguiente. Hay gran cantidad de puzzles, pero probablemente lamentaras que no haya más cuando llegues al final.</desc>
+		<image>./snaps/castlebrain-es.png</image>
+		<video>./snaps/castlebrain-es.mp4</video>
+		<marquee>./marquees/castlebrain-es-marquee.png</marquee>
+		<fanart>./other/fanart/Castle_of_Dr_Brain/castlebrain-es.png</fanart>
+		<titleshot>./other/titleshot/Castle_of_Dr_Brain/castlebrain-es.png</titleshot>
+		<manual>./other/manual/Castle_of_Dr_Brain/castlebrain-es.pdf</manual>
+		<map>./other/map/Castle_of_Dr_Brain/castlebrain-es.pdf</map>
+		<rating>0</rating>
+		<releasedate>19910101T000000</releasedate>
+		<developer>Sierra</developer>
+		<publisher>Sierra</publisher>
+		<genre>Puzzle</genre>
+		<lang>es</lang>
+		<news>./other/news/Castle_of_Dr_Brain/castlebrain-es.pdf</news>
+		<thumbnail_>./other/thumbnail/Castle_of_Dr_Brain/castlebrain-es.png</thumbnail_>
+	</game>
+	<game>
+		<path>./Cruise_for_a_Corpse/cruise-es.scummvm</path>
+		<name>Cruise For A Corpse</name>
+		<desc>Participa en un misterio policial en alta mar en 1927.		
+Como el inspector Raoul Dusentier, has sido invitado a un crucero de ensueño por el Mediterráneo, pero ni bien ha comenzado el crucero eres convocado para investigar un horrible crimen - ¡el asesinato de tu anfitrión!				
+				
+* Interroga a otros personajes al verdadero estilo de Agatha Christie				
+* Espía a los sospechosos para obtener información valiosa				
+* Completamente interactivo en visión 3D con personajes poligonales				
+* Utiliza el motor Cinématique Evolution 2. En lugar de tener un número fijo de verbos, el menú de comandos ahora es contextual</desc>
+		<image>./snaps/cruise-es.jpg</image>
+		<video>./snaps/cruise-es.mp4</video>
+		<marquee>./marquees/cruise-es-marquee.png</marquee>
+		<fanart>./other/fanart/Cruise_for_a_Corpse/cruise-es.png</fanart>
+		<titleshot>./other/titleshot/Cruise_for_a_Corpse/cruise-es.png</titleshot>
+		<manual>./other/manual/Cruise_for_a_Corpse/cruise-es.pdf</manual>
+		<map>./other/map/Cruise_for_a_Corpse/cruise-es.pdf</map>
+		<rating>0.7</rating>
+		<releasedate>19910101T000000</releasedate>
+		<developer>Delphine Software International</developer>
+		<publisher>U.S. Gold</publisher>
+		<genre>Aventura gráfica</genre>
+		<lang>es</lang>
+		<news>./other/news/Cruise_for_a_Corpse/cruise-es.pdf</news>
+		<thumbnail_>./other/thumbnail/Cruise_for_a_Corpse/cruise-es.png</thumbnail_>
+	</game>
+	<game>
+		<path>./Discworld_1/dw-cd.scummvm</path>
+		<name>Discworld</name>
+		<desc>Hay un dragón devastando Ankh-Morpork, la ciudad más importante de Mundodisco, un mundo sostenido a lomos de cuatro enormes elefantes, a su vez apoyados sobre el caparazón de la no menos enorme tortuga estelar Gran A'Tuin. Habrá quien piense que el problema del dragón es competencia de las autoridades municipales, pero lo que la ciudad necesita es un héroe. Sin embargo, tendrá que conformarse con Rincewind el mago, cuyo único talento es el hecho de no estar muerto todavía.nnEn compañía de su inseparable Equipaje, el más pérfido accesorio de viaje del Universo, es muy probable que no haya límite para las cosas que le pueden salir mal...nn</desc>
+		<image>./snaps/dw-cd.jpg</image>
+		<video>./snaps/dw-cd.mp4</video>
+		<marquee>./marquees/dw-cd-marquee.png</marquee>
+		<fanart>./other/fanart/Discworld_1/dw-cd.png</fanart>
+		<titleshot>./other/titleshot/Discworld_1/dw-cd.png</titleshot>
+		<manual>./other/manual/Discworld_1/dw-cd.pdf</manual>
+		<map>./other/map/Discworld_1/dw-cd.pdf</map>
+		<rating>0.75</rating>
+		<releasedate>19950101T000000</releasedate>
+		<developer>Perfect Entertainment</developer>
+		<publisher>Psygnosis</publisher>
+		<genre>Aventura gráfica</genre>
+		<lang>es</lang>
+		<news>./other/news/Discworld_1/dw-cd.pdf</news>
+		<thumbnail_>./other/thumbnail/Discworld_1/dw-cd.png</thumbnail_>
+	</game>
+	<game>
+		<path>./Discworld_2/dw2-es.scummvm</path>
+		<name>Discworld 2 - Missing Presumed ...!?</name>
+		<desc>En Mundodisco II, durante una juerga nocturna Rincewind y el Bibliotecario hallan, sin comerlo ni beberlo, un carro armado con una bomba. Desoyendo los consejos del mono, Rincewind decide probar a desconectarla, con nefastos resultados. Con Muerte fuera de juego, los difuntos no pueden descansar en paz y será la misión del inútil mago arreglar semejante entuerto.</desc>
+		<image>./snaps/dw2-es.jpg</image>
+		<video>./snaps/dw2-es.mp4</video>
+		<marquee>./marquees/dw2-es-marquee.png</marquee>
+		<fanart>./other/fanart/Discworld_2/dw2-es.png</fanart>
+		<titleshot>./other/titleshot/Discworld_2/dw2-es.png</titleshot>
+		<manual>./other/manual/Discworld_2/dw2-es.pdf</manual>
+		<map>./other/map/Discworld_2/dw2-es.pdf</map>
+		<rating>0.8</rating>
+		<releasedate>19961130T000000</releasedate>
+		<developer>Perfect Entertainment</developer>
+		<publisher>Psygnosis</publisher>
+		<genre>Aventura gráfica</genre>
+		<lang>es</lang>
+		<news>./other/news/Discworld_2/dw2-es.pdf</news>
+		<thumbnail_>./other/thumbnail/Discworld_2/dw2-es.png</thumbnail_>
+	</game>
+	<game>
+		<path>./Drascula_The_Vampire_Strikes_Back/drascula-es.scummvm</path>
+		<name>Drascula - The Vampire Strikes Back</name>
+		<desc>Viaja hasta Transilvania y enfréntate a los vampiros más temibles, donde deberás demostrar que sólo significan una leyenda para ti. Cambia el rumbo de la Historia, y vuelve a tu lugar de origen tras vivir las aventuras más emocionantes y las pesadillas más escalofriantes que jamás hayas pensado que te pudieran suceder a ti.</desc>
+		<image>./snaps/drascula-es.jpg</image>
+		<video>./snaps/drascula-es.mp4</video>
+		<marquee>./marquees/drascula-es-marquee.png</marquee>
+		<fanart>./other/fanart/Drascula_The_Vampire_Strikes_Back/drascula-es.png</fanart>
+		<titleshot>./other/titleshot/Drascula_The_Vampire_Strikes_Back/drascula-es.png</titleshot>
+		<manual>./other/manual/Drascula_The_Vampire_Strikes_Back/drascula-es.pdf</manual>
+		<map>./other/map/Drascula_The_Vampire_Strikes_Back/drascula-es.pdf</map>
+		<rating>0</rating>
+		<releasedate>19960630T000000</releasedate>
+		<developer>Alcachofa Soft</developer>
+		<publisher>Digital Dream Inc.</publisher>
+		<genre>Aventura gráfica</genre>
+		<lang>es</lang>
+		<thumbnail_>./other/thumbnail/Drascula_The_Vampire_Strikes_Back/drascula-es.png</thumbnail_>
+		<news>./other/news/Drascula_The_Vampire_Strikes_Back/drascula-es.pdf</news>
+	</game>
+	<game>
+		<path>./EcoQuest_1/ecoquest-cd.scummvm</path>
+		<name>EcoQuest - The Search for Cetus</name>
+		<desc>En EcoQuest - The Search for Cetus, juegas como un niño llamado Adam, quien es el hijo de un ecologista y aprendió a valorar la preservación de la Tierra. El juego comienza con Adam mudándose a un nuevo lugar, sin amigos. ¿Qué tiene que hacer un chico nuevo? Bueno, si respondiste "Hacerce amigo de un delfín que habla y comenzar una aventura bajo el mar para salvar el océano," estarías en lo correcto! Lo que comienza como una simple amistad con el delfín que habla, Delphinius, pronto explota cuando el te pide ayuda para ayudar a su ciudad submarina. Dejando atrás el mundo de la superficie, Adam comienza una aventura que involucra el descubrimiento de su papel en la profecía de un niño humano que removerá los residuos humanos del océano, derrotando a los devoradores de carne, y liberando a Cetus, el protector de la ciudad. Al final salvas la ciudad aprendiendo muchas lecciones importantes de vida.</desc>
+		<image>./snaps/ecoquest.png</image>
+		<video>./snaps/ecoquest.mp4</video>
+		<marquee>./marquees/ecoquest-cd-marquee.png</marquee>
+		<fanart>./other/fanart/EcoQuest_1/ecoquest-cd.png</fanart>
+		<titleshot>./other/titleshot/EcoQuest_1/ecoquest-cd.png</titleshot>
+		<manual>./other/manual/EcoQuest_1/ecoquest-cd.pdf</manual>
+		<map>./other/map/EcoQuest_1/ecoquest-cd.pdf</map>
+		<rating>0</rating>
+		<releasedate>19910101T000000</releasedate>
+		<developer>Sierra On-Line, Inc.</developer>
+		<publisher>Sierra On-Line, Inc.</publisher>
+		<genre>Aventura</genre>
+		<lang>es</lang>
+		<news>./other/news/EcoQuest_1/ecoquest-cd.pdf</news>
+		<thumbnail_>./other/thumbnail/EcoQuest_1/ecoquest-cd.png</thumbnail_>
+	</game>
+	<game>
+		<path>./Fascination/fascination-es.scummvm</path>
+		<name>Fascination</name>
+		<desc>Aventura de Coktel Vision para público adulto. Doralice, piloto de avión, recibe en Miami un frasco de manos de un hombre moribundo que contiene una fórmula muy codiciada. Pronto se ve perseguida por quienes la quieren, y debe descubrir de qué se trata antes que ellos.</desc>
+		<image>./snaps/fascination.jpg</image>
+		<video>./snaps/fascination.mp4</video>
+		<marquee>./marquees/fascination-es-marquee.png</marquee>
+		<fanart>./other/fanart/Fascination/fascination-es.png</fanart>
+		<titleshot>./other/titleshot/Fascination/fascination-es.png</titleshot>
+		<manual>./other/manual/Fascination/fascination-es.pdf</manual>
+		<map>./other/map/Fascination/fascination-es.pdf</map>
+		<rating />
+		<releasedate>19910101T000000</releasedate>
+		<genre>Aventura gráfica</genre>
+		<lang>en</lang>
+		<thumbnail_>./other/thumbnail/Fascination/fascination-es.png</thumbnail_>
+		<news>./other/news/Fascination/fascination-es.pdf</news>
+		<developer>Coktel Vision</developer>
+		<publisher>Tomahawk</publisher>
+	</game>
+	<game>
+		<path>./Flight_of_the_Amazon_Queen/queen-es.scummvm</path>
+		<name>Flight Of The Amazon Queen</name>
+		<desc>Estamos en 1949. Tú eres Joe King, piloto de aerolínea en América del Sur. Recibes el encargo de llevar a la actriz Faye Russel a un lugar distante en la selva de la Amazonia. Los problemas empezarán al estrellarse la avioneta y veros envueltos en una trama para salvar al mundo de un científico loco que intenta conquistar el mundo.</desc>
+		<image>./snaps/queen-es.png</image>
+		<video>./snaps/queen-es.mp4</video>
+		<marquee>./marquees/queen-es-marquee.png</marquee>
+		<fanart>./other/fanart/Flight_of_the_Amazon_Queen/queen-es.png</fanart>
+		<titleshot>./other/titleshot/Flight_of_the_Amazon_Queen/queen-es.png</titleshot>
+		<manual>./other/manual/Flight_of_the_Amazon_Queen/queen-es.pdf</manual>
+		<map>./other/map/Flight_of_the_Amazon_Queen/queen-es.pdf</map>
+		<rating>0.65</rating>
+		<releasedate>19950101T000000</releasedate>
+		<developer>Interactive Binary Illusions</developer>
+		<publisher>Renegade Software</publisher>
+		<genre>Aventura gráfica</genre>
+		<lang>es</lang>
+		<news>./other/news/Flight_of_the_Amazon_Queen/queen-es.pdf</news>
+		<thumbnail_>./other/thumbnail/Flight_of_the_Amazon_Queen/queen-es.png</thumbnail_>
+	</game>
+	<game>
+		<path>./Full_Throttle/ft-es.scummvm</path>
+		<name>Full Throttle</name>
+		<desc>Todo empieza con una conversación a bordo de una limousine en la ruta entre Malcolm Corley, el dueño de la última fábrica de motos del país, y Adrian Ripburger, su mano derecha (o socio, o vaya uno a saber qué). La idea de este último es llegar a la junta de accionistas de la Corley Motors escoltados por una banda de motoristas, según él, para "dar una imagen inmejorable". Esta idea no le agrada nada a Malcolm, pero mientras discuten este asunto, se topan casualmente con los Polecats, una banda de motoristas, a la cual siguen hasta un pequeño bar. Una vez allí, Ben, el líder de los Polecats, y Malcolm, inician una agradable conversación, pero al rato ésta se ve interrumpida por la aparición de Ripburger, quien, a pesar de la negativa y el enojo de Malcolm, le comenta a Ben su reciente idea. Éste último, a pesar de que él y su banda necesitan el dinero ofrecido a cambio de realizar el trabajo, rechaza totalmente el ofrecimiento, pero ante la continua insistencia de Adrian, decide discutirlo a solas afuera del bar. A pesar de la ingeniosas excusas de Ripburger, Ben rechaza nuevamente la oferta, pero Adrian, quien no parece ser una persona de rendirse así como así, se las ingenia para hacerle creer a Malcolm y a los Polecats que el líder de estos últimos finalmente aceptó la propuesta, y que se adelantó para explorar la ruta. Creyendo esto, todos los Polecats se suben a sus motos y se marchan, dispuestos a realizar el trabajo que supuestamente su líder aceptó realizar. Tras todo esto, Ben se encuentra solo, sin su banda, y sin saber dónde está ésta, pero al poco tiempo se entera de que a los Polecats les espera una emboscada ruta arriba, y más adelante, para colmo, se lo culpa de un crimen que no cometió. Ben deberá entonces recuperar su banda, demostrar su inocencia, y vengarse de la persona que lo metió en todos estos problemas.</desc>
+		<image>./snaps/ft-es.jpg</image>
+		<video>./snaps/ft-es.mp4</video>
+		<marquee>./marquees/ft-es-marquee.png</marquee>
+		<fanart>./other/fanart/Full_Throttle/ft-es.png</fanart>
+		<titleshot>./other/titleshot/Full_Throttle/ft-es.png</titleshot>
+		<manual>./other/manual/Full_Throttle/ft-es.pdf</manual>
+		<map>./other/map/Full_Throttle/ft-es.pdf</map>
+		<rating>0.8</rating>
+		<releasedate>19950430T000000</releasedate>
+		<developer>LucasArts</developer>
+		<publisher>LucasArts</publisher>
+		<genre>Aventura gráfica</genre>
+		<lang>es</lang>
+		<news>./other/news/Full_Throttle/ft-es.pdf</news>
+		<thumbnail_>./other/thumbnail/Full_Throttle/ft-es.png</thumbnail_>
+	</game>
+	<game>
+		<path>./Future_Wars/fw-cd-us.scummvm</path>
+		<name>Future Wars</name>
+		<desc>Primera aventura de Delphine Software (Les Voyageurs du Temps). Un limpiacristales curioso encuentra una máquina del tiempo en su oficina y acaba en medio de una guerra entre la humanidad y los Crughons, unos extraterrestres que quieren conquistar la Tierra cambiando su historia. Viajes a la Edad Media, al futuro y al presente.</desc>
+		<emulator>libretro</emulator>
+		<core>scummvm_old</core>
+		<image>./snaps/fw.png</image>
+		<video>./snaps/fw.mp4</video>
+		<marquee>./marquees/fw-cd-us-marquee.png</marquee>
+		<fanart>./other/fanart/Future_Wars/fw-cd-us.png</fanart>
+		<titleshot>./other/titleshot/Future_Wars/fw-cd-us.png</titleshot>
+		<manual>./other/manual/Future_Wars/fw-cd-us.pdf</manual>
+		<map>./other/map/Future_Wars/fw-cd-us.pdf</map>
+		<rating>0</rating>
+		<releasedate>19890101T000000</releasedate>
+		<developer>Delphine Software</developer>
+		<publisher>Delphine Software</publisher>
+		<genre>Aventura gráfica</genre>
+		<lang>en</lang>
+		<news>./other/news/Future_Wars/fw-cd-us.pdf</news>
+		<thumbnail_>./other/thumbnail/Future_Wars/fw-cd-us.png</thumbnail_>
+	</game>
+	<game>
+		<path>./Gabriel_Knight_1/gk1-cd-es.scummvm</path>
+		<name>Gabriel Knight: Sins of the Fathers</name>
+		<image>./snaps/gk1.jpg</image>
+		<video>./snaps/gk1.mp4</video>
+		<marquee>./marquees/gk1-cd-es-marquee.png</marquee>
+		<fanart>./other/fanart/Gabriel_Knight_1/gk1-cd-es.png</fanart>
+		<titleshot>./other/titleshot/Gabriel_Knight_1/gk1-cd-es.png</titleshot>
+		<manual>./other/manual/Gabriel_Knight_1/gk1-cd-es.pdf</manual>
+		<map>./other/map/Gabriel_Knight_1/gk1-cd-es.pdf</map>
+		<rating>0</rating>
+		<releasedate>19930101T000000</releasedate>
+		<genre>Aventura gráfica</genre>
+		<lang>es</lang>
+		<news>./other/news/Gabriel_Knight_1/gk1-cd-es.pdf</news>
+		<thumbnail_>./other/thumbnail/Gabriel_Knight_1/gk1-cd-es.png</thumbnail_>
+		<desc>Aventura de Jane Jensen. Gabriel Knight, escritor y librero en Nueva Orleans, investiga una serie de asesinatos ligados al vudú para su nueva novela y descubre que su familia tiene una relación antigua y peligrosa con ese mundo. Historia madura, de misterio y de terror; la versión en CD tiene voces de actores conocidos.</desc>
+		<developer>Sierra On-Line</developer>
+		<publisher>Sierra On-Line</publisher>
+	</game>
+	<game>
+		<path>./Goblins_3/gob3-es.scummvm</path>
+		<name>Goblins 3</name>
+		<desc>El jugador maneja a un goblin llamado Blount, aunque muchas veces es ayudado por otros personajes secundarios, como Chump el loro, Ooya el mago y Fulbert la serpiente. En un momento del juego, Blount es mordido por un lobo. A partir de ese momento, tendrá que vivir con sus cambios corporales de hombre lobo.</desc>
+		<image>./snaps/gob3-es.jpg</image>
+		<video>./snaps/gob3-es.mp4</video>
+		<marquee>./marquees/gob3-es-marquee.png</marquee>
+		<fanart>./other/fanart/Goblins_3/gob3-es.png</fanart>
+		<titleshot>./other/titleshot/Goblins_3/gob3-es.png</titleshot>
+		<manual>./other/manual/Goblins_3/gob3-es.pdf</manual>
+		<map>./other/map/Goblins_3/gob3-es.pdf</map>
+		<rating>0.75</rating>
+		<releasedate>19930101T000000</releasedate>
+		<developer>Coktel Vision</developer>
+		<publisher>Sierra</publisher>
+		<genre>Aventura gráfica</genre>
+		<lang>es</lang>
+		<news>./other/news/Goblins_3/gob3-es.pdf</news>
+		<thumbnail_>./other/thumbnail/Goblins_3/gob3-es.png</thumbnail_>
+	</game>
+	<game>
+		<path>./Amazon_Guardians_of_Eden/amazon-es-1.scummvm</path>
+		<name>Amazon: Guardians of Eden</name>
+		<image>./snaps/amazon.png</image>
+		<video>./snaps/amazon.mp4</video>
+		<marquee>./marquees/amazon-cd-marquee.png</marquee>
+		<fanart>./other/fanart/Amazon_Guardians_of_Eden/amazon-cd.png</fanart>
+		<titleshot>./other/titleshot/Amazon_Guardians_of_Eden/amazon-cd.png</titleshot>
+		<manual>./other/manual/Amazon_Guardians_of_Eden/amazon-cd.pdf</manual>
+		<map>./other/map/Amazon_Guardians_of_Eden/amazon-cd.pdf</map>
+		<rating>0</rating>
+		<releasedate>19920101T000000</releasedate>
+		<genre>Aventura gráfica</genre>
+		<lang>es</lang>
+		<news>./other/news/Amazon_Guardians_of_Eden/amazon-cd.pdf</news>
+		<thumbnail_>./other/thumbnail/Amazon_Guardians_of_Eden/amazon-cd.png</thumbnail_>
+		<desc>Homenaje a los seriales de aventuras de los años 50. El científico Jason Roberts viaja a la selva amazónica para averiguar qué le ha pasado a su hermano, desaparecido durante una expedición, y acaba buscando las esmeraldas perdidas de una ciudad legendaria mientras se enfrenta a mercenarios, hormigas gigantes y tribus hostiles.</desc>
+		<developer>Access Software</developer>
+		<publisher>Access Software</publisher>
+	</game>
+	<game>
+		<path>./Kings_Quest_6/kq6-cd.scummvm</path>
+		<name>King's Quest VI: Heir Today, Gone Tomorrow</name>
+		<image>./snaps/kq6.png</image>
+		<video>./snaps/kq6.mp4</video>
+		<marquee>./marquees/kq6-cd-marquee.png</marquee>
+		<fanart>./other/fanart/Kings_Quest_6/kq6-cd.png</fanart>
+		<titleshot>./other/titleshot/Kings_Quest_6/kq6-cd.png</titleshot>
+		<manual>./other/manual/Kings_Quest_6/kq6-cd.pdf</manual>
+		<map>./other/map/Kings_Quest_6/kq6-cd.pdf</map>
+		<rating>0</rating>
+		<releasedate>19920101T000000</releasedate>
+		<developer>Sierra On-Line</developer>
+		<publisher>Sierra On-Line</publisher>
+		<genre>Aventura gráfica</genre>
+		<lang>es</lang>
+		<news>./other/news/Kings_Quest_6/kq6-cd.pdf</news>
+		<thumbnail_>./other/thumbnail/Kings_Quest_6/kq6-cd.png</thumbnail_>
+		<desc>Una de las mejores aventuras de Sierra, diseñada por Roberta Williams y Jane Jensen. El príncipe Alexander viaja al Reino de las Islas Verdes en busca de la princesa Cassima y descubre que el visir Abdul Alhazred trama quedarse con el trono. Varias islas, mitología y caminos alternativos hasta distintos finales.</desc>
+	</game>
+	<game>
+		<path>./Laura_Bow_1/laurabow.scummvm</path>
+		<name>Laura Bow: The Colonel's Bequest</name>
+		<desc>Juegas en el papel de la joven Laura Bow, el único personaje agradable entre un grupo de personas desagradables quienes parecen despreciarse demasiado entre ellos. Menos mal que tú, el jugador, no puedes apegarte a cualquier personaje ya que todos se convierten en corpus mortuus bastante rápido.nnTu misión es investigar la razón tras de estos asesinatos y descubrir al culpable. Pero ya que las victimas del asesinato desaparecen después de que encuentras sus ensangrentados cuerpos, es un trabajo difícil convencer al menguante número de huéspedes de la casa y a los sirvientes de impedir el peligro.nn</desc>
+		<image>./snaps/laurabow1.png</image>
+		<video>./snaps/laurabow1.mp4</video>
+		<marquee>./marquees/laurabow-marquee.png</marquee>
+		<fanart>./other/fanart/Laura_Bow_1/laurabow.png</fanart>
+		<titleshot>./other/titleshot/Laura_Bow_1/laurabow.png</titleshot>
+		<manual>./other/manual/Laura_Bow_1/laurabow.pdf</manual>
+		<map>./other/map/Laura_Bow_1/laurabow.pdf</map>
+		<rating>0</rating>
+		<releasedate>19940101T000000</releasedate>
+		<developer>Sierra On-Line Ltd.</developer>
+		<publisher>Sierra On-Line Ltd.</publisher>
+		<genre>Aventura</genre>
+		<lang>es</lang>
+		<news>./other/news/Laura_Bow_1/laurabow.pdf</news>
+		<thumbnail_>./other/thumbnail/Laura_Bow_1/laurabow.png</thumbnail_>
+	</game>
+	<game>
+		<path>./Laura_Bow_2/laurabow2-cd.scummvm</path>
+		<name>Laura Bow II: The Dagger of Amon Ra</name>
+		<image>./snaps/laurabow2.png</image>
+		<video>./snaps/laurabow2.mp4</video>
+		<marquee>./marquees/laurabow2-cd-marquee.png</marquee>
+		<fanart>./other/fanart/Laura_Bow_2/laurabow2-cd.png</fanart>
+		<titleshot>./other/titleshot/Laura_Bow_2/laurabow2-cd.png</titleshot>
+		<manual>./other/manual/Laura_Bow_2/laurabow2-cd.pdf</manual>
+		<map>./other/map/Laura_Bow_2/laurabow2-cd.pdf</map>
+		<rating>0</rating>
+		<releasedate>19920101T000000</releasedate>
+		<developer>Sierra On-Line</developer>
+		<publisher>Sierra On-Line</publisher>
+		<genre>Aventura gráfica</genre>
+		<lang>es</lang>
+		<news>./other/news/Laura_Bow_2/laurabow2-cd.pdf</news>
+		<thumbnail_>./other/thumbnail/Laura_Bow_2/laurabow2-cd.png</thumbnail_>
+		<desc>Nueva York, 1926. La periodista Laura Bow cubre el robo de una daga egipcia en el museo Leyendecker, y durante una fiesta en el museo empiezan los asesinatos. Una aventura de misterio en la que hay que hacer de detective, interrogar a los sospechosos y responder bien al final.</desc>
+	</game>
+	<game>
+		<path>./Leisure Suit Larry VI (Hi-Res CD DOS Spanish)/lsl6hires.scummvm</path>
+		<name>Leisure Suit Larry 6 - Shape Up Or Slip Out!(CD)</name>
+		<desc>Larry Laffer, el infatigable vividor y Don Juan, se da un paseo luciendo palmito por la playa de culturistas a la espera de echar el gancho a alguna jovencita despistada, ignorando que su atractivo animal no pasa desapercibido. No es precisamente una chati a la que ofrecer su (minúscula) llave de Villa Orgasmo, sino una cazatalentos que se ha fijado en los felinos andares y en el distinguido porte al llevar el traje solapón de nuestro héroe. Se trata del macho ideal para participar en el concurso de contactos "Sementales", donde tres caballeros habrán de desplegar toda su seducción para hacer caer a sus pies a alguna de las tres féminas anhelantes de carne endurecida que también juegan para encontrar pareja.nnAntes de salir a escena, Larry se da cuenta que el concurso esta amañado para que él quede segundo, lo cual aunque en principio pueda parecer decepcionante, no lo es tanto teniendo en cuenta que el premio de consolación es una estancia en el lujoso balneario Costa Lotta, un paradisíaco lugar apartado del mundanal ruido en el que Larry se abrió a esto de los encuentros sexuales esporádicos y donde la cosa en materia de hembras pinta bastante bien. Dado que objetivamente, tampoco tenía posibilidades mínimamente estimables de ganar el concurso y dado que el premio le resulta tentador, decida aceptar de buen grado el chanchullo en que le han metido y así pasarse unas vacaciones de vicio rodeado de lujo y placer, o lo que es lo mismo, el hábitat natural de todo buen casanova...nn</desc>
+		<image>./snaps/lsl6-cd.jpg</image>
+		<video>./snaps/lsl6-cd.mp4</video>
+		<marquee>./marquees/lsl6-cd-marquee.png</marquee>
+		<fanart>./other/fanart/Leisure_Suit_Larry_6/lsl6-cd.png</fanart>
+		<titleshot>./other/titleshot/Leisure_Suit_Larry_6/lsl6-cd.png</titleshot>
+		<manual>./other/manual/Leisure_Suit_Larry_6/lsl6-cd.pdf</manual>
+		<map>./other/map/Leisure_Suit_Larry_6/lsl6-cd.pdf</map>
+		<rating>0.7</rating>
+		<releasedate>19930101T000000</releasedate>
+		<developer>Sierra</developer>
+		<publisher>Sierra</publisher>
+		<genre>Aventura gráfica</genre>
+		<lang>es</lang>
+		<news>./other/news/Leisure_Suit_Larry_6/lsl6-cd.pdf</news>
+		<thumbnail_>./other/thumbnail/Leisure_Suit_Larry_6/lsl6-cd.png</thumbnail_>
+	</game>
+	<game>
+		<path>./Leisure_Suit_Larry_3/lsl3-amiga.scummvm</path>
+		<name>Leisure Suit Larry 3 - Passionate Patti In Pursuit of the Pulsating Pectorals</name>
+		<desc>La historia inicia algunos años tras los eventos de Leisure Suit Larry Goes Looking for Love (in Several Wrong Places). Tras la victoria de Larry sobre el Dr. Nonookie, la isla trópical de Nontoonyt ha cambiado hacia un resort parecido a Honolulu, Hawaii. Larry ha obtenido un trabajo de alta paga en "Natives Inc." y vive en una mansión de lujo con su esposa, Kalalau (la hija del jefe tribal del juego anterior). Tras años de bendición marital, el matrimonio de Larry llega a un fin abrupto cuando Kalalau lo deja por otra mujer. Como el jefe actual de Larry es el padre de Kalalu ? actualmente un magnate urbanista ? quien cambió su nombre de "Jefe Keneewauwau" a "Presidente Kenneth", Larry se encuentra sin trabajo también. Con estas noticias, Larry se esconde en una cabina telefónica, y al estilo de Superman cambia su camisa trópical por su traje blanco de poliester, y claramente anuncia su regreso a su estilo de vida de swinger.</desc>
+		<image>./snaps/lsl3-amiga.jpg</image>
+		<video>./snaps/lsl3-amiga.mp4</video>
+		<marquee>./marquees/lsl3-amiga-marquee.png</marquee>
+		<fanart>./other/fanart/Leisure_Suit_Larry_3/lsl3-amiga.png</fanart>
+		<titleshot>./other/titleshot/Leisure_Suit_Larry_3/lsl3-amiga.png</titleshot>
+		<manual>./other/manual/Leisure_Suit_Larry_3/lsl3-amiga.pdf</manual>
+		<map>./other/map/Leisure_Suit_Larry_3/lsl3-amiga.pdf</map>
+		<rating>0.65</rating>
+		<releasedate>19890409T000000</releasedate>
+		<developer>Sierra</developer>
+		<publisher>Sierra</publisher>
+		<genre>Aventura gráfica</genre>
+		<lang>es</lang>
+		<news>./other/news/Leisure_Suit_Larry_3/lsl3-amiga.pdf</news>
+		<thumbnail_>./other/thumbnail/Leisure_Suit_Larry_3/lsl3-amiga.png</thumbnail_>
+	</game>
+	<game>
+		<path>./Leisure_Suit_Larry_5/lsl5-es.scummvm</path>
+		<name>Leisure Suit Larry 5 - Passionate Patti Does Some Undercover Work</name>
+		<desc>La ausencia de un videojuego llamado "Leisure Suit Larry 4" conforma las bases de este videojuego, ya que Julius Biggs ha robado los 'disquetes perdidos' del juego y le han ocasionado a Larry Laffer tener amnesia. Larry se encuentra en la industria de películas para adultos, trabajando para una compañía con conexiones con la Mafia, llamada PornProdCorp. Su jefe lo envía a través de Estados Unidos para reclutar modelos que puedan aparecer en los "Videos caseros más Sexis de América".		
+				
+Mientras tanto, Patti es reclutada por el FBI para buscar pruebas incriminatorias de dos compañías disqueras que son sospechosas de esconder mensajes subliminales en sus canciones. Al mismo tiempo, PornProdCorp busca eliminar la competencia en su industria a través de donaciones de dinero a CANE (conservadores en contra de casi todo o "Conservatives Against nearly Everything").</desc>
+		<image>./snaps/lsl5-amiga.jpg</image>
+		<video>./snaps/lsl5-amiga.mp4</video>
+		<marquee>./marquees/lsl5-amiga-marquee.png</marquee>
+		<fanart>./other/fanart/Leisure_Suit_Larry_5/lsl5-amiga.png</fanart>
+		<titleshot>./other/titleshot/Leisure_Suit_Larry_5/lsl5-amiga.png</titleshot>
+		<manual>./other/manual/Leisure_Suit_Larry_5/lsl5-amiga.pdf</manual>
+		<map>./other/map/Leisure_Suit_Larry_5/lsl5-amiga.pdf</map>
+		<rating>0.6</rating>
+		<releasedate>19910907T000000</releasedate>
+		<developer>Sierra</developer>
+		<publisher>Sierra</publisher>
+		<genre>Aventura gráfica</genre>
+		<lang>es</lang>
+		<thumbnail_>./other/thumbnail/Leisure_Suit_Larry_5/lsl5-amiga.png</thumbnail_>
+		<news>./other/news/Leisure_Suit_Larry_5/lsl5-amiga.pdf</news>
+	</game>
+	<game>
+		<path>./Inherit_the_Earth_Quest_for_the_Orb/ite-cd-1.scummvm</path>
+		<name>Inherit the Earth: Quest for the Orb</name>
+		<image>./snaps/ite.png</image>
+		<video>./snaps/ite.mp4</video>
+		<marquee>./marquees/ite-cd-marquee.png</marquee>
+		<fanart>./other/fanart/Inherit_the_Earth_Quest_for_the_Orb/ite-cd.png</fanart>
+		<titleshot>./other/titleshot/Inherit_the_Earth_Quest_for_the_Orb/ite-cd.png</titleshot>
+		<manual>./other/manual/Inherit_the_Earth_Quest_for_the_Orb/ite-cd.pdf</manual>
+		<map>./other/map/Inherit_the_Earth_Quest_for_the_Orb/ite-cd.pdf</map>
+		<rating>0</rating>
+		<releasedate>19940101T000000</releasedate>
+		<genre>Aventura gráfica</genre>
+		<lang>es</lang>
+		<news>./other/news/Inherit_the_Earth_Quest_for_the_Orb/ite-cd.pdf</news>
+		<thumbnail_>./other/thumbnail/Inherit_the_Earth_Quest_for_the_Orb/ite-cd.png</thumbnail_>
+		<desc>En un mundo en el que los humanos han desaparecido y los animales hablan y forman sociedades, alguien roba el Orbe de las Tormentas, el objeto más preciado de la región. Rif, un zorro acusado del robo, tiene que encontrarlo para limpiar su nombre, acompañado por un jabalí y un alce.</desc>
+		<developer>The Dreamers Guild</developer>
+		<publisher>New World Computing</publisher>
+	</game>
+	<game>
+		<path>./Leisure_Suit_Larry_6_es/lsl6-es.scummvm</path>
+		<name>Leisure Suit Larry 6 - Shape Up Or Slip Out!</name>
+		<desc>Larry Laffer, el infatigable vividor y Don Juan, se da un paseo luciendo palmito por la playa de culturistas a la espera de echar el gancho a alguna jovencita despistada, ignorando que su atractivo animal no pasa desapercibido. No es precisamente una chati a la que ofrecer su (minúscula) llave de Villa Orgasmo, sino una cazatalentos que se ha fijado en los felinos andares y en el distinguido porte al llevar el traje solapón de nuestro héroe. Se trata del macho ideal para participar en el concurso de contactos "Sementales", donde tres caballeros habrán de desplegar toda su seducción para hacer caer a sus pies a alguna de las tres féminas anhelantes de carne endurecida que también juegan para encontrar pareja.nnAntes de salir a escena, Larry se da cuenta que el concurso esta amañado para que él quede segundo, lo cual aunque en principio pueda parecer decepcionante, no lo es tanto teniendo en cuenta que el premio de consolación es una estancia en el lujoso balneario Costa Lotta, un paradisíaco lugar apartado del mundanal ruido en el que Larry se abrió a esto de los encuentros sexuales esporádicos y donde la cosa en materia de hembras pinta bastante bien. Dado que objetivamente, tampoco tenía posibilidades mínimamente estimables de ganar el concurso y dado que el premio le resulta tentador, decida aceptar de buen grado el chanchullo en que le han metido y así pasarse unas vacaciones de vicio rodeado de lujo y placer, o lo que es lo mismo, el hábitat natural de todo buen casanova...nn</desc>
+		<image>./snaps/lsl6-cd.jpg</image>
+		<video>./snaps/lsl6-cd.mp4</video>
+		<marquee>./marquees/lsl6-cd-marquee.png</marquee>
+		<fanart>./other/fanart/Leisure_Suit_Larry_6/lsl6-cd.png</fanart>
+		<titleshot>./other/titleshot/Leisure_Suit_Larry_6/lsl6-cd.png</titleshot>
+		<manual>./other/manual/Leisure_Suit_Larry_6/lsl6-cd.pdf</manual>
+		<map>./other/map/Leisure_Suit_Larry_6/lsl6-cd.pdf</map>
+		<rating>0.7</rating>
+		<releasedate>19930101T000000</releasedate>
+		<developer>Sierra</developer>
+		<publisher>Sierra</publisher>
+		<genre>Aventura gráfica</genre>
+		<lang>es</lang>
+		<news>./other/news/Leisure_Suit_Larry_6/lsl6-cd.pdf</news>
+		<thumbnail_>./other/thumbnail/Leisure_Suit_Larry_6/lsl6-cd.png</thumbnail_>
+	</game>
+	<game>
+		<path>./Lure_of_the_Temptress/lure-es.scummvm</path>
+		<name>Lure Of The Temptress</name>
+		<desc>La contienda es breve y brutal, no pudieron vencer y ahora yacen en la arena los cuerpos de los valerosos luchadores. Entre los supervivientes, hay uno que en estos momentos recobra el sentido en la prisión donde ha sido encerrado. Un hombre que puede cambiar el destino de Turnvale. Su nombre es Diermot.nn¡Pobre Diermot! envuelto sin quererlo en la terrible batalla contra los skorl. Con el rey y su guardia personal pudriéndose bajo el sol de la colina. Confundido, dolorido y sin esperanzas, abre los ojos para ver la fría y húmeda mazmorra en la que está prisionero. Ha de escapar, seguro, pero... ¿cómo hacerlo?nnEl jugador tendrá que desbaratar los nefastos planes de una malvada hechicera a la que conocen como "The Temptress".nn</desc>
+		<emulator>libretro</emulator>
+		<core>scummvm_old</core>
+		<image>./snaps/lure-es.jpg</image>
+		<video>./snaps/lure-es.mp4</video>
+		<marquee>./marquees/lure-es-marquee.png</marquee>
+		<fanart>./other/fanart/Lure_of_the_Temptress/lure-es.png</fanart>
+		<titleshot>./other/titleshot/Lure_of_the_Temptress/lure-es.png</titleshot>
+		<manual>./other/manual/Lure_of_the_Temptress/lure-es.pdf</manual>
+		<map>./other/map/Lure_of_the_Temptress/lure-es.pdf</map>
+		<rating>0</rating>
+		<releasedate>19920101T000000</releasedate>
+		<developer>Revolution Software Ltd.</developer>
+		<publisher>Virgin</publisher>
+		<genre>Aventura</genre>
+		<lang>es</lang>
+		<news>./other/news/Lure_of_the_Temptress/lure-es.pdf</news>
+		<thumbnail_>./other/thumbnail/Lure_of_the_Temptress/lure-es.png</thumbnail_>
+	</game>
+	<game>
+		<path>./Monkey_Island_3/comi-es.scummvm</path>
+		<name>Monkey Island 3 - The Curse of Monkey Island</name>
+		<desc>Guybrush Threepwood ha conseguido escapar del potente hechizo vudú que el pirata zombi LeChuck había lanzado sobre él haciéndole creerse un niño en un parque de atracciones. Perdido en el océano a bordo de una «barca de choque» llega accidentadamente a las costas fortificadas de la Isla Plunder, donde su amor perenne, Elaine Marley, mantiene una riña cotidiana con LeChuck. Tras derrotar al pútrido capitán pirata, Guybrush, henchido de orgullo, le propone matrimonio a su querida gobernadora, sin saber que el anillo que utiliza como alianza está encantado con una ancestral maldición que convierte a Elaine en una estatua de oro macizo. Con la asistencia siempre oportuna de la Señora del Vudú y de personajes habituales y de nueva invención, se lanzará a la búsqueda de un remedio para devolver a su amada su vivacidad y color tradicionales.</desc>
+		<image>./snaps/comi-es.jpg</image>
+		<video>./snaps/comi-es.mp4</video>
+		<marquee>./marquees/comi-es-marquee.png</marquee>
+		<fanart>./other/fanart/Monkey_Island_3/comi-es.png</fanart>
+		<titleshot>./other/titleshot/Monkey_Island_3/comi-es.png</titleshot>
+		<manual>./other/manual/Monkey_Island_3/comi-es.pdf</manual>
+		<map>./other/map/Monkey_Island_3/comi-es.pdf</map>
+		<rating>0.85</rating>
+		<releasedate>19971031T000000</releasedate>
+		<developer>LucasArts</developer>
+		<publisher>LucasArts</publisher>
+		<genre>Aventura gráfica</genre>
+		<lang>es</lang>
+		<news>./other/news/Monkey_Island_3/comi-es.pdf</news>
+		<thumbnail_>./other/thumbnail/Monkey_Island_3/comi-es.png</thumbnail_>
+	</game>
+	<game>
+		<path>./Myst/myst-win-fallback.scummvm</path>
+		<name>Myst</name>
+		<image>./snaps/myst.png</image>
+		<video>./snaps/myst.mp4</video>
+		<marquee>./marquees/myst-win-fallback-marquee.png</marquee>
+		<fanart>./other/fanart/Myst/myst-win-fallback.png</fanart>
+		<titleshot>./other/titleshot/Myst/myst-win-fallback.png</titleshot>
+		<manual>./other/manual/Myst/myst-win-fallback.pdf</manual>
+		<map>./other/map/Myst/myst-win-fallback.pdf</map>
+		<rating>0</rating>
+		<releasedate>19930101T000000</releasedate>
+		<genre>Aventura / Puzle</genre>
+		<lang>es</lang>
+		<news>./other/news/Myst/myst-win-fallback.pdf</news>
+		<thumbnail_>./other/thumbnail/Myst/myst-win-fallback.png</thumbnail_>
+		<desc>El jugador aparece en una isla desierta tras tocar un libro misterioso. En la biblioteca encuentra dos libros donde están atrapados Sirrus y Achenar, los hijos de Atrus, y cada uno acusa al otro. Explorando las Eras (mundos a los que se viaja a través de libros) y resolviendo puzles hay que averiguar la verdad. La Masterpiece Edition tiene mejores gráficos y sonido.</desc>
+		<developer>Cyan</developer>
+		<publisher>Brøderbund</publisher>
+	</game>
+	<game>
+		<path>./Police_Quest_2/pq2-amiga.scummvm</path>
+		<name>Police Quest 2 - The Vengeance</name>
+		<desc>Sonny Bonds puede respirar tranquilo, y con él su amada ciudad, Lytton. El peligroso Jessie Bains, capo de la droga y psicótico excombatiente del Vietnam, ya está a recaudo de las autoridades tras los quebraderos de cabeza que les dio en el pasado, y no se espera que salga hasta que sus huesos se hayan podrido en una celda. Con su captura, la víbora del crimen ha sido descabezada y la vertebración de las mafias locales ha sufrido un duro varapalo. La desorganización hace presa en las bandas y el negocio de los estupefacientes empieza a decaer. Es necesaria la presencia de un gerifalte que de nuevo vuelva a encauzar las actividades ilícitas de los muchos malhechores que aun quedan en las calles.nnBains no está dispuesto a perder su trono, y protagoniza una espectacular fuga que no solo tiene como objetivo volver a la cúspide de la pirámide del mal, sino cobrarse una deseada venganza.nn</desc>
+		<image>./snaps/pq2-amiga.jpg</image>
+		<video>./snaps/pq2-amiga.mp4</video>
+		<marquee>./marquees/pq2-amiga-marquee.png</marquee>
+		<fanart>./other/fanart/Police_Quest_2/pq2-amiga.png</fanart>
+		<titleshot>./other/titleshot/Police_Quest_2/pq2-amiga.png</titleshot>
+		<manual>./other/manual/Police_Quest_2/pq2-amiga.pdf</manual>
+		<map>./other/map/Police_Quest_2/pq2-amiga.pdf</map>
+		<rating>0.7</rating>
+		<releasedate>19880101T000000</releasedate>
+		<developer>Sierra On-Line Ltd.</developer>
+		<publisher>Sierra On-Line Ltd.</publisher>
+		<genre>Aventura gráfica</genre>
+		<lang>en</lang>
+		<thumbnail_>./other/thumbnail/Police_Quest_2/pq2-amiga.png</thumbnail_>
+		<news>./other/news/Police_Quest_2/pq2-amiga.pdf</news>
+	</game>
+	<game>
+		<path>./Police_Quest_3/pq3-amiga.scummvm</path>
+		<name>Police Quest 3 - The Kindred</name>
+		<desc>Sonny Bonds puede respirar más o menos tranquilo. Bains por fin está muerto, y ahora está felizmente casado con Marie en un hermoso chalet (qué envidia dan las casas de las películas americanas), y siendo el jefe de policía de Lytton, repartiendo instrucciones todas las mañanas y coordinando a sus hombres de azul. Sin embargo, este día comienza de una forma rara - te encuentras patrullando y encontrándote a gente más loca y extraña de lo normal, con más situaciones de peligro que lo acostumbrado, y una oficial empieza a darte problemas.nnEs una señal de lo que está por venir - dos hombres intentan atracar a tu mujer a la salida del trabajo, y aunque no la llegan a matar, dejan a Marie en estado de coma. ¿Quiénes eran esos hombres? ¿Qué querían realmente? ¿No es una pauta en una serie de asesinatos en Lytton? Sonny Bonds, llevado por la adrenalina que alienta la venganza, llegará hasta el final para averiguar quién ha sido el desgraciado que se ha cruzado en su vida, y se vengará. Aunque la investigación será arriesgada hasta extremos casi mortales un buen número de veces.</desc>
+		<image>./snaps/pq3-amiga.jpg</image>
+		<video>./snaps/pq3-amiga.mp4</video>
+		<marquee>./marquees/pq3-amiga-marquee.png</marquee>
+		<fanart>./other/fanart/Police_Quest_3/pq3-amiga.png</fanart>
+		<titleshot>./other/titleshot/Police_Quest_3/pq3-amiga.png</titleshot>
+		<manual>./other/manual/Police_Quest_3/pq3-amiga.pdf</manual>
+		<map>./other/map/Police_Quest_3/pq3-amiga.pdf</map>
+		<rating>0.75</rating>
+		<releasedate>19910101T000000</releasedate>
+		<developer>Sierra On-Line Ltd.</developer>
+		<publisher>Sierra On-Line Ltd.</publisher>
+		<genre>Aventura gráfica</genre>
+		<lang>es</lang>
+		<thumbnail_>./other/thumbnail/Police_Quest_3/pq3-amiga.png</thumbnail_>
+		<news>./other/news/Police_Quest_3/pq3-amiga.pdf</news>
+	</game>
+	<game>
+		<path>./Sherlock_Holmes_The_Case_of_the_Rose_Tattoo/rosetattoo-es.scummvm</path>
+		<name>Sherlock Holmes: El Caso del Tatuaje de la Rosa</name>
+		<image>./snaps/rosetattoo.png</image>
+		<video>./snaps/rosetattoo.mp4</video>
+		<marquee>./marquees/rosetattoo-es-marquee.png</marquee>
+		<fanart>./other/fanart/Sherlock_Holmes_The_Case_of_the_Rose_Tattoo/rosetattoo-es.png</fanart>
+		<titleshot>./other/titleshot/Sherlock_Holmes_The_Case_of_the_Rose_Tattoo/rosetattoo-es.png</titleshot>
+		<manual>./other/manual/Sherlock_Holmes_The_Case_of_the_Rose_Tattoo/rosetattoo-es.pdf</manual>
+		<map>./other/map/Sherlock_Holmes_The_Case_of_the_Rose_Tattoo/rosetattoo-es.pdf</map>
+		<rating>0</rating>
+		<releasedate>19960101T000000</releasedate>
+		<genre>Aventura gráfica</genre>
+		<lang>es</lang>
+		<news>./other/news/Sherlock_Holmes_The_Case_of_the_Rose_Tattoo/rosetattoo-es.pdf</news>
+		<thumbnail_>./other/thumbnail/Sherlock_Holmes_The_Case_of_the_Rose_Tattoo/rosetattoo-es.png</thumbnail_>
+		<desc>Una explosión en el Club Diógenes hiere a Mycroft, el hermano de Sherlock Holmes, y lo que parecía un accidente esconde un caso enrevesado. Holmes y Watson recorren el Londres victoriano interrogando sospechosos y examinando pistas en el laboratorio de Baker Street.</desc>
+		<developer>Mythos Software</developer>
+		<publisher>Electronic Arts</publisher>
+	</game>
+	<game>
+		<path>./Sherlock_Holmes_The_Case_of_the_Serrated_Scalpel/scalpel-es.scummvm</path>
+		<name>Sherlock Holmes: El Caso del Bisturí Dentado</name>
+		<image>./snaps/scalpel.png</image>
+		<video>./snaps/scalpel.mp4</video>
+		<marquee>./marquees/scalpel-es-marquee.png</marquee>
+		<fanart>./other/fanart/Sherlock_Holmes_The_Case_of_the_Serrated_Scalpel/scalpel-es.png</fanart>
+		<titleshot>./other/titleshot/Sherlock_Holmes_The_Case_of_the_Serrated_Scalpel/scalpel-es.png</titleshot>
+		<manual>./other/manual/Sherlock_Holmes_The_Case_of_the_Serrated_Scalpel/scalpel-es.pdf</manual>
+		<map>./other/map/Sherlock_Holmes_The_Case_of_the_Serrated_Scalpel/scalpel-es.pdf</map>
+		<rating>0</rating>
+		<releasedate>19920101T000000</releasedate>
+		<genre>Aventura gráfica</genre>
+		<lang>es</lang>
+		<news>./other/news/Sherlock_Holmes_The_Case_of_the_Serrated_Scalpel/scalpel-es.pdf</news>
+		<thumbnail_>./other/thumbnail/Sherlock_Holmes_The_Case_of_the_Serrated_Scalpel/scalpel-es.png</thumbnail_>
+		<desc>Londres, 1888. Una actriz aparece asesinada y todo apunta a Jack el Destripador, pero Sherlock Holmes no está convencido. Con Watson, investiga en teatros, tiendas y callejones para descubrir al verdadero culpable.</desc>
+		<developer>Mythos Software</developer>
+		<publisher>Electronic Arts</publisher>
+	</game>
+	<game>
+		<path>./Simon_The_Sorcerer_1/simon1-cd-es.scummvm</path>
+		<name>Simon the Sorcerer</name>
+		<desc>La historia comienza con Simon, un adolescente normal que escucha música mientras lee unas revistas en su habitación. Su nuevo perro "Chippy", que fue un regalo de su reciente cumpleaños, descubre un baúl en el desván de su casa con un libro de hechizos. Simon va a echar un vistazo pero tira el libro al suelo mostrando un nulo interés en su contenido. Entonces del libro sale un impresionante haz de luz. El perro pasa a través de él y Simon lo sigue.		
+				
+Tras atravesarlo, Simon se encuentra en otro mundo. Tras escapar de unos troles, descubre que ha sido llamado para rescatar al mago Calypso de las garras del maligno hechicero Sórdido.</desc>
+		<image>./snaps/simon1.png</image>
+		<video>./snaps/simon1.mp4</video>
+		<marquee>./marquees/simon1-cd-es-marquee.png</marquee>
+		<fanart>./other/fanart/Simon_The_Sorcerer_1/simon1-cd-es.png</fanart>
+		<titleshot>./other/titleshot/Simon_The_Sorcerer_1/simon1-cd-es.png</titleshot>
+		<manual>./other/manual/Simon_The_Sorcerer_1/simon1-cd-es.pdf</manual>
+		<map>./other/map/Simon_The_Sorcerer_1/simon1-cd-es.pdf</map>
+		<rating>0.63333</rating>
+		<releasedate>19930101T000000</releasedate>
+		<developer>Adventure Soft</developer>
+		<publisher>Erbe</publisher>
+		<genre>Aventura</genre>
+		<lang>es</lang>
+		<thumbnail_>./other/thumbnail/Simon_The_Sorcerer_1/simon1-cd-es.png</thumbnail_>
+		<news>./other/news/Simon_The_Sorcerer_1/simon1-cd-es.pdf</news>
+	</game>
+	<game>
+		<path>./Space_Quest_1_es/sq1sci-es-1.scummvm</path>
+		<name>Space Quest 1 - Roger Wilco In The Sarien Encounter</name>
+		<desc>Nuestro personaje (al que podemos dar el nombre que queramos, por defecto Roger Wilco) es miembro de la tripulación de la nave Arcada como parte del personal de limpieza (un limpiador espacial). Dentro de la nave se lleva a cabo el experimento de un dispositivo llamado Generador Estelar (una parodia del Dispositivo Génesis de la serie Star Trek).nnAl salir del armario de la limpieza, se encuentra que la nave ha sido asaltada por unos seres extraterrestres conocidos como Sariens, los cuales han matado a prácticamente toda la tripulación. Tras encontrar la tarjeta de una cápsula de emergencia en el cadáver de un compañero, logra escapar de la nave pero cae en el desertico planeta Kerona.nnAllí, casi sin agua y con el calor abrasante del planeta, logra contactar con una raza de alienígenas con forma de insecto que le piden que elimine a un monstruo conocido como Orat. Después de lograr la hazaña, la raza alienígena le lleva a un subterráneo donde le conceden un vehículo para que pueda llegar a una ciudad habitada, Ulence Flats (al revés, significa Flatulencias).nnTras muchas penurias, logra una nave espacial que le lleva a la nave Sarien, Deltaur, donde llega hasta el Generador Estelar, el cual activa en modo de autodestrucción y escapa de la nave Sarien.nnUna vez ya en su planeta natal, Xenon, gracias a sus logros y por haber detenido a los Sariens, le conceden la Mopa Dorada.nn</desc>
+		<image>./snaps/sq1-amiga.jpg</image>
+		<video>./snaps/sq1-amiga.mp4</video>
+		<marquee>./marquees/sq1-amiga-marquee.png</marquee>
+		<fanart>./other/fanart/Space_Quest_1/sq1-amiga.png</fanart>
+		<titleshot>./other/titleshot/Space_Quest_1/sq1-amiga.png</titleshot>
+		<manual>./other/manual/Space_Quest_1/sq1-amiga.pdf</manual>
+		<map>./other/map/Space_Quest_1/sq1-amiga.pdf</map>
+		<rating>0.75</rating>
+		<releasedate>19910101T000000</releasedate>
+		<developer>Sierra</developer>
+		<publisher>Sierra</publisher>
+		<genre>Aventura gráfica</genre>
+		<lang>es</lang>
+		<thumbnail_>./other/thumbnail/Space_Quest_1/sq1-amiga.png</thumbnail_>
+		<news>./other/news/Space_Quest_1/sq1-amiga.pdf</news>
+	</game>
+	<game>
+		<path>./Gabriel_Knight_2/gk2.scummvm</path>
+		<name>Gabriel Knight 2 - The Beast Within</name>
+		<desc>La segunda parte de la saga Gabriel Knight de Jane Jensen. Esta vez, la aventura "Point and Click" está completamente rodada con actores y muchos "FMV".		
+				
+Después del final de la primera parte, Gabriel reflexiona sin éxito sobre su nuevo libro en Ritter Castle. El Alm-Öhis local llama a la puerta y le pide al cazador de sombras que investigue una serie de asesinatos de lobos en los alrededores de Munich.				
+				
+Alternativamente, juegas con Gabriel Knight y la asistente Grace Nakimura. A pesar del escepticismo inicial, la búsqueda resulta ser una gran conspiración que se remonta a la época del Rey loco Luis II de Baviera.</desc>
+		<image>./snaps/gk2.jpg</image>
+		<video>./snaps/gk2.mp4</video>
+		<marquee>./marquees/gk2-marquee.png</marquee>
+		<fanart>./other/fanart/Gabriel_Knight_2/gk2.png</fanart>
+		<titleshot>./other/titleshot/Gabriel_Knight_2/gk2.png</titleshot>
+		<manual>./other/manual/Gabriel_Knight_2/gk2.pdf</manual>
+		<map>./other/map/Gabriel_Knight_2/gk2.pdf</map>
+		<rating>0</rating>
+		<releasedate>19950101T000000</releasedate>
+		<developer>Sierra On-Line Ltd.</developer>
+		<publisher>Sierra On-Line Ltd.</publisher>
+		<genre>Aventura</genre>
+		<lang>es</lang>
+		<news>./other/news/Gabriel_Knight_2/gk2.pdf</news>
+		<thumbnail_>./other/thumbnail/Gabriel_Knight_2/gk2.png</thumbnail_>
+	</game>
+	<game>
+		<path>./Geisha/geisha-es.scummvm</path>
+		<name>Geisha</name>
+		<desc>Aventura de humor para adultos de Coktel Vision ambientada en Japón. El protagonista viaja allí para rescatar a su novia, raptada por una organización siniestra, y se enfrenta a situaciones disparatadas y a minijuegos. Contiene escenas eróticas.</desc>
+		<image>./snaps/geisha.jpg</image>
+		<video>./snaps/geisha.mp4</video>
+		<marquee>./marquees/geisha-es-marquee.png</marquee>
+		<fanart>./other/fanart/Geisha/geisha-es.png</fanart>
+		<titleshot>./other/titleshot/Geisha/geisha-es.png</titleshot>
+		<manual>./other/manual/Geisha/geisha-es.pdf</manual>
+		<map>./other/map/Geisha/geisha-es.pdf</map>
+		<rating>0</rating>
+		<releasedate>19901201T000000</releasedate>
+		<developer>Cocktel Vision</developer>
+		<publisher>Cocktel Vision</publisher>
+		<genre>Aventura gráfica</genre>
+		<lang>es</lang>
+		<news>./other/news/Geisha/geisha-es.pdf</news>
+		<thumbnail_>./other/thumbnail/Geisha/geisha-es.png</thumbnail_>
+	</game>
+	<game>
+		<path>./Space_Quest_3/sq3-amiga.scummvm</path>
+		<name>Space Quest 3 - The Pirates Of Pestulon</name>
+		<desc>Después de haber escapado del asteroide de Vohaul en Space Quest II, Roger Wilco, dentro de una cámara de hibernación en una pequeña nave, flota a la deriva hasta que es recogido por error por una nave que recoge basura espacial. Despierto, sin saber ni dónde está ni qué ha sido de la Federación Estelar, logra avanzar por la nave y huir de la misma en el Cosmopato de Aluminio (una parodia del Halcón Milenario).nnPero los problemas de Roger no acaban aquí, porque debido a sus deudas en la anterior entrega (las cuales le perseguirán hasta la quinta entrega), deberá deshacerse de Android el Aniquilador, una especie de "Terminator" enviado por el servicio postal para destruir a Roger.nnPronto se ve envuelto en una cruzada para liberar a dos de los mejores programadores de la galaxia, Los Dos Tíos de Andrómeda, secuestrados por la perversa compañía ScumSoft dirigida por Elmo Pug. Ambos deberán luchar dentro de unos robots gigantes (mechas) en una batalla épica que decidirá el destino lúdico del Universo.nn</desc>
+		<image>./snaps/sq3-amiga.jpg</image>
+		<video>./snaps/sq3-amiga.mp4</video>
+		<marquee>./marquees/sq3-amiga-marquee.png</marquee>
+		<fanart>./other/fanart/Space_Quest_3/sq3-amiga.png</fanart>
+		<titleshot>./other/titleshot/Space_Quest_3/sq3-amiga.png</titleshot>
+		<manual>./other/manual/Space_Quest_3/sq3-amiga.pdf</manual>
+		<map>./other/map/Space_Quest_3/sq3-amiga.pdf</map>
+		<rating>0.75</rating>
+		<releasedate>19890322T000000</releasedate>
+		<developer>Sierra</developer>
+		<publisher>Sierra</publisher>
+		<genre>Aventura gráfica</genre>
+		<lang>en</lang>
+		<thumbnail_>./other/thumbnail/Space_Quest_3/sq3-amiga.png</thumbnail_>
+		<news>./other/news/Space_Quest_3/sq3-amiga.pdf</news>
+	</game>
+	<game>
+		<path>./Space_Quest_4/sq4-amiga.scummvm</path>
+		<name>Space Quest 4 - Roger Wilco And The Time Rippers</name>
+		<desc>Después de los eventos de Space Quest III, Roger Wilco decide ir a tomarse un descanso a una taberna espacial en Magmetheus. Allí es asaltado por una especie de policías cibernéticos, siendo no mas que meras marionetas controladas por su némesis, Sludge Vohaul, el cual sobrevivió a la explosión del asteroide en Space Quest II.nnCuando iban a acabar con su vida, es ayudado por dos desconocidos y enviado a otra época, al futuro Space Quest XII. Allí descubre que Vohaul se ha convertido en un ser virtual y ha destruído la ciudad natal de Roger, Xenon, convirtiendo a los supervivientes en zombis o esclavos.nnRoger deberá viajar por distintas épocas, futuras y pasadas, hasta lograr acabar con la amenaza de Vohaul de una vez por todas.nn</desc>
+		<image>./snaps/sq4-amiga.jpg</image>
+		<video>./snaps/sq4-amiga.mp4</video>
+		<marquee>./marquees/sq4-amiga-marquee.png</marquee>
+		<fanart>./other/fanart/Space_Quest_4/sq4-amiga.png</fanart>
+		<titleshot>./other/titleshot/Space_Quest_4/sq4-amiga.png</titleshot>
+		<manual>./other/manual/Space_Quest_4/sq4-amiga.pdf</manual>
+		<map>./other/map/Space_Quest_4/sq4-amiga.pdf</map>
+		<rating>0.8</rating>
+		<releasedate>19910101T000000</releasedate>
+		<developer>Sierra</developer>
+		<publisher>Sierra</publisher>
+		<genre>Aventura gráfica</genre>
+		<lang>es</lang>
+		<thumbnail_>./other/thumbnail/Space_Quest_4/sq4-amiga.png</thumbnail_>
+		<news>./other/news/Space_Quest_4/sq4-amiga.pdf</news>
+	</game>
+	<game>
+		<path>./Space_Quest_5/sq5-es.scummvm</path>
+		<name>Space Quest 5 - The New Mutation</name>
+		<desc>En la penúltima entrega de Space Quest nos encontramos con que Roger Wilco ha logrado entrar como cadete espacial, aunque para su desgracia acaba trabajando como basurero del universo, quitando chatarras y desperdicios por el espacio. Nadie lo respeta, ni siquiera su tripulación, y un oficial le tiene manía, pero aun con todo se las arreglará para ser el héroe, a pesar de su legendaria torpeza.</desc>
+		<image>./snaps/sq5.png</image>
+		<video>./snaps/sq5.mp4</video>
+		<marquee>./marquees/sq5-es-marquee.png</marquee>
+		<fanart>./other/fanart/Space_Quest_5/sq5-es.png</fanart>
+		<titleshot>./other/titleshot/Space_Quest_5/sq5-es.png</titleshot>
+		<manual>./other/manual/Space_Quest_5/sq5-es.pdf</manual>
+		<map>./other/map/Space_Quest_5/sq5-es.pdf</map>
+		<rating>0</rating>
+		<releasedate>19930101T000000</releasedate>
+		<developer>Sierra On-Line, Inc.</developer>
+		<publisher>Sierra On-Line, Inc.</publisher>
+		<genre>Aventura</genre>
+		<lang>es</lang>
+		<news>./other/news/Space_Quest_5/sq5-es.pdf</news>
+		<thumbnail_>./other/thumbnail/Space_Quest_5/sq5-es.png</thumbnail_>
+	</game>
+	<game>
+		<path>./The_7th_Guest/t7g.scummvm</path>
+		<name>The 7th Guest</name>
+		<desc>La mansion de Henry Stauf ha permanecido abandonada por tanto tiempo que nadie se atreve a recordar de la ultima vez. Stauf era un maestro en la creacion de juguetes; en especial los rompecabezas y su extraña casa era su mas grande creacion. Ahora, la mansion se encuentra vacia, pudriendose desde que los niños comenzaron a morir, desde que el sexto huesped llego. Ahora, solo quedan las luces tenebrosas y las tetricas canciones de rimas de los niños...		
+Derepente, te encuentras en la casa. Te mueves de un cuarto embrujado a otro, cada paso mas aterrador. Las escenas de esa noche de horror cobran vida ya que el juego de Stauf no se ha terminado. Existieron seis huespedes que el mundo conocio... y hubo uno mas. La mansion de Stauf vive una vez mas y solo tu puedes dar fin a la pesadilla y conocer el secreto del 7o huesped.</desc>
+		<image>./snaps/t7g.jpg</image>
+		<video>./snaps/t7g.mp4</video>
+		<marquee>./marquees/t7g-marquee.png</marquee>
+		<fanart>./other/fanart/The_7th_Guest/t7g.png</fanart>
+		<titleshot>./other/titleshot/The_7th_Guest/t7g.png</titleshot>
+		<manual>./other/manual/The_7th_Guest/t7g.pdf</manual>
+		<map>./other/map/The_7th_Guest/t7g.pdf</map>
+		<releasedate>19930101T000000</releasedate>
+		<developer>Trilobyte</developer>
+		<publisher>Virgin</publisher>
+		<genre>Aventura</genre>
+		<lang>en</lang>
+		<news>./other/news/The_7th_Guest/t7g.pdf</news>
+		<thumbnail_>./other/thumbnail/The_7th_Guest/t7g.png</thumbnail_>
+	</game>
+	<game>
+		<path>./The_Dig/dig-es.scummvm</path>
+		<name>The Dig</name>
+		<desc>Un asteroide del tamaño de una pequeña luna se encuentra en trayectoria de colisión con la Tierra, y sólo el veterano comandante de la NASA Boston Low tiene la experiencia necesaria para detenerlo. En su viaje le acompañan la galardonada periodista Maggie Robbins y el prestigioso geólogo Ludger Brink. Ken Borden y Cora Miles les prestan apoyo desde el transbordador espacial.		
+				
+Una vez que logran desviar la trayectoria de Atila (nombre con el que fue bautizado el asteroide) mediante cargas nucleares, Low, Brink y Robbins proceden a realizar una inspección rutinaria en la superficie del mismo, durante la cual accionan sin querer un mecanismo que convierte al asteroide en una especie de nave espacial.				
+				
+El equipo es transportado a través de la galaxia hasta un desolado planeta, que Brink bautiza como Cocytus, en referencia al noveno círculo del Infierno de Dante. El inhóspito paisaje muestra señales de haber sido hogar de una evolucionada civilización, con restos de sofisticada arquitectura, avanzada tecnología y una intrincada red de túneles subterráneos.				
+				
+Pero allí no hay nadie.</desc>
+		<image>./snaps/the_dig.jpg</image>
+		<video>./snaps/the_dig.mp4</video>
+		<marquee>./marquees/The_Dig-marquee.png</marquee>
+		<fanart>./other/fanart/The_Dig/dig-es.png</fanart>
+		<titleshot>./other/titleshot/The_Dig/dig-es.png</titleshot>
+		<manual>./other/manual/The_Dig/dig-es.pdf</manual>
+		<map>./other/map/The_Dig/dig-es.pdf</map>
+		<rating>0.63333</rating>
+		<releasedate>19950101T000000</releasedate>
+		<developer>LucasArts</developer>
+		<publisher>LucasArts</publisher>
+		<genre>Aventura</genre>
+		<lang>es</lang>
+		<news>./other/news/The_Dig/dig-es.pdf</news>
+		<thumbnail_>./other/thumbnail/The_Dig/dig-es.png</thumbnail_>
+	</game>
+	<game>
+		<path>./The_Legend_of_Kyrandia_1/kyra1-es.scummvm</path>
+		<name>The Legend Of Kyrandia 1</name>
+		<desc>¡Ven al reino donde la magia es real!nnKyrandia es una tierra de oscuros bosques misteriosos y dragones adormilados. Un reino de fantasía donde los rubíes crecen en los árboles y la magia abunda. ¿Quién iba a imaginarse que una tierra tan idílica conduciría al asesinato?nnAlgunos cuentan que el bufón de la corte, Malcolm, estaba loco desde un principio. otros dicen que lo que le hizo enloquecer fue su ardiente deseo de poseer la Kyragema y poco a poco perdió la razón llegando a esclavizar el pacífico reino del rey William, el único protector de la poderosa piedra preciosa que es la fuente de toda la magia en Kyrandia.nnComo legítimo heredero del reino de Kyrandia, debes perseguir al escurridizo Malcolm para poder recobrar la Kyragema. Sólo entonces podrás reclamar el trono y devolver la armonía a la tierra de Kyrandia.nn</desc>
+		<image>./snaps/kyra1-es.jpg</image>
+		<video>./snaps/kyra1-es.mp4</video>
+		<marquee>./marquees/kyra1-es-marquee.png</marquee>
+		<fanart>./other/fanart/The_Legend_of_Kyrandia_1/kyra1-es.png</fanart>
+		<titleshot>./other/titleshot/The_Legend_of_Kyrandia_1/kyra1-es.png</titleshot>
+		<manual>./other/manual/The_Legend_of_Kyrandia_1/kyra1-es.pdf</manual>
+		<map>./other/map/The_Legend_of_Kyrandia_1/kyra1-es.pdf</map>
+		<rating>0.6</rating>
+		<releasedate>19920101T000000</releasedate>
+		<developer>Westwood Studios</developer>
+		<publisher>Westwood Studios</publisher>
+		<genre>Aventura gráfica</genre>
+		<lang>es</lang>
+		<thumbnail_>./other/thumbnail/The_Legend_of_Kyrandia_1/kyra1-es.png</thumbnail_>
+		<news>./other/news/The_Legend_of_Kyrandia_1/kyra1-es.pdf</news>
+	</game>
+	<game>
+		<path>./The_Legend_of_Kyrandia_2/kyra2-cd.scummvm</path>
+		<name>The Legend Of Kyrandia 2 - The Hand Of Fate</name>
+		<desc>Años después, Zanthia, una joven hechicera del juego anterior, descubre que la isla de kyrandia está desapareciendo. La Mano (una mano gigante, asistente de Marko) planea obtener la piedra del centro del mundo para salvar Kyrandia. Elige a Zanthia como encargada de obtener esa piedra de vuelta. La Mano, que se supone que es parte de un malvado mago gigante, es el culpable realmente de las penurias que vivía el reino. Zanthia, entonces, debe luchar contra ella y desbaratar sus planes.</desc>
+		<image>./snaps/kyra2-cd.jpg</image>
+		<video>./snaps/kyra2-cd.mp4</video>
+		<marquee>./marquees/kyra2-cd-marquee.png</marquee>
+		<fanart>./other/fanart/The_Legend_of_Kyrandia_2/kyra2-cd.png</fanart>
+		<titleshot>./other/titleshot/The_Legend_of_Kyrandia_2/kyra2-cd.png</titleshot>
+		<manual>./other/manual/The_Legend_of_Kyrandia_2/kyra2-cd.pdf</manual>
+		<map>./other/map/The_Legend_of_Kyrandia_2/kyra2-cd.pdf</map>
+		<rating>0.75</rating>
+		<releasedate>19940101T000000</releasedate>
+		<developer>Westwood Studios, Inc.</developer>
+		<publisher>Virgin</publisher>
+		<genre>Aventura gráfica</genre>
+		<lang>en</lang>
+		<news>./other/news/The_Legend_of_Kyrandia_2/kyra2-cd.pdf</news>
+		<thumbnail_>./other/thumbnail/The_Legend_of_Kyrandia_2/kyra2-cd.png</thumbnail_>
+	</game>
+	<game>
+		<path>./The_Legend_of_Kyrandia_3_es/kyra3.scummvm</path>
+		<name>The Legend of Kyrandia 3 - Malcolm's Revenge</name>
+		<desc>Gracias a un afortunado incidente que libera de su prisión mágica a nuestro bufón favorito, Malcolm regresa al mundo de los vivos con la intención de vengarse de Kallak y Marko, así como de demostrar su inocencia en el asesinato del antiguo y muerto rey.</desc>
+		<image>./snaps/kyra3.jpg</image>
+		<video>./snaps/kyra3.mp4</video>
+		<marquee>./marquees/kyra3-marquee.png</marquee>
+		<fanart>./other/fanart/The_Legend_of_Kyrandia_3/kyra3.png</fanart>
+		<titleshot>./other/titleshot/The_Legend_of_Kyrandia_3/kyra3.png</titleshot>
+		<manual>./other/manual/The_Legend_of_Kyrandia_3/kyra3.pdf</manual>
+		<map>./other/map/The_Legend_of_Kyrandia_3/kyra3.pdf</map>
+		<rating>0</rating>
+		<releasedate>19940101T000000</releasedate>
+		<developer>Westwood Studios, Inc.</developer>
+		<genre>Aventura</genre>
+		<lang>es</lang>
+		<news>./other/news/The_Legend_of_Kyrandia_3/kyra3.pdf</news>
+		<thumbnail_>./other/thumbnail/The_Legend_of_Kyrandia_3/kyra3.png</thumbnail_>
+	</game>
+	<game>
+		<path>./Toonstruck/toon-es.scummvm</path>
+		<name>Toonstruck</name>
+		<desc>Nos ponemos en la piel de Andrés Truido, un magnífico creador de dibujos animados que ve como a medida que pasa el tiempo, su increíble talento se desaprovecha a pasos agigantados. Andrés es el creador de la famosa serie de dibujos animados "Fluffy Fluffy Bun Bun", que se mantiene en pantalla desde hace 10 años, y que se desarrolla en un mundo lleno de lindos, amorosos y simpáticos conejitos.nnTruido, cuyo deseo fue crear una serie con su primer personaje, Flux Tarambana, tiene que mantener la calma, ya que su jefe le ha ordenado una renovación en la serie de dibujos - ahora Andrés tiene que dibujar en una sola noche una panda de graciosos conejitos... Un palo para nuestro protagonista. Durante la interminable y dura noche de trabajo, nuestro amigo Andrés se transporta sorprendentemente a la serie de animación, concretamente a Contentilandia.nnDesde siempre, Contentilandia ha sido un lugar feliz, hasta que apareció el maléfico Nefastus, conde de Malevolandia, que está sembrando el terror con su invento, el malificador, que convierte todo lo bueno en maléficas criaturas. Para poder regresar al mundo real, Andrés Truido tendrá que ayudar al rey de Contentilandia, el rey Hugo, a acabar con el malificador y destruir a Nefastus para siempre.nn</desc>
+		<emulator>libretro</emulator>
+		<core>scummvm_old</core>
+		<image>./snaps/toon-es.jpg</image>
+		<video>./snaps/toon-es.mp4</video>
+		<marquee>./marquees/toon-es-marquee.png</marquee>
+		<fanart>./other/fanart/Toonstruck/toon-es.png</fanart>
+		<titleshot>./other/titleshot/Toonstruck/toon-es.png</titleshot>
+		<manual>./other/manual/Toonstruck/toon-es.pdf</manual>
+		<map>./other/map/Toonstruck/toon-es.pdf</map>
+		<rating>0.8</rating>
+		<releasedate>19961031T000000</releasedate>
+		<developer>Burst</developer>
+		<publisher>Virgin</publisher>
+		<genre>Aventura gráfica</genre>
+		<lang>es</lang>
+		<news>./other/news/Toonstruck/toon-es.pdf</news>
+		<thumbnail_>./other/thumbnail/Toonstruck/toon-es.png</thumbnail_>
+	</game>
+	<game>
+		<path>./Touche_The_Adventures_of_the_Fifth_Musketeer/touche-es.scummvm</path>
+		<name>Touché: The Adventures of the Fifth Musketeer</name>
+		<desc>Francia, siglo XVII. Geoffroi Le Brun, un joven que quiere ser mosquetero, presencia la muerte de un mosquetero que le confía un mensaje, y con su sirviente Henri se lanza a resolver la conspiración que hay detrás. Aventura de humor con espadas, disfraces y mucha picaresca.</desc>
+		<image>./snaps/touche-es.jpg</image>
+		<video>./snaps/touche-es.mp4</video>
+		<marquee>./marquees/touche-es-marquee.png</marquee>
+		<fanart>./other/fanart/Touche_The_Adventures_of_the_Fifth_Musketeer/touche-es.png</fanart>
+		<titleshot>./other/titleshot/Touche_The_Adventures_of_the_Fifth_Musketeer/touche-es.png</titleshot>
+		<manual>./other/manual/Touche_The_Adventures_of_the_Fifth_Musketeer/touche-es.pdf</manual>
+		<map>./other/map/Touche_The_Adventures_of_the_Fifth_Musketeer/touche-es.pdf</map>
+		<rating>0</rating>
+		<releasedate>19950101T000000</releasedate>
+		<developer>Clipper Software</developer>
+		<publisher>U.S. Gold</publisher>
+		<genre>Aventura gráfica</genre>
+		<lang>es</lang>
+		<news>./other/news/Touche_The_Adventures_of_the_Fifth_Musketeer/touche-es.pdf</news>
+		<thumbnail_>./other/thumbnail/Touche_The_Adventures_of_the_Fifth_Musketeer/touche-es.png</thumbnail_>
+	</game>
+	<game>
+		<path>./Urban_Runner/urban-es.scummvm</path>
+		<name>Urban Runner</name>
+		<desc>Aventura con actores reales de Coktel Vision. Max, un periodista que investiga a la mafia, es acusado de un asesinato que no ha cometido y tiene que huir mientras intenta demostrar su inocencia. Se juega a contrarreloj: muchas decisiones hay que tomarlas antes de que lo atrapen.</desc>
+		<image>./snaps/urban.png</image>
+		<video>./snaps/urban.mp4</video>
+		<marquee>./marquees/urban-es-marquee.png</marquee>
+		<fanart>./other/fanart/Urban_Runner/urban-es.png</fanart>
+		<titleshot>./other/titleshot/Urban_Runner/urban-es.png</titleshot>
+		<manual>./other/manual/Urban_Runner/urban-es.pdf</manual>
+		<map>./other/map/Urban_Runner/urban-es.pdf</map>
+		<rating>0</rating>
+		<releasedate>19960101T000000</releasedate>
+		<developer>Cocktel Vision</developer>
+		<publisher>Sierra</publisher>
+		<genre>Aventura gráfica</genre>
+		<lang>es</lang>
+		<news>./other/news/Urban_Runner/urban-es.pdf</news>
+		<thumbnail_>./other/thumbnail/Urban_Runner/urban-es.png</thumbnail_>
+	</game>
+	<game>
+		<path>./Zak_McKracken/zak-fm.scummvm</path>
+		<name>Zak McKracken and the Alien Mindbenders</name>
+		<desc>Zak McKracken es un reportero, a lo Clark Kent, y tiene que salvar la tierra de los extraterrestres que tienen una máquina para reducir el CI, dejando a todos los humanos pájaros. Tienes a cuatro fistros para luchar contra ellos - Zak y Annie en la Tierra, y Melissa y Leslie en Marte.		
+				
+Ojo como llegan las dos zorongas a Marte en una flagoneta con alas, como la de "La Loca Historia de la Guerra de las Galaxias", me parece que se llamaba así, aquella del Rick Moranis haciendo de Darth Vader con el cabezón, el John Candy de perro, y el Bill Pulman de héroe. Que decía el Rick - "Peinad todo el planeta" y salían todos con un peazo de peine pasándolo por el desierto... ja ja ja.				
+				
+Siguen con las mismas paranoias del Maniac y de los que los siguen. Te puedes encontrar a una ardilla con dos cabezas y te das cuenta que en el inventario hay un palo de golf. A quién no se le ocurre - "usar palo de golf con ardilla de dos cabezas". Pues si que lo hace y pone - "oh! se ha muerto". O petar un huevo en un microondas para que una azafata esté despistada... en fin, como no sea con una guía en la mano está un poco chungo.				
+				
+Hay que decir que junto con el Maniac se puede considerar como todo un clásico.</desc>
+		<emulator>libretro</emulator>
+		<core>scummvm</core>
+		<image>./snaps/zak-fm.png</image>
+		<video>./snaps/zak-fm.mp4</video>
+		<marquee>./marquees/zak-fm-marquee.png</marquee>
+		<fanart>./other/fanart/Zak_McKracken/zak-fm.png</fanart>
+		<titleshot>./other/titleshot/Zak_McKracken/zak-fm.png</titleshot>
+		<manual>./other/manual/Zak_McKracken/zak-fm.pdf</manual>
+		<map>./other/map/Zak_McKracken/zak-fm.pdf</map>
+		<rating>0</rating>
+		<releasedate>19880101T000000</releasedate>
+		<developer>LucasArts</developer>
+		<publisher>LucasArts</publisher>
+		<genre>Aventura</genre>
+		<lang>es</lang>
+		<thumbnail_>./other/thumbnail/Zak_McKracken/zak-fm.png</thumbnail_>
+		<news>./other/news/Zak_McKracken/zak-fm.pdf</news>
+	</game>
+	<game>
+		<path>./I_Have_No_Mouth_and_I_Must_Scream/ihnm-es.scummvm</path>
+		<name>I Have No Mouth and I Must Scream</name>
+		<desc>Durante el estallido de la 3ª Guerra Mundial los gobiernos estadounidense, chino y ruso comienzan el desarrollo de un macrocomputador para conseguir sus objetivos bélicos, extendiendo componentes del ordenador a lo largo y ancho del planeta. Esta máquina recibe el nombre de Allied Mastercomputer, conocida más comúnmente con el acrónimo AM. Con el transcurso del tiempo, AM comienza a tomar consciencia de sí misma y llega a la misma conclusión que Descartes varios siglos atrás - «cogito ergo sum, I AM», «pienso, luego existo, yo SOY», ya que AM en inglés es la primera forma verbal de infinitivo del verbo "to be", "ser".		
+				
+Una vez despierta su mente, AM comienza a estudiar meticulosamente todas las formas posibles de acabar con la humanidad mediante el aprendizaje que le han inculcado sus propios creadores, por venganza ante su estado sedentario permanente. Una vez que abarca toda la información, liquida a todos los humanos del planeta dejando en sus entrañas a los únicos cinco supervivientes, cuatro hombres y una mujer, a los que tortura durante más de un siglo, prolongándoles continuamente su vida y, por tanto, una interminable vida de sufrimiento. Tras 109 años de martirio, otorga a los cinco humanos una oportunidad para ser libres jugando a un maquiavélico juego que les recordará su pasado oscuro a cada uno de ellos.</desc>
+		<emulator>libretro</emulator>
+		<core>scummvm_old</core>
+		<image>./snaps/ihnm-es.jpg</image>
+		<video>./snaps/ihnm-es.mp4</video>
+		<marquee>./marquees/ihnm-es-marquee.png</marquee>
+		<fanart>./other/fanart/I_Have_No_Mouth_and_I_Must_Scream/ihnm-es.png</fanart>
+		<titleshot>./other/titleshot/I_Have_No_Mouth_and_I_Must_Scream/ihnm-es.png</titleshot>
+		<manual>./other/manual/I_Have_No_Mouth_and_I_Must_Scream/ihnm-es.pdf</manual>
+		<map>./other/map/I_Have_No_Mouth_and_I_Must_Scream/ihnm-es.pdf</map>
+		<rating>0.75</rating>
+		<releasedate>19951031T000000</releasedate>
+		<developer>The Dreamers Guild</developer>
+		<publisher>Cyberdreams</publisher>
+		<genre>Aventura gráfica</genre>
+		<lang>es</lang>
+		<news>./other/news/I_Have_No_Mouth_and_I_Must_Scream/ihnm-es.pdf</news>
+		<thumbnail_>./other/thumbnail/I_Have_No_Mouth_and_I_Must_Scream/ihnm-es.png</thumbnail_>
+	</game>
+	<game>
+		<path>./Simon_The_Sorcerer_2/simon2-cd-es.scummvm</path>
+		<name>Simon The Sorcerer 2 - The Lion The Wizard And The Wardrobe</name>
+		<desc>En esta ocasión, Sórdido vuelve a la vida como un espíritu que consigue volver al mundo de los vivos cuando el padre de un aldeano aprendiz de brujo, Runt, quema su libro de magia y lo tira al centro de un pentagrama en el suelo. Para poder vengarse de Simon, Sórdido envía un armario mágico directamente a su casa que debería enviarlo directamente a la fortaleza infernal del mismísimo Sórdido. Por un error, el armario lo lleva enfrente de la tienda de magia de Calypso. Juntos descubren que, para poder volver a casa, Simon necesita encontrar un combustible extremadamente potente denominado "Blandimoco". Por supuesto, nada es tan sencillo como parece, y los acontecimientos complican la trama a medida que avanza el juego. 		
+El humor en esta aventura es bastante más ácido y adolescente, con bastantes alusiones sexuales, y con un Simon mucho más grosero, insultante, y sobre todo divertido.</desc>
+		<emulator>libretro</emulator>
+		<core>scummvm_old</core>
+		<image>./snaps/simon2-cd-es.jpg</image>
+		<video>./snaps/simon2-cd-es.mp4</video>
+		<marquee>./marquees/simon2-cd-es-marquee.png</marquee>
+		<fanart>./other/fanart/Simon_The_Sorcerer_2/simon2-cd-es.png</fanart>
+		<titleshot>./other/titleshot/Simon_The_Sorcerer_2/simon2-cd-es.png</titleshot>
+		<manual>./other/manual/Simon_The_Sorcerer_2/simon2-cd-es.pdf</manual>
+		<map>./other/map/Simon_The_Sorcerer_2/simon2-cd-es.pdf</map>
+		<rating>0.75</rating>
+		<releasedate>19950102T000000</releasedate>
+		<developer>Adventure Soft</developer>
+		<publisher>Adventure Soft</publisher>
+		<genre>Aventura gráfica</genre>
+		<lang>es</lang>
+		<news>./other/news/Simon_The_Sorcerer_2/simon2-cd-es.pdf</news>
+		<thumbnail_>./other/thumbnail/Simon_The_Sorcerer_2/simon2-cd-es.png</thumbnail_>
+	</game>
+	<game>
+		<path>./Ween_The_Prophecy/ween-amiga-gb.scummvm</path>
+		<name>Ween - La profecía</name>
+		<desc>This point and click adventure takes a fantasy setting, in which you play a Wizard deemed to be â€˜goodâ€™ taking on a less good one. To fulfill the prophecy you have been given in a limited time of 3 days, he must go on 3 quests, solving various puzzles along the way to be rewarded 3 grains of sand, that he must place in a hourglass to kill an evil wizard. Objects around the levels are always detected by the cursor, making each screen and the challenges within quick to comprehend. Generally you have to solve each puzzle in sequence.		
+				
+Like the companys Gobliins Series, the interface is simplified, and the game has a heavier focus on self-sufficient puzzles than other traditional adventures. The game experiments with the toning of the graphics, using a faux-sepia style outside and some bright colours inside, which changes the atmosphere somewhat.</desc>
+		<image>./snaps/ween-amiga-gb.jpg</image>
+		<video>./snaps/ween-amiga-gb.mp4</video>
+		<marquee>./marquees/ween-amiga-gb-marquee.png</marquee>
+		<fanart>./other/fanart/Ween_The_Prophecy/ween-amiga-gb.png</fanart>
+		<titleshot>./other/titleshot/Ween_The_Prophecy/ween-amiga-gb.png</titleshot>
+		<manual>./other/manual/Ween_The_Prophecy/ween-amiga-gb.pdf</manual>
+		<map>./other/map/Ween_The_Prophecy/ween-amiga-gb.pdf</map>
+		<rating>0</rating>
+		<releasedate>19920101T000000</releasedate>
+		<genre>Aventura gráfica</genre>
+		<lang>es</lang>
+		<news>./other/news/Ween_The_Prophecy/ween-amiga-gb.pdf</news>
+		<thumbnail_>./other/thumbnail/Ween_The_Prophecy/ween-amiga-gb.png</thumbnail_>
+	</game>
+	<game>
+		<path>./Kings_Quest_3/kq3.scummvm</path>
+		<name>King's Quest III: To Heir Is Human</name>
+		<desc>Gwydion es un joven que vive esclavizado desde que nació por el malvado brujo Mannanan, como un sirviente encargado de realizar todas sus tareas domésticas, y bajo la permanente amenaza de que si intenta abandonar la mansión donde ambos residen, será ejecutado. Sin embargo, aprovechando cualquier ausencia del mago, Gwydion comienza a explorar mundo, con la intuición de que él no pertenece a ese lugar, así como las zonas prohibidas de la mansión, donde Mannanan elabora sus hechizos. Así, comienza a aprender a realizar hechizos mágicos, y con uno de ellos transforma a Mannanan en un gato, liberándose de él.nnDespués, en su camino descubrirá por un oráculo que debe viajar hasta el reino de Daventry, al otro lado del mar, para encontrar las respuestas a todas sus preguntas. Al llegar allí, descubre que el reino está siendo asolado por un dragón, que ha secuestrado a la princesa Rosella, hija de los reyes Graham y Valanice, y se enterará al mismo tiempo de que su verdadero nombre es Alexander, que es el hermano gemelo de Rosella y que fue robado de su cuna por Mannanan 18 años atrás. Ahora, Alexander debe rescatar a Rosella antes de que el dragón le haga daño...nn</desc>
+		<image>./snaps/kq3.png</image>
+		<video>./snaps/kq3.mp4</video>
+		<marquee>./marquees/kq3-marquee.png</marquee>
+		<fanart>./other/fanart/Kings_Quest_3/kq3.png</fanart>
+		<titleshot>./other/titleshot/Kings_Quest_3/kq3.png</titleshot>
+		<manual>./other/manual/Kings_Quest_3/kq3.pdf</manual>
+		<map>./other/map/Kings_Quest_3/kq3.pdf</map>
+		<rating>0</rating>
+		<releasedate>19860101T000000</releasedate>
+		<developer>Sierra</developer>
+		<publisher>Sierra</publisher>
+		<genre>Aventura</genre>
+		<players>2</players>
+		<lang>en</lang>
+		<news>./other/news/Kings_Quest_3/kq3.pdf</news>
+		<thumbnail_>./other/thumbnail/Kings_Quest_3/kq3.png</thumbnail_>
+	</game>
+	<game>
+		<path>./Indiana_Jones_and_the_Last_Crusade/indy3-vga.scummvm</path>
+		<name>Indiana Jones and the Last Crusade</name>
+		<desc>Indy está con nosotros de nuevo, en otra de sus intrépidas aventuras. En este caso, la última cruzada, donde se enfrentará a peligros inesperados, en especial a los alemanes. 		
+Europa, 1938.  Ahora Adolf Hitler anda detrás del talismán más poderoso de todos - el Santo Grial. Afortunadamente, Indiana Jones está ahí para interponerse en su camino. Y esta vez, él tiene a su padre con él. Los malos están todo el camino cerca tuyo - Nazis, mercenarios, traidores y espías. Sin mencionar todo lo que la Luftwaffe puede lanzar contra ti. 				
+¿Puedes manejarlo? Si tú puedes, podrías tener un I.Q. (Cociente Indy) más alto que el propio hombre del látigo y el sombrero.</desc>
+		<image>./snaps/indy3.png</image>
+		<video>./snaps/indy3.mp4</video>
+		<marquee>./marquees/indy3-vga-marquee.png</marquee>
+		<fanart>./other/fanart/Indiana_Jones_and_the_Last_Crusade/indy3-vga.png</fanart>
+		<titleshot>./other/titleshot/Indiana_Jones_and_the_Last_Crusade/indy3-vga.png</titleshot>
+		<manual>./other/manual/Indiana_Jones_and_the_Last_Crusade/indy3-vga.pdf</manual>
+		<map>./other/map/Indiana_Jones_and_the_Last_Crusade/indy3-vga.pdf</map>
+		<rating>0</rating>
+		<releasedate>19890101T000000</releasedate>
+		<developer>Lucasfilm Games</developer>
+		<publisher>Lucasfilm Games</publisher>
+		<genre>Aventura</genre>
+		<lang>es</lang>
+		<news>./other/news/Indiana_Jones_and_the_Last_Crusade/indy3-vga.pdf</news>
+		<thumbnail_>./other/thumbnail/Indiana_Jones_and_the_Last_Crusade/indy3-vga.png</thumbnail_>
+	</game>
+	<game>
+		<path>./Maniac_Mansion_2/tentacle-es.scummvm</path>
+		<name>Day of the Tentacle</name>
+		<desc>Con gráficos de dibujos animados y musiquilla pegadiza, El Día del Tentáculo ofrece una historia original, paranoica como pocas y muy divertida, siendo la secuela de Maniac Mansion. En el desarrollo de la historia las acciones del pasado, del presente y del futuro se habrán de coordinar gracias a las acciones de Bernard (presente), Hoagie (que acaba en el pasado) y Laverne (que viaja a un futuro lleno de tentáculos...) para impedir la inminente conquista del mundo por los malvados tentáculos, encabezados por el ambicioso tentáculo morado.</desc>
+		<image>./snaps/tentacle.png</image>
+		<video>./snaps/tentacle.mp4</video>
+		<marquee>./marquees/tentacle-marquee.png</marquee>
+		<fanart>./other/fanart/Maniac_Mansion_2/tentacle.png</fanart>
+		<titleshot>./other/titleshot/Maniac_Mansion_2/tentacle.png</titleshot>
+		<manual>./other/manual/Maniac_Mansion_2/tentacle.pdf</manual>
+		<map>./other/map/Maniac_Mansion_2/tentacle.pdf</map>
+		<rating>0</rating>
+		<releasedate>19930101T000000</releasedate>
+		<developer>LucasArts</developer>
+		<publisher>LucasArts</publisher>
+		<genre>Aventura</genre>
+		<lang>es</lang>
+		<thumbnail_>./other/thumbnail/Maniac_Mansion_2/tentacle.png</thumbnail_>
+		<news>./other/news/Maniac_Mansion_2/tentacle.pdf</news>
+	</game>
+	<game>
+		<path>./Leisure_Suit_Larry_1/lsl1sci-es.scummvm</path>
+		<name>Leisure Suit Larry 1 - In the Land of the Lounge Lizards</name>
+		<desc>¡¡IMPORTANTE!! Si quieres saltar las preguntas del inicio pulsa START para sacar el menú y LOAD para cargar "proteccion". Aparecerás ya en la puerta del bar.		
+				
+		La historia involucra a Larry Laffer, que a sus 38 años comienza a buscar el amor y nuevas experiencias en la ciudad ficticia de "Lost Wages". Sin contar a los personajes accesorios, Larry se relaciona con una prostituta (que no satisface su necesidad de amor sino solamente su lujuria); Fawn, una mujer materialista que se casa con él para quitarle su dinero; Faith, que ya tiene a otro novio; y finalmente a Eve que es a quien Larry ama al final del juego (aunque no de la saga).		
+				
+La ciudad posee diversos escenarios - el "Lefty's Bar" donde comienza el juego, un almacén, una discoteca, un casino y una iglesia para bodas rápidas. Normalmente es necesario llamar a un taxi para ir de unos sitios a otros - sólo están adjuntos el almacén y la discoteca, y el casino y la iglesia. Si se avanza más se entra a callejones oscuros donde un asesino mata a Larry a menos que salga deprisa, y si se intenta cruzar la calle se es atropellado por un auto; ambas situaciones que hacen perder el juego.</desc>
+		<image>./snaps/lsl1sci.png</image>
+		<video>./snaps/lsl1sci.mp4</video>
+		<marquee>./marquees/lsl1sci-es-marquee.png</marquee>
+		<fanart>./other/fanart/Leisure_Suit_Larry_1/lsl1sci-es.png</fanart>
+		<titleshot>./other/titleshot/Leisure_Suit_Larry_1/lsl1sci-es.png</titleshot>
+		<manual>./other/manual/Leisure_Suit_Larry_1/lsl1sci-es.pdf</manual>
+		<map>./other/map/Leisure_Suit_Larry_1/lsl1sci-es.pdf</map>
+		<rating>0</rating>
+		<releasedate>19910101T000000</releasedate>
+		<developer>Sierra</developer>
+		<publisher>Sierra</publisher>
+		<genre>Aventura</genre>
+		<lang>es</lang>
+		<thumbnail_>./other/thumbnail/Leisure_Suit_Larry_1/lsl1sci-es.png</thumbnail_>
+		<news>./other/news/Leisure_Suit_Larry_1/lsl1sci-es.pdf</news>
+	</game>
+	<game>
+		<path>./Loom/loom-fm.scummvm</path>
+		<name>Loom</name>
+		<desc>Loom (Telar en español) fue el cuarto juego en usar el lenguaje de script SCUMM. El juego sigue a Bobbin Threadbare mientras aprende a usar sus poderes a través de su bastón mágico y salva al mundo del Señor del Caos, que estaba desenredando el Telar (la fuente de poder para los miembros del gremio de tejedores). 		
+				
+La versión de CD de FM Towns presentó gráficos VGA mejorados de 256 colores y una nueva banda sonora digital. El diálogo y los elementos de la historia se mantuvieron mayoritariamente sin cambios con respecto a la versión EGA original, aunque al menos una escena fue parcialmente censurada de sangre y algunos elementos del diseño visual fueron eliminados.</desc>
+		<image>./snaps/loom-fm.png</image>
+		<video>./snaps/loom-fm.mp4</video>
+		<marquee>./marquees/loom-fm-marquee.png</marquee>
+		<fanart>./other/fanart/Loom/loom-fm.png</fanart>
+		<titleshot>./other/titleshot/Loom/loom-fm.png</titleshot>
+		<manual>./other/manual/Loom/loom-fm.pdf</manual>
+		<map>./other/map/Loom/loom-fm.pdf</map>
+		<rating>0</rating>
+		<releasedate>19910401T000000</releasedate>
+		<developer>Lucasfilm Games LLC</developer>
+		<publisher>Fujitsu Interactive</publisher>
+		<genre>Aventura</genre>
+		<lang>es</lang>
+		<news>./other/news/Loom/loom-fm.pdf</news>
+		<thumbnail_>./other/thumbnail/Loom/loom-fm.png</thumbnail_>
+	</game>
+	<game>
+		<path>./EcoQuest_2/ecoquest2-es.scummvm</path>
+		<name>EcoQuest 2 - Lost Secret of the Rainforest</name>
+		<desc>El joven Adam Greene y su padre Noah, un ecologista, llegan a un país del tercer mundo para estudiar las selvas. Después de separarse de su padre, Adam se aventura solo en la selva, para descubrir el secreto del misterioso Forest Heart, encontrar la perdida Ciudad de Oro e intentar ayudar a las personas que se encuentran en peligro.</desc>
+		<image>./snaps/ecoquest2.jpg</image>
+		<video>./snaps/ecoquest2.mp4</video>
+		<marquee>./marquees/ecoquest2-es-marquee.png</marquee>
+		<fanart>./other/fanart/EcoQuest_2/ecoquest2-es.png</fanart>
+		<titleshot>./other/titleshot/EcoQuest_2/ecoquest2-es.png</titleshot>
+		<manual>./other/manual/EcoQuest_2/ecoquest2-es.pdf</manual>
+		<map>./other/map/EcoQuest_2/ecoquest2-es.pdf</map>
+		<rating>0.7</rating>
+		<releasedate>19930101T000000</releasedate>
+		<developer>Sierra</developer>
+		<publisher>Sierra</publisher>
+		<genre>Aventura gráfica</genre>
+		<lang>es</lang>
+		<thumbnail_>./other/thumbnail/EcoQuest_2/ecoquest2-es.png</thumbnail_>
+		<news>./other/news/EcoQuest_2/ecoquest2-es.pdf</news>
+	</game>
+	<game>
+		<path>./EcoQuest_disk/ecoquest-es.scummvm</path>
+		<name>EcoQuest - The Search for Cetus</name>
+		<desc>En EcoQuest - The Search for Cetus, juegas como un niño llamado Adam, quien es el hijo de un ecologista y aprendió a valorar la preservación de la Tierra. El juego comienza con Adam mudándose a un nuevo lugar, sin amigos. ¿Qué tiene que hacer un chico nuevo? Bueno, si respondiste "Hacerce amigo de un delfín que habla y comenzar una aventura bajo el mar para salvar el océano," estarías en lo correcto! Lo que comienza como una simple amistad con el delfín que habla, Delphinius, pronto explota cuando el te pide ayuda para ayudar a su ciudad submarina. Dejando atrás el mundo de la superficie, Adam comienza una aventura que involucra el descubrimiento de su papel en la profecía de un niño humano que removerá los residuos humanos del océano, derrotando a los devoradores de carne, y liberando a Cetus, el protector de la ciudad. Al final salvas la ciudad aprendiendo muchas lecciones importantes de vida.</desc>
+		<emulator>libretro</emulator>
+		<core>scummvm_old</core>
+		<image>./snaps/ecoquest.png</image>
+		<video>./snaps/ecoquest.mp4</video>
+		<marquee>./marquees/ecoquest-cd-marquee.png</marquee>
+		<fanart>./other/fanart/EcoQuest_disk/ecoquest-es.png</fanart>
+		<titleshot>./other/titleshot/EcoQuest_disk/ecoquest-es.png</titleshot>
+		<manual>./other/manual/EcoQuest_disk/ecoquest-es.pdf</manual>
+		<map>./other/map/EcoQuest_disk/ecoquest-es.pdf</map>
+		<rating>0</rating>
+		<releasedate>19910101T000000</releasedate>
+		<developer>Sierra On-Line, Inc.</developer>
+		<publisher>Sierra On-Line, Inc.</publisher>
+		<genre>Aventura</genre>
+		<lang>es</lang>
+		<news>./other/news/EcoQuest_disk/ecoquest-es.pdf</news>
+		<thumbnail_>./other/thumbnail/EcoQuest_disk/ecoquest-es.png</thumbnail_>
+	</game>
+	<game>
+		<path>./Gobliiins_1/gob1cd-es.scummvm</path>
+		<name>Gobliiins</name>
+		<desc>El juego original de la saga, publicado en 1991 por Sierra On-Line. En él controlamos a un equipo de tres goblins, Oups, Ignatius y Asgard, cada cual con una habilidad concreta. Oups es débil y puede recoger un objeto para combinarlo luego con otro objeto en pantalla o transportarlo a otro lugar. Asgard es más fuerte y puede trepar y pegar puñetazos, aunque no parece muy listo. Por último, Ignatius es un mago que puede utilizar sus habilidades con, habitualmente, efectos imprevisibles.		
+				
+Muchas acciones dañan a los goblins, incluyendo dejarlos en un sitio poco seguro, usar objetos de manera incorrecta, o con el personaje inadecuado, o hacer lo propio con la magia. Todo ello irá reduciendo una barra de vida conjunta, que si se llega a vaciar el juego llegará a su fin.				
+				
+El juego incluye un sistema de salvaguarda mediante códigos, que dependen del nivel y de la vida que tengas al terminarlo.</desc>
+		<image>./snaps/gob1.png</image>
+		<video>./snaps/gob1.mp4</video>
+		<marquee>./marquees/gob1cd-es-marquee.png</marquee>
+		<fanart>./other/fanart/Gobliiins_1/gob1cd-es.png</fanart>
+		<titleshot>./other/titleshot/Gobliiins_1/gob1cd-es.png</titleshot>
+		<manual>./other/manual/Gobliiins_1/gob1cd-es.pdf</manual>
+		<map>./other/map/Gobliiins_1/gob1cd-es.pdf</map>
+		<rating>0</rating>
+		<releasedate>19920101T000000</releasedate>
+		<developer>Coktel Vision</developer>
+		<publisher>Sierra</publisher>
+		<genre>Aventura gráfica</genre>
+		<lang>es</lang>
+		<thumbnail_>./other/thumbnail/Gobliiins_1/gob1cd-es.png</thumbnail_>
+		<news>./other/news/Gobliiins_1/gob1cd-es.pdf</news>
+	</game>
+	<game>
+		<path>./Gobliins_2/gob2cd-es.scummvm</path>
+		<name>Gobliins 2</name>
+		<image>./snaps/gob2cd-es.jpg</image>
+		<video>./snaps/gob2cd-es.mp4</video>
+		<marquee>./marquees/gob2cd-es-marquee.png</marquee>
+		<fanart>./other/fanart/Gobliins_2/gob2cd-es.png</fanart>
+		<titleshot>./other/titleshot/Gobliins_2/gob2cd-es.png</titleshot>
+		<manual>./other/manual/Gobliins_2/gob2cd-es.pdf</manual>
+		<map>./other/map/Gobliins_2/gob2cd-es.pdf</map>
+		<rating>0</rating>
+		<releasedate>19920101T000000</releasedate>
+		<lang>es</lang>
+		<news>./other/news/Gobliins_2/gob2cd-es.pdf</news>
+		<thumbnail_>./other/thumbnail/Gobliins_2/gob2cd-es.png</thumbnail_>
+	</game>
+	<game>
+		<path>./Indiana_Jones_and_the_Fate_of_Atlantis/atlantis.scummvm</path>
+		<name>Indiana Jones and the Fate of Atlantis</name>
+		<desc>La historia transcurre durante la Segunda Guerra Mundial y su introducción nos sitúa como punto de partida en el Barnett College, Nueva York, donde nos mostrará un recorrido por el viejo almacén de antigüedades en el que Indiana Jones busca una estatuilla que parece provenir de la Atlántida.		
+				
+Una vez hallada, Indy muestra la pieza a un individuo que se hace llamar "Sr. Smith" y muestra un especial interés en ella. Sin embargo, éste acaba forcejeando con Indy y huye con la reliquia dejando tras de si su chaqueta. Al revisarla, Indy descubre una tarjeta de identificación con la verdadera identidad del individuo, quien resulta ser un agente del Tercer Reich llamado Klaus Kerner. También encuentra un recorte de periódico que relaciona a Indiana Jones con Sophia Hapgood, una antigua compañera arqueóloga. Temiendo que los alemanes vayan a por ella, Indy decide emprender un viaje para encontrarla antes que ellos.				
+				
+Sophia hace tiempo que abandonó el mundo de la arqueología para dedicarse a ejercer como médium, por ello cuando finalmente la localiza y le cuenta lo sucedido en el Barnett College, Sophia le interrumpe y comienza a establecer contacto con Nur-Ab-Sal, un dios atlante que les ordena buscar "El diálogo Perdido de Platón".				
+				
+El Diálogo Perdido de Platón es un antiguo manuscrito que explica cómo llegar a la Atlántida, para ello nuestro protagonista viajará a través de diversos lugares como Tikal, Montecarlo, Argelia y la isla de Creta. Durante el camino se enfrentará a numerosos enemigos, persecuciones y desafíos en forma de puzles al más puro estilo de la saga. Pero no todo serán amenazas, también contará con algunos aliados por el camino hasta llegar a la Atlántida.				
+				
+El juego se caracteriza por tener la historia dividida en tres fases. La introducción inicial da paso a la fase inicial del juego la cual será común y en ella el jugador alterna una parte de la aventura en solitario y otra parte acompañado por la coprotagonista, Sofia.				
+				
+Una vez finalizada esta primera fase el jugador se adentrará en la segunda parte de la historia en la que podrá escoger entre tres caminos posibles. Puede escoger continuar la historia viajando acompañado de Sofia para que le ayude, puede escoger continuar la historia en solitario usando su inteligencia para resolver los desafíos, o puede escoger continuar la historia en solitario usando la violencia para enfrentarse a los distintos problemas. Es importante tener en cuenta que la elección anterior no será reversible y hará que Indy recorra en general los mismos escenarios, pero se le presentarán retos y soluciones diferentes...				
+				
+Por último llegaremos a la tercera fase de la historia que de nuevo será común e independiente del camino escogido en la fase anterior. A su vez, en función de las decisiones tomadas durante esta tercera fase obtendremos uno de los tres posibles finales de la historia - Un final en el que todos mueren, un final en el que tan sólo Indy se salva o un final en el que tanto Sofía como Indy se salvan.</desc>
+		<image>./snaps/atlantis.png</image>
+		<video>./snaps/atlantis.mp4</video>
+		<marquee>./marquees/atlantis-fm-marquee.png</marquee>
+		<fanart>./other/fanart/Indiana_Jones_and_the_Fate_of_Atlantis/atlantis-fm.png</fanart>
+		<titleshot>./other/titleshot/Indiana_Jones_and_the_Fate_of_Atlantis/atlantis-fm.png</titleshot>
+		<manual>./other/manual/Indiana_Jones_and_the_Fate_of_Atlantis/atlantis-fm.pdf</manual>
+		<map>./other/map/Indiana_Jones_and_the_Fate_of_Atlantis/atlantis-fm.pdf</map>
+		<rating>0.7</rating>
+		<releasedate>19920101T000000</releasedate>
+		<developer>LucasArts</developer>
+		<publisher>LucasArts</publisher>
+		<genre>Aventura gráfica</genre>
+		<lang>es</lang>
+		<news>./other/news/Indiana_Jones_and_the_Fate_of_Atlantis/atlantis-fm.pdf</news>
+		<thumbnail_>./other/thumbnail/Indiana_Jones_and_the_Fate_of_Atlantis/atlantis-fm.png</thumbnail_>
+	</game>
+	<game>
+		<path>./Kings_Quest_1/kq1sci.scummvm</path>
+		<name>King's Quest I: Quest For The Crown</name>
+		<desc>El rey Edward, soberano de Daventry, pide a su fiel caballero, Sir Graham, la búsqueda de los tesoros perdidos del reino. Graham tendrá que encontrarlos superando incontables peligros.nnSin los tres dones mágicos que protegen este reino, no tardará en sucumbir a la muerte del rey Edward. Por este motivo, manda llamar al caballero Sir Graham para que le traiga estos tres objetos, que son: un escudo mágico que protege de cualquier daño mortal, un espejo mágico que permite ver cualquier cosa que se le pida, y un cofre mágico que siempre está lleno de oro. El rey Edward le promete a Sir Graham que si consigue traerle estos tres objetos, su corona será para él.nn</desc>
+		<image>./snaps/kq1.png</image>
+		<video>./snaps/kq1.mp4</video>
+		<marquee>./marquees/kq1sci-marquee.png</marquee>
+		<fanart>./other/fanart/Kings_Quest_1/kq1sci.png</fanart>
+		<titleshot>./other/titleshot/Kings_Quest_1/kq1sci.png</titleshot>
+		<manual>./other/manual/Kings_Quest_1/kq1sci.pdf</manual>
+		<map>./other/map/Kings_Quest_1/kq1sci.pdf</map>
+		<rating>0</rating>
+		<releasedate>19900101T000000</releasedate>
+		<developer>Sierra</developer>
+		<publisher>Sierra</publisher>
+		<genre>Aventura</genre>
+		<lang>es</lang>
+		<news>./other/news/Kings_Quest_1/kq1sci.pdf</news>
+		<thumbnail_>./other/thumbnail/Kings_Quest_1/kq1sci.png</thumbnail_>
+	</game>
+	<game>
+		<path>./Kings_Quest_2/kq2.scummvm</path>
+		<name>King's Quest II: Romancing the Throne</name>
+		<desc>Ha pasado el tiempo, y el Rey Graham gobierna Daventry con justicia y sabiduría. Sin embargo, le embarga la soledad y el deseo de encontrar un amor y perpetuar su estirpe. Mientras tiene estos pensamientos, el espejo mágico brilla y le muestra el rostro de una mujer atrapada en una torre de marfil, de la cual se enamora instantáneamente. Decidido a rescatarla, viaja hasta el reino de Kolyma, donde deberá encontrar tres llaves que abren las tres puertas que conducen al mundo donde la bruja Kolyma encerró a la mujer, de nombre Valanice. Por el camino deberá viajar por tierra, mar y aire, e incluso a través de la muerte.</desc>
+		<image>./snaps/kq2.png</image>
+		<video>./snaps/kq2.mp4</video>
+		<marquee>./marquees/kq2-marquee.png</marquee>
+		<fanart>./other/fanart/Kings_Quest_2/kq2.png</fanart>
+		<titleshot>./other/titleshot/Kings_Quest_2/kq2.png</titleshot>
+		<manual>./other/manual/Kings_Quest_2/kq2.pdf</manual>
+		<map>./other/map/Kings_Quest_2/kq2.pdf</map>
+		<rating>0</rating>
+		<releasedate>19940101T000000</releasedate>
+		<developer>Sierra</developer>
+		<publisher>Sierra</publisher>
+		<genre>Aventura</genre>
+		<lang>en</lang>
+		<news>./other/news/Kings_Quest_2/kq2.pdf</news>
+		<thumbnail_>./other/thumbnail/Kings_Quest_2/kq2.png</thumbnail_>
+	</game>
+	<game>
+		<path>./Kings_Quest_4/kq4sci.scummvm</path>
+		<name>King's Quest IV: The Perils of Rosella</name>
+		<desc>La historia comienza en el mismo punto en el que concluye la tercera parte. Alexander regresa a palacio con su hermana Rosella y conoce a sus padres, el Rey Graham y la Reina Valanice. Graham les dice entonces a sus dos hijos que ya es hora de pasar su clásico sombrero de aventurero a sangre más joven. Lanzará el gorro al aire y aquel de los dos que lo cace al vuelo se quedará con él. Graham lanza el gorro y en ese mismo momento se desvanece, víctima de un ataque al corazón. Su vida se apaga por momentos. Alexander y Valanice se quedan con él, pero Rosella es incapaz de aguantar la emoción y va a la sala del trono a lamentarse.nnEntonces el espejo mágico se ilumina, y un hada llamada Genesta le comunica a través de él que si viaja con ella al reino de Tamir, podrá encontrar una fruta mágica que tiene el poder de curar cualquier enfermedad y de prolongar la vida humana. A cambio, tendrá que ayudar a Genesta a recuperar su talismán, pues sin él sus poderes y su vida se extinguirán. Sin el talismán, además, no podrá mandarla de vuelta a Daventry, y Graham morirá en 24 horas.nnEl talismán está en poder de la malvada bruja Lolotte, por lo que deberá arreglárselas para llegar hasta su castillo. Al hacerlo, será presa por las criaturas de Lolotte, pero será salvada por el horrible hijo de la bruja, Edgard, que le dice a su madre que quiere casarse con ella. Rosella deberá averiguar cómo escapar a esa proposición, librarse de Lolotte, y recuperar el talismán para devolvérselo a Genesta. Y además debe encontrar y hacerse con la fruta mágica. Todo ello en menos de 24 horas.nn</desc>
+		<image>./snaps/kq4.png</image>
+		<video>./snaps/kq4.mp4</video>
+		<marquee>./marquees/kq4sci-marquee.png</marquee>
+		<fanart>./other/fanart/Kings_Quest_4/kq4sci.png</fanart>
+		<titleshot>./other/titleshot/Kings_Quest_4/kq4sci.png</titleshot>
+		<manual>./other/manual/Kings_Quest_4/kq4sci.pdf</manual>
+		<map>./other/map/Kings_Quest_4/kq4sci.pdf</map>
+		<rating>0</rating>
+		<releasedate>19880101T000000</releasedate>
+		<developer>Sierra</developer>
+		<publisher>Sierra</publisher>
+		<genre>Aventura</genre>
+		<lang>es</lang>
+		<news>./other/news/Kings_Quest_4/kq4sci.pdf</news>
+		<thumbnail_>./other/thumbnail/Kings_Quest_4/kq4sci.png</thumbnail_>
+	</game>
+	<game>
+		<path>./Kings_Quest_5/kq5-es.scummvm</path>
+		<name>King's Quest V: Absence Makes the Heart Go Yonder</name>
+		<desc>Ha pasado el tiempo. La familia real de Daventry vive feliz en el castillo del reino. Todas las dificultades parecen haber quedado atrás. Sin embargo, el peligro se acerca a ellos sin que lo sepan. Un día, cuando Graham está dando un paseo por los bosques de Daventry, un brujo aparece, y se lleva el castillo en un torbellino mágico, con el resto de la familia real en su interior, desapareciendo después. Cuando Graham regresa, sólo se encuentra un hueco donde debería estar el castillo. Un búho parlante, de nombre Cedric, le comenta que todo es obra del terrible brujo Mordack, que se llevó el castillo, y con él a su familia.		
+				
+Cedric le propone a Graham viajar con él a la lejana tierra de Serenia, donde vive con su maestro Crispin. Allí, tendrá que enfrentarse a multitud de peligros. Por la bola de cristal de una gitana se enterará de que Mordack es el hermano del brujo Mannanan, que en King's Quest III secuestrara y esclavizara a Alexander y que este convirtiera en un gato. Mordack, que ha miniaturizado el castillo y a la familia real, exige a Alexander que le devuelva a Mannanan su forma humana, pues sólo aquel que ha lanzado un hechizo puede deshacerlo, aunque Alexander no sabe cómo hacerlo. Mordack le amenaza con entregar a Valanice y Rosella al gato para que los devore si no cumple la orden que le ha dado. Graham debe llegar hasta el castillo y salvar a su familia antes de que sea demasiado tarde.</desc>
+		<image>./snaps/kq5.png</image>
+		<video>./snaps/kq5.mp4</video>
+		<marquee>./marquees/kq5-es-marquee.png</marquee>
+		<fanart>./other/fanart/Kings_Quest_5/kq5-es.png</fanart>
+		<titleshot>./other/titleshot/Kings_Quest_5/kq5-es.png</titleshot>
+		<manual>./other/manual/Kings_Quest_5/kq5-es.pdf</manual>
+		<map>./other/map/Kings_Quest_5/kq5-es.pdf</map>
+		<rating>0.7</rating>
+		<releasedate>19900101T000000</releasedate>
+		<developer>Sierra On-Line</developer>
+		<publisher>Sierra On-Line</publisher>
+		<genre>Aventura</genre>
+		<lang>es</lang>
+		<news>./other/news/Kings_Quest_5/kq5-es.pdf</news>
+		<thumbnail_>./other/thumbnail/Kings_Quest_5/kq5-es.png</thumbnail_>
+	</game>
+	<game>
+		<path>./Leisure_Suit_Larry_2/lsl2.scummvm</path>
+		<name>Leisure Suit Larry 2: Goes Looking for Love (In Several Wrong Places)</name>
+		<desc>La historia comienza al final de Leisure Suit Larry in the Land of the Lounge Lizards. Larry Laffer creía haber encontrado la felicidad con Eve, pero ésta lo dejó. Con apenas dos dólares compró un ticket de lotería, y gracias a un par de circunstancias ridículamente afortunadas ganó el premio mayor y un crucero de placer con Bárbara, una animadora televisiva. Pero, por otra parte, entra a un negocio con su dinero para comprar un instrumento musical, y sin saberlo se le entrega un "onklunk" que posee dentro un microfilm que se debe entregar al malvado Dr. Nonooke. Este instrumento se debía entregar a un agente idéntico a Larry, quien ignorando lo que posee es perseguido en secreto por agentes de la KGB.		
+				
+El viaje no resulta como Larry esperaba: Barbara abandona el crucero, y en su lugar viaja su madre, una anciana que intenta violar a Larry, el cual se ve obligado a escapar del barco en uno de los botes salvavidas.				
+				
+Larry naufraga en una isla tropical, en donde debe disfrazarse de mujer para eludir a agentes de la KGB y llegar hasta el aeropuerto, en donde evita un atentado terrorista y consigue un pasaje para abandonar la isla. Aun así, ya que podría ser capturado por la KGB en su destino, Larry salta del avión en paracaídas, y cae en la isla Nontoonyt, poblada sólo por una aldea indígena. Su onklunk se rompe en la caída y su contenido se pierde en la selva, y tiene amor a primera vista con Kalalu, una indígena del lugar. Para conseguir su mano el padre le pide que libre a la isla del malvado Dr. Nonooke que posee una fortaleza oculta en el volcán de la isla. Larry crea una Bomba Molotov que obliga al villano a huir, y se casa con su amor.</desc>
+		<image>./snaps/lsl2.jpg</image>
+		<video>./snaps/lsl2.mp4</video>
+		<marquee>./marquees/lsl2-marquee.png</marquee>
+		<fanart>./other/fanart/Leisure_Suit_Larry_2/lsl2.png</fanart>
+		<titleshot>./other/titleshot/Leisure_Suit_Larry_2/lsl2.png</titleshot>
+		<manual>./other/manual/Leisure_Suit_Larry_2/lsl2.pdf</manual>
+		<map>./other/map/Leisure_Suit_Larry_2/lsl2.pdf</map>
+		<rating>0</rating>
+		<releasedate>19881027T000000</releasedate>
+		<developer>Sierra</developer>
+		<publisher>Sierra</publisher>
+		<genre>Aventura</genre>
+		<lang>es</lang>
+		<news>./other/news/Leisure_Suit_Larry_2/lsl2.pdf</news>
+		<thumbnail_>./other/thumbnail/Leisure_Suit_Larry_2/lsl2.png</thumbnail_>
+	</game>
+	<game>
+		<path>./Maniac_Mansion_1/maniac-v2-es.scummvm</path>
+		<name>Maniac Mansion</name>
+		<desc>Maniac Mansion tiene lugar en la mansión de la familia Edison; ocupada por el Dr. Fred, la enfermera Edna y su hijo Ed Weird. Viviendo con los Edison hay dos grandes tentáculos sin cuerpo, uno morado y el otro verde creados como fruto de un experimento genético.		
+El Rancho Skywalker inspiró el diseño de la mansión.				
+Durante la secuencia de introducción del juego se muestra cómo un meteorito se estrella cerca de la mansión veinte años atrás. Este simbionte toma el control de la familia y causa que el Dr. Fred comience a succionar cerebros humanos para usar en sus experimentos, mientras su familia le anima y le apoya en estos esfuerzos.</desc>
+		<image>./snaps/maniac.png</image>
+		<video>./snaps/maniac.mp4</video>
+		<marquee>./marquees/maniac-v2-es-marquee.png</marquee>
+		<fanart>./other/fanart/Maniac_Mansion_1/maniac-v2-es.png</fanart>
+		<titleshot>./other/titleshot/Maniac_Mansion_1/maniac-v2-es.png</titleshot>
+		<manual>./other/manual/Maniac_Mansion_1/maniac-v2-es.pdf</manual>
+		<map>./other/map/Maniac_Mansion_1/maniac-v2-es.pdf</map>
+		<rating>0.75</rating>
+		<releasedate>19870101T000000</releasedate>
+		<developer>Lucasfilm Games</developer>
+		<publisher>Lucasfilm Games</publisher>
+		<genre>Aventura gráfica</genre>
+		<lang>es</lang>
+		<news>./other/news/Maniac_Mansion_1/maniac-v2-es.pdf</news>
+		<thumbnail_>./other/thumbnail/Maniac_Mansion_1/maniac-v2-es.png</thumbnail_>
+	</game>
+	<game>
+		<path>./Monkey_Island_2/monkey2.scummvm</path>
+		<name>Monkey Island 2: LeChuck's Revenge</name>
+		<desc>Cuando Guybrush Threepwood llegó a Mêlée Island, con intención de convertirse en pirata, nadie daba un doblón por él. Con su aspecto tan pulcro, su poca fuerza, sus problemas de actitud y ese nombre tan raro.		
+Sin embargo, demostró tener mucho ingenio (y suerte, sobre todo suerte), y terminó alcanzando su sueño. No sólo se convirtió en pirata, sino que encontró a la mujer de sus sueños, y derrotó al malvado pirata-fantasma LeChuck, que atemorizaba a todos los demás piratas.				
+Su próximo objetivo, tal y como proclama al inicio de Monkey Island 2, es hacerse con el tesoro conocido como Big Whoop. Nadie sabe muy bien lo que es, ni dónde se esconde, pero las primeras pistas llevan a Guybrush hasta Scabb Island, la isla sin ley.				
+Sin embargo, su misión no empieza con muy bien pie, pues un matón llamado Largo LaGrande despoja a Guybrush de todas sus pertenencias, y prohíbe a todos los barcos abandonar la isla.</desc>
+		<image>./snaps/monkey2.png</image>
+		<video>./snaps/monkey2.mp4</video>
+		<marquee>./marquees/monkey2-marquee.png</marquee>
+		<fanart>./other/fanart/Monkey_Island_2/monkey2.png</fanart>
+		<titleshot>./other/titleshot/Monkey_Island_2/monkey2.png</titleshot>
+		<manual>./other/manual/Monkey_Island_2/monkey2.pdf</manual>
+		<map>./other/map/Monkey_Island_2/monkey2.pdf</map>
+		<rating>0</rating>
+		<releasedate>19910101T000000</releasedate>
+		<developer>LucasArts</developer>
+		<publisher>LucasArts</publisher>
+		<genre>Aventura</genre>
+		<lang>es</lang>
+		<news>./other/news/Monkey_Island_2/monkey2.pdf</news>
+		<thumbnail_>./other/thumbnail/Monkey_Island_2/monkey2.png</thumbnail_>
+	</game>
+	<game>
+		<path>./Police_Quest_1/pq1sci.scummvm</path>
+		<name>Police Quest 1 - Persiguiendo al Ángel de la muerte</name>
+		<desc>La ciudad de Lytton, California, era hace veinte años un remanso de paz, una pequeña localidad en la que se podía pasear tranquilamente en las noches de verano, donde la gente podía dejar la puerta de sus casas abierta sin miedo a que nadie allanase sus hogares y donde los padres no tenían porque temer porque sus hijos llegasen sanos y salvos a la escuela.nnPero Lytton ha crecido, a ese que un día fue pacifico pueblo está llegando poco a poco la industria y con ella, forasteros venidos de quien sabe donde. El vecindario se hace día tras día más grande y al contrario que antes, ya no se conoce a quien vive pared con pared. La seguridad de las calles ha disminuido considerablemente y Lytton ha dejado de ser un destino seguro: la causa en gran medida es el mercado de los estupefacientes, que se ha colado como un reptil entre las personas de buena fe que han llegado a la ciudad para labrarse un futuro. Los hijos de los hijos de quienes en su día levantaron con sus esfuerzos la ciudad, yacen ahora en los parques dándose al vicio y a las sustancias alucinógenas. Es bien sabido que la droga engendra crimen a su paso y eso hace que la policía esté más atareada que nunca.nnEl oficial Sonny Bonds es un protector de la ley modelo. Su inmaculado sentido del deber le ha hecho merecedor del respeto de sus compañeros y del propio Cuerpo, que le ha honrado al nominarle como Oficial del Año. Pero Sonny aún está intranquilo, pues en su amada ciudad el carcinoma que se burla de la justicia tiene un nombre: Death Angel; un peligroso narcotraficante que se zafa de la Autoridad una y otra vez sin que ésta pueda hacer nada para evitar que siga poniendo en las manos de los niños adictivos venenos. El agente Bonds no ve el día en que el camello caiga bajo el yugo de la Justicia y se pudra en prisión. Pero las víboras son muy escapadizas y esta en particular tiene una picadura especialmente mortífera.nn</desc>
+		<image>./snaps/pq1sci.png</image>
+		<video>./snaps/pq1sci.mp4</video>
+		<marquee>./marquees/pq1sci-marquee.png</marquee>
+		<fanart>./other/fanart/Police_Quest_1/pq1sci.png</fanart>
+		<titleshot>./other/titleshot/Police_Quest_1/pq1sci.png</titleshot>
+		<manual>./other/manual/Police_Quest_1/pq1sci.pdf</manual>
+		<map>./other/map/Police_Quest_1/pq1sci.pdf</map>
+		<rating>0</rating>
+		<releasedate>19920101T000000</releasedate>
+		<developer>Sierra</developer>
+		<publisher>Sierra</publisher>
+		<genre>Aventura</genre>
+		<lang>es</lang>
+		<news>./other/news/Police_Quest_1/pq1sci.pdf</news>
+		<thumbnail_>./other/thumbnail/Police_Quest_1/pq1sci.png</thumbnail_>
+	</game>
+	<game>
+		<path>./Quest_for_Glory_1/qfg1vga.scummvm</path>
+		<name>Quest for Glory I: So You Want to Be a Hero</name>
+		<desc>Mezcla de aventura y rol de Lori y Corey Cole. El jugador elige ser guerrero, mago o ladrón y llega al valle de Spielburg con la intención de convertirse en héroe. El barón ha perdido a sus hijos, los bandidos asaltan los caminos y una bruja amenaza el valle. Muchos puzles se resuelven de forma distinta según la clase. Versión VGA con gráficos rehechos.</desc>
+		<image>./snaps/qfg1.png</image>
+		<video>./snaps/qfg1.mp4</video>
+		<marquee>./marquees/qfg1vga-marquee.png</marquee>
+		<fanart>./other/fanart/Quest_for_Glory_1/qfg1vga.png</fanart>
+		<titleshot>./other/titleshot/Quest_for_Glory_1/qfg1vga.png</titleshot>
+		<manual>./other/manual/Quest_for_Glory_1/qfg1vga.pdf</manual>
+		<map>./other/map/Quest_for_Glory_1/qfg1vga.pdf</map>
+		<rating>0</rating>
+		<releasedate>19920101T000000</releasedate>
+		<developer>AGD Interactive</developer>
+		<publisher>AGD Interactive</publisher>
+		<genre>Aventura / Rol</genre>
+		<lang>es</lang>
+		<news>./other/news/Quest_for_Glory_1/qfg1vga.pdf</news>
+		<thumbnail_>./other/thumbnail/Quest_for_Glory_1/qfg1vga.png</thumbnail_>
+	</game>
+	<game>
+		<path>./Quest_for_Glory_2/qfg2-amiga.scummvm</path>
+		<name>Quest for Glory II: Trial by Fire</name>
+		<image>./snaps/qfg2.png</image>
+		<video>./snaps/qfg2.mp4</video>
+		<marquee>./marquees/qfg2-amiga-marquee.png</marquee>
+		<fanart>./other/fanart/Quest_for_Glory_2/qfg2-amiga.png</fanart>
+		<titleshot>./other/titleshot/Quest_for_Glory_2/qfg2-amiga.png</titleshot>
+		<manual>./other/manual/Quest_for_Glory_2/qfg2-amiga.pdf</manual>
+		<map>./other/map/Quest_for_Glory_2/qfg2-amiga.pdf</map>
+		<rating>0</rating>
+		<releasedate>19900101T000000</releasedate>
+		<developer>Sierra On-Line Ltd.</developer>
+		<publisher>Sierra On-Line Ltd.</publisher>
+		<genre>Aventura / Rol</genre>
+		<lang>es</lang>
+		<news>./other/news/Quest_for_Glory_2/qfg2-amiga.pdf</news>
+		<thumbnail_>./other/thumbnail/Quest_for_Glory_2/qfg2-amiga.png</thumbnail_>
+		<desc>El héroe de Spielburg viaja a Shapeir, una ciudad del desierto inspirada en Las mil y una noches, amenazada por elementales que destruyen la ciudad. Un hechicero está detrás de todo. Combates, magia y un desierto lleno de peligros, con soluciones distintas según la clase del héroe.</desc>
+	</game>
+	<game>
+		<path>./Quest_for_Glory_3/qfg3.scummvm</path>
+		<name>Quest for Glory III: El precio de la guerra</name>
+		<desc>Rakeesh, el Paladín, lleva al Héroe y Príncipe de Shapeir a su tierra, Tarna, una jungla como la de África.nnTarna está en guerra; los Simbani, la tribu de Uhura, están listos para pelear contra los Hombres Leopardo. Cada enemigo ha robado una reliquia sagrada de la otra tribu y se niegan a devolverla hasta que la otra tribu lo haga. El Héroe deberá prevenir la guerra y enfrentarse a un demonio suelto.nn</desc>
+		<image>./snaps/qfg3.png</image>
+		<video>./snaps/qfg3.mp4</video>
+		<marquee>./marquees/qfg3-marquee.png</marquee>
+		<fanart>./other/fanart/Quest_for_Glory_3/qfg3.png</fanart>
+		<titleshot>./other/titleshot/Quest_for_Glory_3/qfg3.png</titleshot>
+		<manual>./other/manual/Quest_for_Glory_3/qfg3.pdf</manual>
+		<map>./other/map/Quest_for_Glory_3/qfg3.pdf</map>
+		<rating>0</rating>
+		<releasedate>19920101T000000</releasedate>
+		<developer>Sierra On-Line Ltd.</developer>
+		<publisher>Sierra On-Line Ltd.</publisher>
+		<genre>Aventura</genre>
+		<lang>es</lang>
+		<news>./other/news/Quest_for_Glory_3/qfg3.pdf</news>
+		<thumbnail_>./other/thumbnail/Quest_for_Glory_3/qfg3.png</thumbnail_>
+	</game>
+	<game>
+		<path>./Sam_and_Max_Hit_the_Road/samnmax-es.scummvm</path>
+		<name>Sam and Max - Hit the Road</name>
+		<desc>Sam y Max son un perro y un conejo, que se dedican a combatir al crimen con uñas y dientes sin importarles lo más mínimo el concepto de mesura humano (para algo son animales). Mientras que Sam (el perro) representa la cordura que todo buen detective debe demostrar, Max (el conejo) es un psicópata sin escrúpulos adicto a la violencia gratuita, que se esconde bajo una inocente apariencia y que se burla de todo y todos, incluso de su inseparable colega canino.		
+				
+Los dos forman una inefable patrulla de policías freelance que resuelven los más inverosímiles casos convirtiéndose en héroes eventuales de vez en cuando. Un día llega a su despacho una petición de ayuda de un carnaval regentado por dos hermanos siameses - Al parecer su principal atracción, un yeti congelado, ha huido dejándoles en una muy comprometida situación. Será a partir de ese momento en el que los dos policías se pongan manos a la obra en un caso que trasciende más allá de lo aparente, involucrándose en un peligroso "arrebú" de estupidez, jazz, surrealismo y ecología.</desc>
+		<image>./snaps/samnmax.png</image>
+		<video>./snaps/samnmax.mp4</video>
+		<marquee>./marquees/samnmax-es-marquee.png</marquee>
+		<fanart>./other/fanart/Sam_and_Max_Hit_the_Road/samnmax-es.png</fanart>
+		<titleshot>./other/titleshot/Sam_and_Max_Hit_the_Road/samnmax-es.png</titleshot>
+		<manual>./other/manual/Sam_and_Max_Hit_the_Road/samnmax-es.pdf</manual>
+		<map>./other/map/Sam_and_Max_Hit_the_Road/samnmax-es.pdf</map>
+		<rating>0.63333</rating>
+		<releasedate>19931101T000000</releasedate>
+		<developer>LucasArts</developer>
+		<publisher>LucasArts</publisher>
+		<genre>Aventura</genre>
+		<lang>es</lang>
+		<thumbnail_>./other/thumbnail/Sam_and_Max_Hit_the_Road/samnmax-es.png</thumbnail_>
+		<news>./other/news/Sam_and_Max_Hit_the_Road/samnmax-es.pdf</news>
+	</game>
+	<game>
+		<path>./Space_Quest_1_es/sq1sci-es.scummvm</path>
+		<name>Space Quest 1 - Roger Wilco In The Sarien Encounter</name>
+		<desc>Nuestro personaje (al que podemos dar el nombre que queramos, por defecto Roger Wilco) es miembro de la tripulación de la nave Arcada como parte del personal de limpieza (un limpiador espacial). Dentro de la nave se lleva a cabo el experimento de un dispositivo llamado Generador Estelar (una parodia del Dispositivo Génesis de la serie Star Trek).nnAl salir del armario de la limpieza, se encuentra que la nave ha sido asaltada por unos seres extraterrestres conocidos como Sariens, los cuales han matado a prácticamente toda la tripulación. Tras encontrar la tarjeta de una cápsula de emergencia en el cadáver de un compañero, logra escapar de la nave pero cae en el desertico planeta Kerona.nnAllí, casi sin agua y con el calor abrasante del planeta, logra contactar con una raza de alienígenas con forma de insecto que le piden que elimine a un monstruo conocido como Orat. Después de lograr la hazaña, la raza alienígena le lleva a un subterráneo donde le conceden un vehículo para que pueda llegar a una ciudad habitada, Ulence Flats (al revés, significa Flatulencias).nnTras muchas penurias, logra una nave espacial que le lleva a la nave Sarien, Deltaur, donde llega hasta el Generador Estelar, el cual activa en modo de autodestrucción y escapa de la nave Sarien.nnUna vez ya en su planeta natal, Xenon, gracias a sus logros y por haber detenido a los Sariens, le conceden la Mopa Dorada.nn</desc>
+		<image>./snaps/sq1-amiga.jpg</image>
+		<video>./snaps/sq1-amiga.mp4</video>
+		<marquee>./marquees/sq1-amiga-marquee.png</marquee>
+		<fanart>./other/fanart/Space_Quest_1/sq1-amiga.png</fanart>
+		<titleshot>./other/titleshot/Space_Quest_1/sq1-amiga.png</titleshot>
+		<manual>./other/manual/Space_Quest_1/sq1-amiga.pdf</manual>
+		<map>./other/map/Space_Quest_1/sq1-amiga.pdf</map>
+		<rating>0.75</rating>
+		<releasedate>19910101T000000</releasedate>
+		<developer>Sierra</developer>
+		<publisher>Sierra</publisher>
+		<genre>Aventura gráfica</genre>
+		<lang>en</lang>
+		<thumbnail_>./other/thumbnail/Space_Quest_1/sq1-amiga.png</thumbnail_>
+		<news>./other/news/Space_Quest_1/sq1-amiga.pdf</news>
+	</game>
+	<game>
+		<path>./Space_Quest_2/sq2-amiga.scummvm</path>
+		<name>Space Quest 2 - La venganza de Vohaul</name>
+		<desc>Roger Wilco, convertido en un héroe después de salvar el planeta Xenon, es transferido a la Estación Orbital 4 y ascendido a conserje jefe. Todo parece ir bien hasta que le secuestra Sludge Vohaul, responsable del ataque de los Sarien a la nave Arcada en Space Quest I. Como castigo por haber frustrado los planes de Sludge, Roger es enviado a las minas de Labion.nnSin embargo, la nave prisión en la que es transportado se estrella en una selva cercana, y Roger consigue escapar, tanto de sus perseguidores como de los peligros de la selva de Labion, y llegar a la base de Sludge. Allí Roger tendrá que enfrentarse él solo a Vohaul y evitar que lleve adelante su malvado plan - eliminar toda vida sensible de Xenon enviando millones de clones de vendedores de seguros al planeta.nn</desc>
+		<image>./snaps/sq2-amiga.jpg</image>
+		<video>./snaps/sq2-amiga.mp4</video>
+		<marquee>./marquees/sq2-amiga-marquee.png</marquee>
+		<fanart>./other/fanart/Space_Quest_2/sq2-amiga.png</fanart>
+		<titleshot>./other/titleshot/Space_Quest_2/sq2-amiga.png</titleshot>
+		<manual>./other/manual/Space_Quest_2/sq2-amiga.pdf</manual>
+		<map>./other/map/Space_Quest_2/sq2-amiga.pdf</map>
+		<rating>0.7</rating>
+		<releasedate>19870101T000000</releasedate>
+		<developer>Sierra</developer>
+		<publisher>Sierra</publisher>
+		<genre>Aventura gráfica</genre>
+		<lang>es</lang>
+		<news>./other/news/Space_Quest_2/sq2-amiga.pdf</news>
+		<thumbnail_>./other/thumbnail/Space_Quest_2/sq2-amiga.png</thumbnail_>
+	</game>
+	<game>
+		<path>./Monkey_Island_1/CD_musica_original.7z</path>
+		<name>CD_musica_original</name>
+		<lang>en</lang>
+	</game>
+	<game>
+		<path>./Monkey_Island_1/monkey-es.scummvm</path>
+		<name>Monkey Island (The Secret of)</name>
+		<desc>El juego comienza en una isla caribeña llamada Mêlée Island, donde un joven llamado Guybrush Threepwood quiere ser pirata. Para ello, busca a los líderes pirata de la zona, quienes le encomiendan tres desafíos que le permitirán convertirse en uno de ellos - derrotar a Carla, la maestra de esgrima, en un duelo de espadas e insultos; robar una estatua de la mansión de la Gobernadora; y encontrar un tesoro enterrado.		
+				
+Mientras trata de acometer los tres retos, Guybrush conocerá a personajes de distinta índole, entre ellos se encuentra el vendedor de barcos usados Stan, Meathook (un hombre con garfios en ambas manos), un prisionero llamado Otis, los tres hombres de baja catadura moral, y la más importante, Elaine Marley la atractiva Gobernadora de la isla Meleé. Sin embargo no todos los encuentros serán agradables, Guybrush también conocerá al Pirata Fantasma LeChuck, quien ha estado enamorado de Elaine desde los días en que estaba aún vivo y que ahora trama un oscuro plan.				
+				
+Mientras Guybrush está ocupado intentando ser pirata, la tripulación fantasma de LeChuck secuestra a Elaine y la lleva hasta Monkey Island. Para tratar de rescatarla, Guybrush reúne una tripulación (Carla, Meathook y Otis), compra un barco (a Stan) y se embarca en busca de la misteriosa isla.				
+				
+Tras algunos contratiempos durante el viaje, Guybrush finalmente llega a Monkey Island. Decide explorar la isla y, además de monos, descubre que allí habita una tribu de caníbales con cabeza de vegetales y un extraño ermitaño llamado Herman Toothrot. En su búsqueda de Elaine, nuestro protagonista se adentra en el interior de la isla donde descubre una gigantesca cabeza de mono que a su vez da acceso a un siniestro sistema de cavernas infernales. Tras recorrerlo ayudado por un peculiar "guía", finalmente localiza la siniestra guarida de LeChuck y sus piratas fantasma.				
+				
+Tras ayudar a los caníbales a recuperar un ingrediente vudú perdido (una raíz mágica), éstos le facilitan una botella con sifón llena de “elixir de raíz vudú” que es capaz de destruir fantasmas. Con su nueva "arma", Guybrush se dirige a la guarida de LeChuck para enfrentarse a él, pero descubre que éste se ha marchado a Mêlée para casarse con Elaine.				
+				
+Guybrush regresa apresuradamente a Mêlée y llega a la iglesia justo a tiempo para evitar el enlace. Sin embargo cuando trata de interrumpir el evento se da cuenta de que Elaine ya tenía su propio plan de fuga. En ese momento Guybrush pierde el elixir y LeChuck comienza a golpearle por toda la isla, hasta que llega al Emporio de Barcos de Stan, donde encuentra una botella de cerveza de raíz. Sustituyendo al elixir, pulveriza la cerveza sobre LeChuck, y el pirata fantasma es destruido.				
+				
+Con LeChuck derrotado, Guybrush y Elaine disfrutan de un romántico momento, viendo fuegos artificiales... aunque ellos no lo saben, les aguardan muchas más aventuras.</desc>
+		<image>./snaps/monkey.png</image>
+		<video>./snaps/monkey.mp4</video>
+		<marquee>./marquees/monkey-es-marquee.png</marquee>
+		<fanart>./other/fanart/Monkey_Island_1/monkey-es.png</fanart>
+		<titleshot>./other/titleshot/Monkey_Island_1/monkey-es.png</titleshot>
+		<manual>./other/manual/Monkey_Island_1/monkey-es.pdf</manual>
+		<map>./other/map/Monkey_Island_1/monkey-es.pdf</map>
+		<rating>0.9</rating>
+		<releasedate>19910101T000000</releasedate>
+		<developer>LucasArts</developer>
+		<publisher>LucasArts</publisher>
+		<genre>Aventura</genre>
+		<lang>es</lang>
+		<thumbnail_>./other/thumbnail/Monkey_Island_1/monkey-es.png</thumbnail_>
+		<news>./other/news/Monkey_Island_1/monkey-es.pdf</news>
+	</game>
+	<game>
+		<path>./Blade Runner (CD Spanish)</path>
+		<name>Blade Runner</name>
+		<desc>Aventura de Westwood ambientada en el Los Ángeles de 2019 de la película. El agente Ray McCoy investiga una matanza de animales y la pista lo lleva a un grupo de replicantes fugados. Los personajes actúan por su cuenta, las pistas cambian en cada partida y la historia tiene varios finales según las decisiones del jugador.</desc>
+		<releasedate>19970101T000000</releasedate>
+		<developer>Westwood Studios</developer>
+		<publisher>Virgin Interactive</publisher>
+		<genre>Aventura gráfica</genre>
+	</game>
+	<game>
+		<path>./Broken Sword 2,5 (Multi-lingual)</path>
+		<name>Broken Sword 2.5: El Regreso de los Templarios</name>
+		<desc>Juego gratuito hecho por aficionados alemanes con permiso de Revolution, situado entre Broken Sword 2 y 3. George Stobbart vuelve a París y se reencuentra con Nico Collard, que investiga una nueva conspiración templaria. Retoma el estilo dibujado a mano de los dos primeros juegos.</desc>
+		<releasedate>20080101T000000</releasedate>
+		<developer>mindFactory</developer>
+		<publisher>mindFactory (gratuito)</publisher>
+		<genre>Aventura gráfica</genre>
+	</game>
+	<game>
+		<path>./Conquests of Camelot (DOS Spanish)</path>
+		<name>Conquests of Camelot: The Search for the Grail</name>
+		<desc>Aventura de Sierra escrita por Christy Marx. Camelot sufre una plaga y el rey Arturo debe partir en busca del Santo Grial y de sus caballeros desaparecidos, Gawain, Lancelot y Galahad. Mezcla leyenda artúrica y mitología, con combates y acertijos inspirados en las fuentes medievales.</desc>
+		<releasedate>19900101T000000</releasedate>
+		<developer>Sierra On-Line</developer>
+		<publisher>Sierra On-Line</publisher>
+		<genre>Aventura gráfica</genre>
+	</game>
+	<game>
+		<path>./Crusader - No Remorse (DOS Spanish)</path>
+		<name>Crusader: No Remorse</name>
+		<desc>Juego de acción en vista isométrica. En el siglo XXII el Consorcio Económico Mundial gobierna la Tierra con mano de hierro. Un Silencer, soldado de élite del Consorcio, se une a la Resistencia tras negarse a disparar contra civiles, y debe infiltrarse en sus instalaciones con un arsenal enorme y escenarios que se pueden destruir.</desc>
+		<releasedate>19950101T000000</releasedate>
+		<developer>Origin Systems</developer>
+		<publisher>Electronic Arts</publisher>
+		<genre>Acción</genre>
+	</game>
+	<game>
+		<path>./Crusader II - No Regret (DOS Spanish)</path>
+		<name>Crusader: No Regret</name>
+		<desc>Continuación de No Remorse. El capitán Silencer, ya del lado de la Resistencia, llega a una colonia minera de la Luna donde el Consorcio Económico Mundial explota a los trabajadores y prepara algo peligroso. Más acción isométrica, nuevas armas y escenarios llenos de trampas.</desc>
+		<releasedate>19960101T000000</releasedate>
+		<developer>Origin Systems</developer>
+		<publisher>Electronic Arts</publisher>
+		<genre>Acción</genre>
+	</game>
+	<game>
+		<path>./Drascula_The_Vampire_Strikes_Back</path>
+		<name>Drascula: The Vampire Strikes Back</name>
+		<desc>Aventura española de humor de Alcachofa Soft. John Hacker, un agente inmobiliario británico, viaja a Transilvania para comprar unos terrenos y se encuentra con que el conde Drascula ha secuestrado a B.J., una chica del pueblo. Parodia de las películas de vampiros. Desde 2008 es gratuito para jugar con ScummVM.</desc>
+		<releasedate>19960101T000000</releasedate>
+		<developer>Alcachofa Soft</developer>
+		<publisher>Alcachofa Soft</publisher>
+		<genre>Aventura gráfica</genre>
+	</game>
+	<game>
+		<path>./Elvira I - Mistress of the Dark (DOS Spanish)</path>
+		<name>Elvira: Mistress of the Dark</name>
+		<desc>Elvira hereda un castillo y descubre que su antepasada, la bruja Emelda, quiere volver a la vida. El jugador recorre el castillo en primera persona, combate a sus criaturas y reúne ingredientes para que Elvira prepare hechizos. Mezcla de aventura, rol y terror de serie B, con bastante sangre.</desc>
+		<releasedate>19900101T000000</releasedate>
+		<developer>Horror Soft</developer>
+		<publisher>Accolade</publisher>
+		<genre>Aventura / Rol</genre>
+	</game>
+	<game>
+		<path>./Elvira II - The Jaws of Cerberus (DOS Spanish)</path>
+		<name>Elvira II: The Jaws of Cerberus</name>
+		<desc>El demonio Cerbero ha secuestrado a Elvira en los estudios de cine Black Widow, y el jugador debe rescatarla recorriendo los decorados de tres películas de terror convertidos en mundos reales. Más grande que el primero, con combates, hechizos y mucho humor negro.</desc>
+		<releasedate>19910101T000000</releasedate>
+		<developer>Horror Soft</developer>
+		<publisher>Accolade</publisher>
+		<genre>Aventura / Rol</genre>
+	</game>
+	<game>
+		<path>./Eye of the Beholder I (DOS Spanish)</path>
+		<name>Eye of the Beholder</name>
+		<desc>Juego de rol en primera persona basado en Dungeons &amp; Dragons (Reinos Olvidados). Un grupo de aventureros es contratado para descubrir el mal que acecha bajo la ciudad de Waterdeep y acaba atrapado en las alcantarillas. Mazmorras en tiempo real, combates por casillas y un temible contemplador esperando al final.</desc>
+		<releasedate>19910101T000000</releasedate>
+		<developer>Westwood Associates</developer>
+		<publisher>SSI</publisher>
+		<genre>Rol</genre>
+	</game>
+	<game>
+		<path>./Eye of the Beholder II (DOS Spanish)</path>
+		<name>Eye of the Beholder II: The Legend of Darkmoon</name>
+		<desc>Segunda parte de la saga. El archimago Khelben Arunsun envía al grupo a investigar el templo de Darkmoon, donde algo siniestro está ocurriendo. Más grande y con más historia que el primero, con mazmorras, torres y combates en tiempo real.</desc>
+		<releasedate>19910101T000000</releasedate>
+		<developer>Westwood Associates</developer>
+		<publisher>SSI</publisher>
+		<genre>Rol</genre>
+	</game>
+	<game>
+		<path>./Gobliins 2 (CD DOS)</path>
+		<name>Gobliins 2: The Prince Buffoon</name>
+		<desc>El hijo del rey Angoulafre ha sido secuestrado por el demonio Amoniak, y dos duendes muy distintos, Fingus y Winkle, van a rescatarlo. Hay que usar a los dos a la vez: uno es educado y el otro un gamberro, y cada uno resuelve cosas que el otro no puede. Puzles absurdos y muy divertidos.</desc>
+		<releasedate>19920101T000000</releasedate>
+		<developer>Coktel Vision</developer>
+		<publisher>Coktel Vision</publisher>
+		<genre>Aventura / Puzle</genre>
+	</game>
+	<game>
+		<path>./Goblins_3</path>
+		<name>Goblins Quest 3</name>
+		<desc>Tercera aventura de los goblins. Blount, un goblin periodista, viaja al reino de Foliandre para cubrir la guerra entre la reina Xina y el rey Bodd por un laberinto, y acaba metido en ella hasta las orejas. Puzles disparatados en escenarios muy variados.</desc>
+		<releasedate>19930101T000000</releasedate>
+		<developer>Coktel Vision</developer>
+		<publisher>Sierra On-Line</publisher>
+		<genre>Aventura / Puzle</genre>
+	</game>
+	<game>
+		<path>./Hollywood Monsters</path>
+		<name>Hollywood Monsters</name>
+		<desc>Aventura de Pendulo Studios. Los periodistas Sue Bergman y Ron Ashman van a cubrir una fiesta de los monstruos clásicos del cine en Hollywood, pero Ron desaparece y empiezan a faltar monstruos. Sue tendrá que viajar por medio mundo para resolver el misterio. Humor, dibujos animados y muchos guiños al cine de terror clásico.</desc>
+		<releasedate>19970101T000000</releasedate>
+		<developer>Pendulo Studios</developer>
+		<publisher>Dinamic Multimedia</publisher>
+		<genre>Aventura gráfica</genre>
+	</game>
+	<game>
+		<path>./La Pantera Rosa - Mision Peligrosa (CD Windows, Spanish)</path>
+		<name>La Pantera Rosa: Misión Peligrosa</name>
+		<desc>La Pantera Rosa se hace cargo, como agente secreto, de un grupo de niños de un campamento que viajan por todo el mundo. Visita varios países, aprende curiosidades de cada lugar y se mete en líos siguiendo el humor de los dibujos animados.</desc>
+		<releasedate>19960101T000000</releasedate>
+		<developer>Wanderlust Interactive</developer>
+		<publisher>Wanderlust Interactive</publisher>
+		<genre>Aventura gráfica</genre>
+	</game>
+	<game>
+		<path>./Leisure_Suit_Larry_3</path>
+		<name>Leisure Suit Larry 3: Passionate Patti in Pursuit of the Pulsating Pectorals</name>
+		<desc>Tercera aventura de humor para adultos de Al Lowe. Larry, abandonado y sin trabajo en la isla de Nontoonyt, intenta empezar de nuevo y conoce a Patti, la pianista, con la que compartirá protagonismo en la segunda mitad del juego. Chistes picantes y situaciones absurdas.</desc>
+		<releasedate>19890101T000000</releasedate>
+		<developer>Sierra On-Line</developer>
+		<publisher>Sierra On-Line</publisher>
+		<genre>Aventura gráfica</genre>
+	</game>
+	<game>
+		<path>./Loom</path>
+		<name>Loom</name>
+		<desc>Aventura de Brian Moriarty. Bobbin Threadbare, un joven del Gremio de Tejedores, descubre que puede tejer hechizos tocando melodías con su rueca. El mundo está a punto de desmoronarse y Bobbin recorre los distintos gremios para impedirlo. Sin inventario: todo se hace con música.</desc>
+		<releasedate>19900101T000000</releasedate>
+		<developer>Lucasfilm Games</developer>
+		<publisher>Lucasfilm Games</publisher>
+		<genre>Aventura gráfica</genre>
+	</game>
+	<game>
+		<path>./Maniac Mansion Deluxe (AGS)</path>
+		<name>Maniac Mansion Deluxe</name>
+		<desc>Nueva versión hecha por aficionados de Maniac Mansion, con gráficos mejorados e interfaz de Day of the Tentacle. Dave y sus amigos entran en la mansión del Dr. Fred para rescatar a Sandy, secuestrada por el científico loco y su meteorito. Varios personajes que elegir y muchos finales posibles.</desc>
+		<releasedate>20040101T000000</releasedate>
+		<developer>LucasFan Games</developer>
+		<publisher>Gratuito</publisher>
+		<genre>Aventura gráfica</genre>
+	</game>
+	<game>
+		<path>./MyF - La Sexta Secta</path>
+		<name>Mortadelo y Filemón: Operación Moscú</name>
+		<desc>Aventura de los agentes de la T.I.A. creada por Alcachofa Soft. El Súper envía a Mortadelo y Filemón a Moscú para una misión secreta, que, como siempre, se les irá de las manos. Gags, disfraces y el humor de Ibáñez.</desc>
+		<developer>Alcachofa Soft</developer>
+		<publisher>Zeta Multimedia</publisher>
+		<genre>Aventura gráfica</genre>
+	</game>
+	<game>
+		<path>./MyF 1 - ByP - La Banda de Corvino</path>
+		<name>Mortadelo y Filemón: Balones y Patadones</name>
+		<desc>Mortadelo y Filemón se meten en el mundo del fútbol en esta aventura corta de humor de Alcachofa Soft con los personajes de Ibáñez.</desc>
+		<developer>Alcachofa Soft</developer>
+		<publisher>Zeta Multimedia</publisher>
+		<genre>Aventura gráfica</genre>
+	</game>
+	<game>
+		<path>./MyF 2 - Mamelucos a la romana - La Banda de Corvino</path>
+		<name>Mortadelo y Filemón: Mamelucos a la Romana</name>
+		<desc>Segunda parte de La Banda de Corvino. Mortadelo y Filemón viajan a la antigua Roma persiguiendo a la banda de Corvino. Aventura de humor de Alcachofa Soft con los personajes de Ibáñez.</desc>
+		<developer>Alcachofa Soft</developer>
+		<publisher>Zeta Multimedia</publisher>
+		<genre>Aventura gráfica</genre>
+	</game>
+	<game>
+		<path>./Police_Quest_3</path>
+		<name>Police Quest III: The Kindred</name>
+		<desc>El sargento Sonny Bonds vuelve a patrullar Lytton, pero un caso se vuelve personal cuando apuñalan a su mujer, Marie. Una serie de asesinatos con rasgos de secta lleva a Sonny a una investigación peligrosa. Aventura policial de Jim Walls, con procedimientos reales.</desc>
+		<releasedate>19910101T000000</releasedate>
+		<developer>Sierra On-Line</developer>
+		<publisher>Sierra On-Line</publisher>
+		<genre>Aventura gráfica</genre>
+	</game>
+	<game>
+		<path>./Dreamweb (CD DOS Spanish)</path>
+		<name>DreamWeb</name>
+		<desc>Aventura oscura en una ciudad futurista lluviosa y decadente. Ryan, un camarero, sueña que la DreamWeb, una red que mantiene el equilibrio del mundo, está en peligro, y que debe matar a siete personas para salvarla. Para público adulto: violencia, escenas explícitas y un tono muy sombrío.</desc>
+		<releasedate>19940101T000000</releasedate>
+		<developer>Creative Reality</developer>
+		<publisher>Empire Interactive</publisher>
+		<genre>Aventura gráfica</genre>
+	</game>
+	<game>
+		<path>./La Pantera Rosa - Abracadabra Rosa (CD Windows, Spanish)</path>
+		<name>La Pantera Rosa: Abracadabra Rosa</name>
+		<desc>Segunda aventura de la Pantera Rosa. Para ayudar a un niño, la Pantera tiene que viajar por distintos lugares y épocas del mundo en busca de los objetos de un hechizo. Humor de los dibujos animados y muchos datos curiosos sobre cada destino.</desc>
+		<releasedate>19970101T000000</releasedate>
+		<developer>Wanderlust Interactive</developer>
+		<publisher>Wanderlust Interactive</publisher>
+		<genre>Aventura gráfica</genre>
+	</game>
+	<game>
+		<path>./Space_Quest_4</path>
+		<name>Space Quest IV: Roger Wilco and the Time Rippers</name>
+		<desc>Roger Wilco es atacado por la Policía de las Secuelas, enviada desde el futuro por un Vohaul convertido en programa informático. Roger escapa saltando entre episodios de Space Quest, pasados y futuros, incluido uno que nunca existió. Parodia de la ciencia ficción y de los propios juegos de Sierra.</desc>
+		<releasedate>19910101T000000</releasedate>
+		<developer>Sierra On-Line</developer>
+		<publisher>Sierra On-Line</publisher>
+		<genre>Aventura gráfica</genre>
+	</game>
+	<game>
+		<path>./The Longest Journey (CD Spanish)</path>
+		<name>The Longest Journey</name>
+		<desc>April Ryan, una estudiante de arte de 18 años, vive en Stark, una ciudad futurista, y sueña con un mundo de magia llamado Arcadia. Descubre que puede viajar entre los dos mundos y que el Equilibrio que los separa está a punto de romperse. Una historia larga y madura, con mucho diálogo y personajes memorables.</desc>
+		<releasedate>19990101T000000</releasedate>
+		<developer>Funcom</developer>
+		<publisher>Funcom</publisher>
+		<genre>Aventura gráfica</genre>
+	</game>
+	<game>
+		<path>./Ween_The_Prophecy</path>
+		<name>Ween: The Prophecy</name>
+		<desc>Según una antigua profecía, el malvado hechicero Kraal se hará con el poder si nadie lo impide en tres días. El joven Ween, nieto del mago Orbeus, debe reunir tres granos de arena mágicos para el reloj de la profecía. Aventura de puzles con estilo fantástico.</desc>
+		<releasedate>19920101T000000</releasedate>
+		<developer>Coktel Vision</developer>
+		<publisher>Coktel Vision</publisher>
+		<genre>Aventura / Puzle</genre>
+	</game>
+	<game>
+		<path>./xn--MyF - Una Aventura de Cine - edicin especial-t5b94e</path>
+		<name>Mortadelo y Filemón: Una Aventura de Cine (Edición Especial)</name>
+		<desc>Mortadelo y Filemón se meten en el mundo del cine y recorren parodias de películas famosas en una misión de la T.I.A. Aventura de humor de Alcachofa Soft, en edición especial.</desc>
+		<developer>Alcachofa Soft</developer>
+		<publisher>Alcachofa Soft</publisher>
+		<genre>Aventura gráfica</genre>
+	</game>
+	<game>
+		<path>./La Sexta Secta</path>
+		<name>Mortadelo y Filemón: La Sexta Secta</name>
+		<desc>Las dos aventuras de La Sexta Secta en un solo juego: Operación Moscú y El escarabajo de Cleopatra. Mortadelo y Filemón siguen la pista de una secta desde Rusia hasta el antiguo Egipto, con el humor de Ibáñez y de Alcachofa Soft.</desc>
+		<developer>Alcachofa Soft</developer>
+		<publisher>Zeta Multimedia</publisher>
+		<genre>Aventura gráfica</genre>
+	</game>
+	<game>
+		<path>./La Fuga de Monkey Island</path>
+		<name>La Fuga de Monkey Island</name>
+		<desc>Cuarta entrega de Monkey Island y la primera en 3D. Guybrush y Elaine vuelven de su luna de miel y se encuentran con que Elaine ha sido dada por muerta, su mansión va a ser derribada y un tal Ozzie Mandrill quiere acabar con la piratería en el Caribe con la ayuda del Último Insulto. Se maneja con el mando y conserva el humor de la saga.</desc>
+		<developer>LucasArts</developer>
+		<publisher>LucasArts</publisher>
+		<genre>Aventura gráfica</genre>
+		<releasedate>20001101T000000</releasedate>
+	</game>
+	<game>
+		<path>./La Banda de Corvino</path>
+		<name>Mortadelo y Filemón: La Banda de Corvino</name>
+		<desc>Las dos aventuras de La Banda de Corvino en un solo juego: Balones y Patadones y Mamelucos a la Romana. Mortadelo y Filemón persiguen a la banda de Corvino del mundo del fútbol hasta la antigua Roma, con el humor de Ibáñez y de Alcachofa Soft.</desc>
+		<developer>Alcachofa Soft</developer>
+		<publisher>Zeta Multimedia</publisher>
+		<genre>Aventura gráfica</genre>
+	</game>
+</gameList>

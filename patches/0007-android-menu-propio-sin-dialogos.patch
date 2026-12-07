@@ -1,0 +1,304 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Big Whoop <bigwhoop@localhost>
+Date: Fri, 4 Dec 2026 18:06:17 +0100
+Subject: [PATCH] ANDROID: Let the launcher's menu save, load and set options
+ without dialogs
+
+Big Whoop: the launcher's pause menu now draws its own save, load and options
+screens. Before opening it, Start asks the engine (MENU_ACTION_PREPARE) to
+write <ScummVM data dir>/launcher-menu/state.txt: whether it can save or load
+now, the sound options of the game and its saves, with their thumbnails as
+PNG. The menu then writes launcher-menu/order.txt and asks for
+MENU_ACTION_ORDER, which sets the volume/subtitle keys of the game (and calls
+syncSoundSettings()), then runs saveGameState(), loadGameState() or one of
+the ScummVM dialogs of patch 0006, on the main thread from pollEvent().
+---
+ backends/platform/android/events.cpp          | 189 ++++++++++++++++++
+ .../org/scummvm/scummvm/ScummVMActivity.java  |  42 ++++
+ 2 files changed, 231 insertions(+)
+
+diff --git a/backends/platform/android/events.cpp b/backends/platform/android/events.cpp
+index 50f2f7c398..a3df804bd9 100644
+--- a/backends/platform/android/events.cpp
++++ b/backends/platform/android/events.cpp
+@@ -42,9 +42,14 @@
+ #include "backends/graphics/android/android-graphics.h"
+ #include "backends/platform/android/jni-android.h"
+ 
++#include "common/config-manager.h"
++#include "common/file.h"
++#include "common/fs.h"
+ #include "engines/dialogs.h"
+ #include "engines/engine.h"
++#include "engines/metaengine.h"
+ #include "gui/gui-manager.h"
++#include "image/png.h"
+ 
+ // floating point. use sparingly
+ template<class T>
+@@ -102,6 +107,177 @@ enum {
+ // EVENT_MAINMENU opens the Global Main Menu from inside the event loop.
+ static volatile int s_launcherMenuAction = 0;
+ 
++// Big Whoop: the launcher's own save/load/options screens talk to the engine through files in
++// <ScummVM data dir>/launcher-menu/ (MENU_ACTION_PREPARE and MENU_ACTION_ORDER in ScummVMActivity).
++static Common::Path launcherMenuFile(const Common::String &name) {
++	return Common::Path(JNI::getScummVMBasePath() + "/launcher-menu/" + name);
++}
++
++static Common::String launcherMenuClean(const Common::String &text) {
++	Common::String clean(text);
++	for (uint i = 0; i < clean.size(); ++i) {
++		if (clean[i] == '\t' || clean[i] == '\n' || clean[i] == '\r')
++			clean.setChar(' ', i);
++	}
++	return clean;
++}
++
++static Common::String launcherMenuField(const Common::String &line, int index) {
++	size_t start = 0;
++	for (int i = 0; i < index; ++i) {
++		start = line.findFirstOf('\t', start);
++		if (start == Common::String::npos)
++			return Common::String();
++		++start;
++	}
++	size_t end = line.findFirstOf('\t', start);
++	return end == Common::String::npos ? line.substr(start) : line.substr(start, end - start);
++}
++
++static bool launcherMenuCanSave() {
++	return g_engine->hasFeature(Engine::kSupportsSavingDuringRuntime) && g_engine->canSaveGameStateCurrently();
++}
++
++static bool launcherMenuCanLoad() {
++	return g_engine->hasFeature(Engine::kSupportsLoadingDuringRuntime) && g_engine->canLoadGameStateCurrently();
++}
++
++static const char *const s_launcherMenuIntKeys[] = { "music_volume", "sfx_volume", "speech_volume", "talkspeed" };
++static const char *const s_launcherMenuBoolKeys[] = { "subtitles", "speech_mute", "mute" };
++
++// MENU_ACTION_PREPARE: what can be done now, the sound options and the saves (thumbnails as PNG)
++static void launcherMenuWriteState() {
++	const Common::String &target = ConfMan.getActiveDomainName();
++	const MetaEngine *meta = g_engine->getMetaEngine();
++	const int autosaveSlot = g_engine->getAutosaveSlot();
++
++	Common::String out;
++	out += Common::String::format("can_save\t%d\n", launcherMenuCanSave() ? 1 : 0);
++	out += Common::String::format("can_load\t%d\n", launcherMenuCanLoad() ? 1 : 0);
++	out += Common::String::format("autosave_slot\t%d\n", autosaveSlot);
++	out += Common::String::format("max_slot\t%d\n", meta ? meta->getMaximumSaveSlot() : 0);
++	for (const char *key : s_launcherMenuIntKeys) {
++		if (ConfMan.hasKey(key))
++			out += Common::String::format("%s\t%d\n", key, ConfMan.getInt(key));
++	}
++	for (const char *key : s_launcherMenuBoolKeys) {
++		if (ConfMan.hasKey(key))
++			out += Common::String::format("%s\t%d\n", key, ConfMan.getBool(key) ? 1 : 0);
++	}
++
++	if (meta) {
++		const bool metaInfo = meta->hasFeature(MetaEngine::kSavesSupportMetaInfo);
++		SaveStateList saves = meta->listSaves(target.c_str());
++		for (const SaveStateDescriptor &save : saves) {
++			const int slot = save.getSaveSlot();
++			SaveStateDescriptor info = metaInfo ? meta->querySaveMetaInfos(target.c_str(), slot) : save;
++			if (info.getSaveSlot() != slot)
++				info = save;
++
++			bool thumbnail = false;
++			if (info.getThumbnail()) {
++				Common::DumpFile file;
++				if (file.open(launcherMenuFile(Common::String::format("thumb-%d.png", slot)), true)) {
++					thumbnail = Image::writePNG(file, *info.getThumbnail());
++					file.finalize();
++					file.close();
++				}
++			}
++
++			const bool locked = info.getWriteProtectedFlag() || save.getWriteProtectedFlag() || slot == autosaveSlot;
++			Common::String description = info.getDescription().empty() ? save.getDescription() : info.getDescription();
++			out += Common::String::format("save\t%d\t%d\t%d\t%s\t%s\t%s\t%s\n", slot, locked ? 1 : 0, thumbnail ? 1 : 0,
++				launcherMenuClean(info.getSaveDate()).c_str(), launcherMenuClean(info.getSaveTime()).c_str(),
++				launcherMenuClean(info.getPlayTime()).c_str(), launcherMenuClean(description).c_str());
++		}
++	}
++	out += "end\n";
++
++	Common::DumpFile file;
++	if (!file.open(launcherMenuFile("state.txt"), true))
++		return;
++	file.writeString(out);
++	file.finalize();
++	file.close();
++
++	Common::DumpFile ready;
++	if (ready.open(launcherMenuFile("state.ready"), true)) {
++		ready.writeString("1\n");
++		ready.finalize();
++		ready.close();
++	}
++}
++
++static void launcherMenuAction(int action);
++
++// MENU_ACTION_ORDER: save, load or change the sound options as the launcher's menu asks
++static void launcherMenuRunOrder() {
++	Common::FSNode node(launcherMenuFile("order.txt"));
++	Common::SeekableReadStream *in = node.createReadStream();
++	if (!in)
++		return;
++
++	Common::Array<Common::String> commands;
++	while (!in->eos() && !in->err()) {
++		const Common::String line = in->readLine();
++		if (!line.empty())
++			commands.push_back(line);
++	}
++	delete in;
++
++	// First the option changes ("set\tKEY\tVALUE"), saved to the game's domain like ScummVM's
++	// options dialog does
++	bool settingsChanged = false;
++	for (const Common::String &command : commands) {
++		if (launcherMenuField(command, 0) != "set")
++			continue;
++		const Common::String key = launcherMenuField(command, 1);
++		const Common::String value = launcherMenuField(command, 2);
++		for (const char *allowed : s_launcherMenuIntKeys) {
++			if (key == allowed) {
++				ConfMan.setInt(key, atoi(value.c_str()));
++				settingsChanged = true;
++			}
++		}
++		for (const char *allowed : s_launcherMenuBoolKeys) {
++			if (key == allowed) {
++				ConfMan.setBool(key, value == "1" || value == "true");
++				settingsChanged = true;
++			}
++		}
++	}
++	if (settingsChanged) {
++		g_engine->applyGameSettings();
++		g_engine->syncSoundSettings();
++		ConfMan.flushToDisk();
++	}
++
++	// Then what to do: "save\tSLOT\tDESCRIPTION", "load\tSLOT" or "dialog\tACTION" (a ScummVM
++	// dialog, MENU_ACTION_SAVE/LOAD/OPTIONS)
++	for (const Common::String &command : commands) {
++		const Common::String verb = launcherMenuField(command, 0);
++		const int number = atoi(launcherMenuField(command, 1).c_str());
++		if (verb == "save") {
++			if (!launcherMenuCanSave()) {
++				g_system->displayMessageOnOSD(Common::U32String("No se puede guardar ahora"));
++			} else {
++				Common::Error error = g_engine->saveGameState(number, launcherMenuField(command, 2));
++				g_system->displayMessageOnOSD(Common::U32String(error.getCode() == Common::kNoError ? Common::String("Partida guardada") : error.getDesc()));
++			}
++		} else if (verb == "load") {
++			if (!launcherMenuCanLoad()) {
++				g_system->displayMessageOnOSD(Common::U32String("No se puede cargar ahora"));
++			} else {
++				Common::Error error = g_engine->loadGameState(number);
++				if (error.getCode() != Common::kNoError)
++					g_system->displayMessageOnOSD(Common::U32String(error.getDesc()));
++			}
++		} else if (verb == "dialog" && number >= 1 && number <= 3) {
++			launcherMenuAction(number);
++		}
++	}
++}
++
+ static void launcherMenuAction(int action) {
+ 	if (!g_engine || g_engine->isPaused() || g_gui.isActive())
+ 		return;
+@@ -121,6 +297,12 @@ static void launcherMenuAction(int action) {
+ 		g_engine->syncSoundSettings();
+ 		break;
+ 	}
++	case 5:
++		launcherMenuWriteState();
++		break;
++	case 6:
++		launcherMenuRunOrder();
++		break;
+ 	default:
+ 		break;
+ 	}
+@@ -1516,6 +1698,13 @@ bool OSystem_Android::pollEvent(Common::Event &event) {
+ 			dynamic_cast<AndroidGraphicsManager *>(_graphicsManager)->syncVirtkeyboardState(_virtkeybd_on);
+ 		}
+ 
++		// Before the pause too: the menu asks for the engine state just before it pauses the game
++		if (s_launcherMenuAction != 0) {
++			int menuAction = s_launcherMenuAction;
++			s_launcherMenuAction = 0;
++			launcherMenuAction(menuAction);
++		}
++
+ 		if (JNI::pause) {
+ 			LOGD("main thread going to sleep");
+ 			sem_wait(&JNI::pause_sem);
+diff --git a/backends/platform/android/org/scummvm/scummvm/ScummVMActivity.java b/backends/platform/android/org/scummvm/scummvm/ScummVMActivity.java
+index 9c3f034fdb..6543d9d31c 100644
+--- a/backends/platform/android/org/scummvm/scummvm/ScummVMActivity.java
++++ b/backends/platform/android/org/scummvm/scummvm/ScummVMActivity.java
+@@ -1335,6 +1335,17 @@ public class ScummVMActivity extends Activity {
+ 	public static final int MENU_ACTION_LOAD = 2;
+ 	public static final int MENU_ACTION_OPTIONS = 3;
+ 	public static final int MENU_ACTION_QUIT = 4;
++	/**
++	 * The engine writes launcher-menu/state.txt in the ScummVM data dir: whether it can save or
++	 * load now, the sound options and the saves (with thumb-SLOT.png), then launcher-menu/state.ready.
++	 */
++	public static final int MENU_ACTION_PREPARE = 5;
++	/**
++	 * The engine runs launcher-menu/order.txt, one command per line: "set\tKEY\tVALUE" (sound and
++	 * subtitle options), then "save\tSLOT\tDESCRIPTION", "load\tSLOT" or "dialog\tACTION".
++	 */
++	public static final int MENU_ACTION_ORDER = 6;
++	public static final String LAUNCHER_MENU_DIR = "launcher-menu";
+ 
+ 	private static ScummVMActivity _current;
+ 	private int _launcherMenuFound = 0; // 0 = not checked yet, 1 = found, -1 = none
+@@ -1363,7 +1374,38 @@ public class ScummVMActivity extends Activity {
+ 		return args != null && args.length > 1 && !args[args.length - 1].startsWith("-");
+ 	}
+ 
++	private boolean _launcherMenuOpening = false;
++
++	/**
++	 * Asks the engine for its state (MENU_ACTION_PREPARE) and opens the menu when it is written,
++	 * or after a short wait if the engine cannot answer now.
++	 */
+ 	void openLauncherMenu() {
++		if (_launcherMenuOpening) {
++			return;
++		}
++		_launcherMenuOpening = true;
++		java.io.File dir = new java.io.File(getFilesDir(), LAUNCHER_MENU_DIR);
++		new java.io.File(dir, "state.txt").delete();
++		final java.io.File ready = new java.io.File(dir, "state.ready");
++		ready.delete();
++		_scummvm.pushEvent(ScummVMEvents.JE_LAUNCHER_MENU, MENU_ACTION_PREPARE, 0, 0, 0, 0, 0);
++		final long deadline = android.os.SystemClock.uptimeMillis() + 800;
++		final android.os.Handler handler = new android.os.Handler(android.os.Looper.getMainLooper());
++		handler.post(new Runnable() {
++			@Override
++			public void run() {
++				if (!ready.exists() && android.os.SystemClock.uptimeMillis() < deadline) {
++					handler.postDelayed(this, 20);
++					return;
++				}
++				_launcherMenuOpening = false;
++				showLauncherMenu();
++			}
++		});
++	}
++
++	private void showLauncherMenu() {
+ 		Intent menu = new Intent(ACTION_LAUNCHER_MENU);
+ 		menu.setPackage(getPackageName());
+ 		menu.putExtra(EXTRA_MENU_TITLE, getIntent().getStringExtra(EXTRA_MENU_TITLE));

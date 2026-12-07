@@ -1,0 +1,192 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Big Whoop <bigwhoop@localhost>
+Date: Fri, 4 Dec 2026 19:03:41 +0100
+Subject: [PATCH] ANDROID: Holding A or a finger holds the left mouse button
+
+Big Whoop: The Curse of Monkey Island opens its verb menu while the left
+button is held. On Android that did not work:
+- Gamepad: Android repeats a held button and each repeat became a new
+  press, so the game saw many quick clicks and the menu closed at once.
+  Repeated presses are now ignored, except for the D-pad.
+- Touch: a tap only clicks when the finger is lifted. Now a finger held
+  still for 350 ms presses the left button (with haptic feedback) until it
+  is lifted; moving it meanwhile moves the cursor. A quick tap is still a
+  normal click, and two fingers still give the right click.
+---
+ backends/platform/android/events.cpp          | 27 +++++++++-
+ .../org/scummvm/scummvm/ScummVMEvents.java    | 52 +++++++++++++++++++
+ 2 files changed, 78 insertions(+), 1 deletion(-)
+
+diff --git a/backends/platform/android/events.cpp b/backends/platform/android/events.cpp
+index 74a883effd..3f741ecc31 100644
+--- a/backends/platform/android/events.cpp
++++ b/backends/platform/android/events.cpp
+@@ -99,7 +99,8 @@ enum {
+ 	JE_TV_REMOTE = 24,
+ 	JE_QUIT = 0x1000,
+ 	JE_MENU = 0x1001,
+-	JE_LAUNCHER_MENU = 0x1100
++	JE_LAUNCHER_MENU = 0x1100,
++	JE_TOUCH_HOLD = 0x1101
+ };
+ 
+ // Big Whoop: action asked for by the launcher's pause menu (ScummVMActivity.MENU_ACTION_*).
+@@ -1494,6 +1495,12 @@ void OSystem_Android::pushEvent(int type, int arg1, int arg2, int arg3,
+ 		break;
+ 
+ 	case JE_GAMEPAD:
++		// Big Whoop: Android repeats a held button (arg5 is the repeat count) and every repeat
++		// became a new press, so holding A was read as many quick clicks (the verb menu of The
++		// Curse of Monkey Island opened and closed at once). Repeats are kept for the D-pad only.
++		if (arg1 == AKEY_EVENT_ACTION_DOWN && arg5 > 0 && (arg2 < AKEYCODE_DPAD_UP || arg2 > AKEYCODE_DPAD_CENTER))
++			return;
++
+ 		switch (arg1) {
+ 		case AKEY_EVENT_ACTION_DOWN:
+ 			ev0.type = Common::EVENT_JOYBUTTON_DOWN;
+@@ -1704,6 +1711,24 @@ void OSystem_Android::pushEvent(int type, int arg1, int arg2, int arg3,
+ 		s_launcherMenuAction = arg1;
+ 		break;
+ 
++	case JE_TOUCH_HOLD:
++		// Big Whoop: a finger held still (arg1 = 1) holds the left button until it is lifted
++		// (arg1 = 0). In touchpad mode the click is where the cursor is; otherwise under the finger.
++		pushDelayedTouchMouseBtnEvents();
++		if (_touch_mode == TOUCH_MODE_TOUCHPAD) {
++			ev0.mouse = dynamic_cast<AndroidGraphicsManager *>(_graphicsManager)->getMousePosition();
++		} else {
++			ev0.mouse.x = arg2;
++			ev0.mouse.y = arg3;
++			if (arg1) {
++				ev0.type = Common::EVENT_MOUSEMOVE;
++				pushEvent(ev0);
++			}
++		}
++		ev0.type = arg1 ? Common::EVENT_LBUTTONDOWN : Common::EVENT_LBUTTONUP;
++		pushEvent(ev0);
++		break;
++
+ 	default:
+ 		LOGE("unknown jevent type: %d", type);
+ 		break;
+diff --git a/backends/platform/android/org/scummvm/scummvm/ScummVMEvents.java b/backends/platform/android/org/scummvm/scummvm/ScummVMEvents.java
+index c692e8a530..bdea6af7ef 100644
+--- a/backends/platform/android/org/scummvm/scummvm/ScummVMEvents.java
++++ b/backends/platform/android/org/scummvm/scummvm/ScummVMEvents.java
+@@ -76,6 +76,7 @@ public class ScummVMEvents implements
+ 	public static final int JE_QUIT = 0x1000;
+ 	public static final int JE_MENU = 0x1001;
+ 	public static final int JE_LAUNCHER_MENU = 0x1100;
++	public static final int JE_TOUCH_HOLD = 0x1101;
+ 
+ 	public static final int JACTION_DOWN = 0;
+ 	public static final int JACTION_MOVE = 1;
+@@ -234,6 +235,24 @@ public class ScummVMEvents implements
+ 	final static int MSG_SBACK_LONG_PRESS = 2;
+ 	final static int MSG_LONG_TOUCH_EVENT = 3;
+ 	final static int MSG_REPEAT = 4;
++	final static int MSG_TOUCH_HOLD = 5;
++
++	// Big Whoop: a finger held still holds the left mouse button until it is lifted (games like
++	// The Curse of Monkey Island open their verb menu while the button is held). A quick tap is
++	// still a normal click.
++	final static int TOUCH_HOLD_MS = 350;
++	private boolean _touchHolding = false;
++	private boolean _touchHoldSuppressTap = false;
++	private int _touchHoldX = 0;
++	private int _touchHoldY = 0;
++
++	private void releaseTouchHold() {
++		_handler.removeMessages(MSG_TOUCH_HOLD);
++		if (_touchHolding) {
++			_touchHolding = false;
++			_scummvm.pushEvent(JE_TOUCH_HOLD, 0, _touchHoldX, _touchHoldY, 0, 0, 0);
++		}
++	}
+ 
+ 	private void handleEVHMessage(final Message msg) {
+ 		if (msg.what == MSG_SMENU_LONG_PRESS) {
+@@ -260,6 +279,15 @@ public class ScummVMEvents implements
+ 			                   0,
+ 			                   0,
+ 			                   0);
++		} else if (msg.what == MSG_TOUCH_HOLD) {
++			if (!_touchHolding && !_multitouchHelper.isMultitouchMode() && getTouchMode() != TOUCH_MODE_GAMEPAD && !_doubleTapMode) {
++				_touchHolding = true;
++				_touchHoldSuppressTap = true;
++				_scummvm.pushEvent(JE_TOUCH_HOLD, 1, _touchHoldX, _touchHoldY, 0, 0, 0);
++				if (_currentView != null) {
++					_currentView.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
++				}
++			}
+ 		} else if (msg.what == MSG_LONG_TOUCH_EVENT) {
+ 			if (!_multitouchHelper.isMultitouchMode() && getTouchMode() != TOUCH_MODE_GAMEPAD && !_doubleTapMode) {
+ 				_currentView.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
+@@ -766,8 +794,12 @@ public class ScummVMEvents implements
+ 			switch (action) {
+ 				case MotionEvent.ACTION_UP:
+ 					_handler.removeMessages(MSG_LONG_TOUCH_EVENT);
++					releaseTouchHold();
+ 					v.performClick();
+ 					break;
++				case MotionEvent.ACTION_CANCEL:
++					releaseTouchHold();
++					break;
+ 				case MotionEvent.ACTION_DOWN:
+ 					// fall through
+ 				default:
+@@ -777,6 +809,7 @@ public class ScummVMEvents implements
+ 			// check if the event can be handled as a multitouch event
+ 			if (_multitouchHelper.handleMotionEvent(event)) {
+ 				_handler.removeMessages(MSG_LONG_TOUCH_EVENT);
++				releaseTouchHold();
+ 				return true;
+ 			}
+ 
+@@ -790,6 +823,12 @@ public class ScummVMEvents implements
+ //		Log.d(ScummVM.LOG_TAG, "SCUMMV-EVENTS-BASE - onDOWN MotionEvent");
+ 		if (_touchMode != TOUCH_MODE_GAMEPAD) {
+ 			_scummvm.pushEvent(JE_DOWN, (int)e.getX(), (int)e.getY(), 0, 0, 0, 0);
++			// Big Whoop: if the finger stays still, hold the left button
++			_touchHoldSuppressTap = false;
++			_touchHoldX = (int)e.getX();
++			_touchHoldY = (int)e.getY();
++			_handler.removeMessages(MSG_TOUCH_HOLD);
++			_handler.sendMessageDelayed(_handler.obtainMessage(MSG_TOUCH_HOLD), TOUCH_HOLD_MS);
+ 		}
+ 		return true;
+ 	}
+@@ -815,6 +854,12 @@ public class ScummVMEvents implements
+ 	final public boolean onScroll(MotionEvent e1, @NonNull MotionEvent e2,
+ 									float distanceX, float distanceY) {
+ 		_handler.removeMessages(MSG_LONG_TOUCH_EVENT);
++		// Moving before the hold time means moving the cursor, not holding the button
++		_handler.removeMessages(MSG_TOUCH_HOLD);
++		if (_touchHolding) {
++			_touchHoldX = (int)e2.getX();
++			_touchHoldY = (int)e2.getY();
++		}
+ //		Log.d(ScummVM.LOG_TAG, "onScroll");
+ 		if (_touchMode != TOUCH_MODE_GAMEPAD && e1 != null) {
+ 			// typical use:
+@@ -842,6 +887,12 @@ public class ScummVMEvents implements
+ 	final public boolean onSingleTapUp(@NonNull MotionEvent e) {
+ //		Log.d(ScummVM.LOG_TAG, "onSingleTapUp");
+ 		_handler.removeMessages(MSG_LONG_TOUCH_EVENT);
++		_handler.removeMessages(MSG_TOUCH_HOLD);
++		if (_touchHoldSuppressTap) {
++			// The button was already held and released: no extra click
++			_touchHoldSuppressTap = false;
++			return true;
++		}
+ 		if (_touchMode != TOUCH_MODE_GAMEPAD) {
+ 			_scummvm.pushEvent(JE_TAP, (int)e.getX(), (int)e.getY(),
+ 							(int)(e.getEventTime() - e.getDownTime()), 0, 0, 0);
+@@ -855,6 +906,7 @@ public class ScummVMEvents implements
+ //		Log.d(ScummVM.LOG_TAG, "onDoubleTap");
+ 		_doubleTapMode = true;
+ 		_handler.removeMessages(MSG_LONG_TOUCH_EVENT);
++		_handler.removeMessages(MSG_TOUCH_HOLD);
+ 		return true;
+ 	}
+ 

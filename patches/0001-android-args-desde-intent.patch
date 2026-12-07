@@ -1,0 +1,106 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Big Whoop <bigwhoop@localhost>
+Date: Thu, 3 Dec 2026 00:02:36 +0100
+Subject: [PATCH] ANDROID: Accept the full command line from an intent extra
+
+Big Whoop: lets the external launcher run ScummVM with any arguments
+(for example --add --recursive --path=<roms> to detect the collection, or a
+target to start a game). The scummvm:<target> intent data keeps working.
+---
+ .../org/scummvm/scummvm/ScummVMActivity.java  | 54 +++++++++++++------
+ 1 file changed, 38 insertions(+), 16 deletions(-)
+
+diff --git a/backends/platform/android/org/scummvm/scummvm/ScummVMActivity.java b/backends/platform/android/org/scummvm/scummvm/ScummVMActivity.java
+index dfb5d4d527..b31647582b 100644
+--- a/backends/platform/android/org/scummvm/scummvm/ScummVMActivity.java
++++ b/backends/platform/android/org/scummvm/scummvm/ScummVMActivity.java
+@@ -1227,17 +1227,11 @@ public class ScummVMActivity extends Activity {
+ 		// We should have a valid path to a configuration file here
+ 
+ 		// Start ScummVM
+-		final Uri intentData = getIntent().getData();
+-		String[] args;
+-		if (intentData == null) {
++		String[] args = argsFromIntent(getIntent());
++		if (args == null) {
+ 			args = new String[]{
+ 				"ScummVM"
+ 			};
+-		} else {
+-			args = new String[]{
+-				"ScummVM",
+-				intentData.getSchemeSpecificPart()
+-			};
+ 		}
+ 		_scummvm.setArgs(args);
+ 
+@@ -1295,21 +1289,53 @@ public class ScummVMActivity extends Activity {
+ 		super.onStart();
+ 	}
+ 
++	/**
++	 * Extra (String[]) with the full command line to pass to ScummVM, without the program name.
++	 * Used by an external launcher, e.g. {"--add", "--recursive", "--path=/storage/emulated/0/roms"}
++	 * or {"monkey2"}. When present, it takes precedence over the intent data.
++	 */
++	public static final String EXTRA_ARGS = "org.scummvm.scummvm.extra.ARGS";
++
++	/**
++	 * Builds the ScummVM command line from an intent: the EXTRA_ARGS extra, or the target in
++	 * the "scummvm:<target>" data. Returns null when the intent asks for no specific game.
++	 */
++	private static String[] argsFromIntent(Intent intent) {
++		if (intent == null) {
++			return null;
++		}
++		String[] extraArgs = intent.getStringArrayExtra(EXTRA_ARGS);
++		if (extraArgs != null && extraArgs.length > 0) {
++			String[] args = new String[extraArgs.length + 1];
++			args[0] = "ScummVM";
++			System.arraycopy(extraArgs, 0, args, 1, extraArgs.length);
++			return args;
++		}
++		Uri intentData = intent.getData();
++		if (intentData == null) {
++			return null;
++		}
++		return new String[]{
++			"ScummVM",
++			intentData.getSchemeSpecificPart()
++		};
++	}
++
+ 	@Override
+ 	protected void onNewIntent(Intent intent) {
+ //		Log.d(ScummVM.LOG_TAG, "onNewIntent: " + intent.getData());
+ 
+ 		super.onNewIntent(intent);
+ 
+-		Uri intentData = intent.getData();
++		String[] newArgs = argsFromIntent(intent);
+ 
+ 		// No specific game, we just continue
+-		if (intentData == null) {
++		if (newArgs == null) {
+ 			return;
+ 		}
+ 
+ 		// Same game requested, we continue too
+-		if (intentData.equals(getIntent().getData())) {
++		if (java.util.Arrays.equals(newArgs, argsFromIntent(getIntent()))) {
+ 			return;
+ 		}
+ 
+@@ -1343,11 +1369,7 @@ public class ScummVMActivity extends Activity {
+ 
+ 		_finishing = false;
+ 
+-		String[] args = new String[]{
+-			"ScummVM",
+-			intentData.getSchemeSpecificPart()
+-		};
+-		_scummvm.setArgs(args);
++		_scummvm.setArgs(newArgs);
+ 
+ 		_scummvm_thread = new Thread(_scummvm, "ScummVM");
+ 		_scummvm_thread.start();

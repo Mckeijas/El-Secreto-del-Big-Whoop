@@ -1,0 +1,29 @@
+# Juegos y datos de terceros: nunca se versionan
+Roms/
+roms/
+
+# Firma: nunca en git (copia de seguridad en dos sitios fuera del repo)
+*.keystore
+*.jks
+keystore.properties
+# Credenciales de desarrollador de ScreenScraper (D-020)
+screenscraper.properties
+
+# Android Studio / Gradle
+.gradle/
+build/
+local.properties
+.idea/
+.kotlin/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Salidas de la compilación del motor
+build-out/
+app/src/main/jniLibs/**/*.so
+# Copias de ScummVM que genera tools/build_scummvm_android.sh desde el commit fijado (D-001)
+scummvm-glue/src/main/java/
+scummvm-glue/src/main/res/
+scummvm-glue/src/main/assets/
