@@ -15,6 +15,7 @@ build/
 local.properties
 .idea/
 .kotlin/
+TRASPASO_CHAT.md
 *.iml
 captures/
 .externalNativeBuild/

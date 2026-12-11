@@ -108,8 +108,9 @@ class MenuMotorTest {
     @Test
     fun teclasParaElJuego() {
         assertEquals("key\tf1\n", MenuMotor.orden(null, null, MenuMotor.Accion.Tecla("f1")))
-        // Los nombres son los que entiende el parche 0012
-        val validos = Regex("f([1-9]|1[0-2])|esc|intro|espacio|tab|retroceso|[a-z0-9]")
+        // Los nombres son los que entiende el parche 0012, con ctrl+/alt+/shift+ delante (parche 0019)
+        val validos = Regex("((ctrl|alt|shift)\\+)*(f([1-9]|1[0-2])|esc|intro|espacio|tab|retroceso|[a-z0-9])")
+        assertTrue(MenuMotor.TECLAS.any { it.nombre == "ctrl+alt+x" })
         MenuMotor.TECLAS.forEach { assertTrue(it.nombre, validos.matches(it.nombre)) }
         assertEquals(MenuMotor.TECLAS.size, MenuMotor.TECLAS.map { it.nombre }.toSet().size)
     }

@@ -14,15 +14,22 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.animateScrollBy
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.calculateZoom
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -33,6 +40,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -51,6 +59,8 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.nativeKeyCode
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -61,7 +71,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.bigwhoop.launcher.R
+import com.bigwhoop.launcher.datos.Documentos
 import com.bigwhoop.launcher.datos.Guias
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
@@ -190,7 +202,8 @@ private fun LectorGuia(guia: Guias.Guia, botonLista: Boolean, onVolver: () -> Un
                 f == null -> Unit
                 guia.tipo == Guias.Tipo.PDF -> LectorPdf(f, guia.ruta, onVolver)
                 guia.tipo == Guias.Tipo.HTML -> LectorHtml(f, guia.ruta, onVolver)
-                else -> LectorTexto(f, guia.ruta, onVolver)
+                guia.tipo == Guias.Tipo.TEXTO -> LectorTexto(f, guia.ruta, onVolver)
+                else -> LectorDocumento(f, guia, onVolver)
             }
         }
     }
@@ -207,17 +220,30 @@ private fun ficheroDe(contexto: Context, guia: Guias.Guia): File? = runCatching 
     destino
 }.getOrNull()
 
-/** Teclas comunes del lector: ▲▼ desplazan [pasoPx], L1/R1 (o ◀▶) una página, B vuelve. */
+/** Zoom de los lectores: de 1 (ancho de la pantalla) a [ZOOM_MAX]; cada L2/R2 multiplica por [ZOOM_PASO]. */
+private const val ZOOM_MAX = 4f
+
+/** Píxeles como mucho de cada página PDF pintada: 6 Mpx ≈ 24 MB (D-042). */
+private const val MAX_PIXELES_PDF = 6_000_000.0
+private const val ZOOM_PASO = 1.25f
+
+/**
+ * Teclas comunes del lector: ▲▼ desplazan [pasoPx], L1/R1 (o ◀▶) una página, L2/R2 alejan y
+ * acercan ([zoom] recibe el factor), B vuelve.
+ */
 private fun Modifier.teclasLector(
     foco: FocusRequester,
     pasoPx: Float,
     paginaPx: Float,
     desplazar: (Float) -> Unit,
     onVolver: () -> Unit,
+    zoom: (Float) -> Unit = {},
 ) =
     this.focusRequester(foco).focusable().onPreviewKeyEvent { e ->
         if (e.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
         when (e.key.nativeKeyCode) {
+            KeyEvent.KEYCODE_BUTTON_L2, KeyEvent.KEYCODE_MINUS -> { zoom(1f / ZOOM_PASO); true }
+            KeyEvent.KEYCODE_BUTTON_R2, KeyEvent.KEYCODE_PLUS, KeyEvent.KEYCODE_EQUALS -> { zoom(ZOOM_PASO); true }
             KeyEvent.KEYCODE_DPAD_UP -> { desplazar(-pasoPx); true }
             KeyEvent.KEYCODE_DPAD_DOWN -> { desplazar(pasoPx); true }
             KeyEvent.KEYCODE_BUTTON_L1, KeyEvent.KEYCODE_PAGE_UP, KeyEvent.KEYCODE_DPAD_LEFT -> { desplazar(-paginaPx); true }
@@ -226,6 +252,24 @@ private fun Modifier.teclasLector(
             else -> false
         }
     }
+
+/**
+ * Zoom con dos dedos (pellizcar). Se mira antes que la lista (pase Initial) y solo se consume con
+ * dos dedos o más, así que con uno se sigue desplazando como siempre.
+ */
+private fun Modifier.pellizcar(zoom: (Float) -> Unit) = pointerInput(Unit) {
+    awaitEachGesture {
+        awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+        do {
+            val evento = awaitPointerEvent(PointerEventPass.Initial)
+            if (evento.changes.count { it.pressed } >= 2) {
+                val factor = evento.calculateZoom()
+                if (factor != 1f) zoom(factor)
+                evento.changes.forEach { it.consume() }
+            }
+        } while (evento.changes.any { it.pressed })
+    }
+}
 
 /** Posición guardada de cada guía (por su ruta). */
 private fun posiciones(contexto: Context) = contexto.getSharedPreferences("pistas", Context.MODE_PRIVATE)
@@ -240,15 +284,17 @@ private fun LectorTexto(fichero: File, clave: String, onVolver: () -> Unit) {
     val prefs = remember { posiciones(contexto) }
     val estado = rememberLazyListState(initialFirstVisibleItemIndex = prefs.getInt(clave, 0).coerceIn(0, (l.size - 1).coerceAtLeast(0)))
     LaunchedEffect(estado) { snapshotFlow { estado.firstVisibleItemIndex }.collect { prefs.edit().putInt(clave, it).apply() } }
-    LectorDesplazable(estado, onVolver) {
-        LazyColumn(Modifier.fillMaxSize().padding(horizontal = 24.dp), state = estado) {
+    var zoom by remember { mutableFloatStateOf(1f) }
+    val cambiarZoom: (Float) -> Unit = { f -> zoom = (zoom * f).coerceIn(1f, ZOOM_MAX) }
+    LectorDesplazable(estado, onVolver, cambiarZoom) {
+        LazyColumn(Modifier.fillMaxSize().pellizcar(cambiarZoom).padding(horizontal = 24.dp), state = estado) {
             itemsIndexed(l) { _, linea ->
                 Text(
                     linea.ifEmpty { " " },
                     color = Noche.Texto,
                     fontFamily = FontFamily.Monospace,
-                    fontSize = 15.sp,
-                    lineHeight = 20.sp,
+                    fontSize = (15 * zoom).sp,
+                    lineHeight = (20 * zoom).sp,
                 )
             }
         }
@@ -260,6 +306,7 @@ private fun LectorTexto(fichero: File, clave: String, onVolver: () -> Unit) {
 private fun LectorDesplazable(
     estado: androidx.compose.foundation.lazy.LazyListState,
     onVolver: () -> Unit,
+    zoom: (Float) -> Unit,
     contenido: @Composable () -> Unit,
 ) {
     val foco = remember { FocusRequester() }
@@ -274,6 +321,7 @@ private fun LectorDesplazable(
                 paginaPx = with(densidad) { maxHeight.toPx() } * 0.9f,
                 desplazar = { px -> scope.launch { estado.animateScrollBy(px) } },
                 onVolver = onVolver,
+                zoom = zoom,
             ),
         ) {
             contenido()
@@ -287,12 +335,20 @@ private fun LectorPdf(fichero: File, clave: String, onVolver: () -> Unit) {
     val pdf = remember(fichero) {
         runCatching { PdfRenderer(ParcelFileDescriptor.open(fichero, ParcelFileDescriptor.MODE_READ_ONLY)) }.getOrNull()
     }
-    DisposableEffect(pdf) { onDispose { runCatching { pdf?.close() } } }
+    // PdfRenderer no admite dos usos a la vez: todo pasa por el cerrojo, también el cierre, que espera
+    // a que termine la página que se esté pintando.
+    val cerrojo = remember(fichero) { Mutex() }
+    DisposableEffect(pdf) {
+        onDispose {
+            if (pdf != null) {
+                CoroutineScope(Dispatchers.IO).launch { cerrojo.withLock { runCatching { pdf.close() } } }
+            }
+        }
+    }
     if (pdf == null) {
         Text(stringResource(R.string.pistas_no_abre), color = Noche.TextoTenue, modifier = Modifier.padding(24.dp))
         return
     }
-    val cerrojo = remember { Mutex() }
     val prefs = remember { posiciones(contexto) }
     val estado = rememberLazyListState(initialFirstVisibleItemIndex = prefs.getInt(clave, 0).coerceIn(0, (pdf.pageCount - 1).coerceAtLeast(0)))
     LaunchedEffect(estado) { snapshotFlow { estado.firstVisibleItemIndex }.collect { prefs.edit().putInt(clave, it).apply() } }
@@ -300,37 +356,62 @@ private fun LectorPdf(fichero: File, clave: String, onVolver: () -> Unit) {
     val scope = rememberCoroutineScope()
     val densidad = LocalDensity.current
     LaunchedEffect(Unit) { runCatching { foco.requestFocus() } }
+    var zoom by remember { mutableFloatStateOf(1f) }
+    val cambiarZoom: (Float) -> Unit = { f -> zoom = (zoom * f).coerceIn(1f, ZOOM_MAX) }
+    val horizontal = rememberScrollState()
     BoxWithConstraints(Modifier.fillMaxSize()) {
+        // Con zoom, la página es más ancha que la pantalla y se mueve también a los lados. Se pinta
+        // a saltos de medio aumento (no en cada movimiento del pellizco) y como mucho a 3000 px.
         val anchoPx = with(densidad) { maxWidth.toPx() }.toInt().coerceIn(200, 2000)
-        LazyColumn(
-            Modifier.fillMaxSize().teclasLector(
-                foco,
-                pasoPx = with(densidad) { PASO_DP.dp.toPx() },
-                paginaPx = with(densidad) { maxHeight.toPx() } * 0.9f,
-                desplazar = { px -> scope.launch { estado.animateScrollBy(px) } },
-                onVolver = onVolver,
-            ),
-            state = estado,
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+        val anchoZoom = maxWidth * zoom
+        val pintadoPx = (anchoPx * (kotlin.math.ceil(zoom * 2f) / 2f)).toInt().coerceAtMost(3000)
+        Box(
+            Modifier.fillMaxSize()
+                .pellizcar(cambiarZoom)
+                .teclasLector(
+                    foco,
+                    pasoPx = with(densidad) { PASO_DP.dp.toPx() },
+                    paginaPx = with(densidad) { maxHeight.toPx() } * 0.9f,
+                    desplazar = { px -> scope.launch { estado.animateScrollBy(px) } },
+                    onVolver = onVolver,
+                    zoom = cambiarZoom,
+                )
+                .horizontalScroll(horizontal),
         ) {
-            items(pdf.pageCount) { i -> PaginaPdf(pdf, cerrojo, i, anchoPx) }
+            LazyColumn(
+                Modifier.width(anchoZoom).fillMaxHeight(),
+                state = estado,
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                items(pdf.pageCount) { i -> PaginaPdf(pdf, cerrojo, i, pintadoPx) }
+            }
         }
     }
 }
 
 @Composable
 private fun PaginaPdf(pdf: PdfRenderer, cerrojo: Mutex, indice: Int, anchoPx: Int) {
-    // Proporción de la página para reservar su hueco antes de pintarla.
-    val proporcion = remember(indice) {
-        runCatching { pdf.openPage(indice).use { it.width.toFloat() / it.height.coerceAtLeast(1) } }.getOrDefault(0.75f)
+    // Proporción de la página para reservar su hueco antes de pintarla (en segundo plano y con el
+    // cerrojo, como el pintado).
+    val proporcion by produceState(0.75f, pdf, indice) {
+        withContext(Dispatchers.IO) {
+            cerrojo.withLock {
+                runCatching { pdf.openPage(indice).use { it.width.toFloat() / it.height.coerceAtLeast(1) } }.getOrNull()
+            }
+        }?.let { if (it > 0f) value = it }
     }
     val imagen by produceState<Bitmap?>(null, indice, anchoPx) {
         value = withContext(Dispatchers.IO) {
             cerrojo.withLock {
                 runCatching {
                     pdf.openPage(indice).use { p ->
-                        val alto = (anchoPx * p.height.toFloat() / p.width.coerceAtLeast(1)).toInt().coerceAtLeast(1)
-                        Bitmap.createBitmap(anchoPx, alto, Bitmap.Config.ARGB_8888).also { b ->
+                        // Tope de memoria por página: si a este ancho pasa de MAX_PIXELES_PDF, se pinta
+                        // más pequeña y se estira al mostrarla (algo menos nítida con mucho zoom).
+                        val altoLleno = anchoPx * p.height.toFloat() / p.width.coerceAtLeast(1)
+                        val escala = kotlin.math.min(1.0, kotlin.math.sqrt(MAX_PIXELES_PDF / (anchoPx * altoLleno.toDouble()).coerceAtLeast(1.0)))
+                        val ancho = (anchoPx * escala).toInt().coerceAtLeast(1)
+                        val alto = (altoLleno * escala).toInt().coerceAtLeast(1)
+                        Bitmap.createBitmap(ancho, alto, Bitmap.Config.ARGB_8888).also { b ->
                             b.eraseColor(android.graphics.Color.WHITE)
                             p.render(b, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
                         }
@@ -345,16 +426,33 @@ private fun PaginaPdf(pdf: PdfRenderer, cerrojo: Mutex, indice: Int, anchoPx: In
     }
 }
 
+/** Word, RTF o imagen: se pasa a HTML ([Documentos]) y se lee como una página web (D-041). */
+@Composable
+private fun LectorDocumento(fichero: File, guia: Guias.Guia, onVolver: () -> Unit) {
+    // null mientras se prepara; "" si no se ha podido leer
+    val html by produceState<String?>(null, fichero) {
+        value = withContext(Dispatchers.IO) { Documentos.aHtml(fichero, guia.tipo) ?: "" }
+    }
+    when (val h = html) {
+        null -> Unit
+        "" -> Text(stringResource(R.string.pistas_no_abre), color = Noche.TextoTenue, modifier = Modifier.padding(24.dp))
+        else -> LectorHtml(fichero, guia.ruta, onVolver, h)
+    }
+}
+
+/**
+ * Página web local, o [html] ya preparado (de [LectorDocumento]); las rutas relativas se buscan junto
+ * a [fichero]. Zoom: pellizcar (el del propio WebView) o L2/R2.
+ */
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
-private fun LectorHtml(fichero: File, clave: String, onVolver: () -> Unit) {
+private fun LectorHtml(fichero: File, clave: String, onVolver: () -> Unit, html: String? = null) {
     val contexto = LocalContext.current
     val prefs = remember { posiciones(contexto) }
     var vista by remember { mutableStateOf<WebView?>(null) }
     val foco = remember { FocusRequester() }
     val densidad = LocalDensity.current
     LaunchedEffect(Unit) { runCatching { foco.requestFocus() } }
-    DisposableEffect(Unit) { onDispose { vista?.let { prefs.edit().putInt(clave, it.scrollY).apply() } } }
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val paginaPx = with(densidad) { maxHeight.toPx() } * 0.9f
         Box(
@@ -364,6 +462,7 @@ private fun LectorHtml(fichero: File, clave: String, onVolver: () -> Unit) {
                 paginaPx = paginaPx,
                 desplazar = { px -> vista?.scrollBy(0, px.toInt()) },
                 onVolver = onVolver,
+                zoom = { f -> vista?.let { if (f > 1f) it.zoomIn() else it.zoomOut() } },
             ),
         ) {
         AndroidView(
@@ -373,6 +472,7 @@ private fun LectorHtml(fichero: File, clave: String, onVolver: () -> Unit) {
                     settings.javaScriptEnabled = false
                     settings.allowFileAccess = true
                     settings.blockNetworkLoads = true
+                    settings.setSupportZoom(true)
                     settings.builtInZoomControls = true
                     settings.displayZoomControls = false
                     isFocusable = false
@@ -383,11 +483,23 @@ private fun LectorHtml(fichero: File, clave: String, onVolver: () -> Unit) {
                         override fun shouldOverrideUrlLoading(view: WebView, request: android.webkit.WebResourceRequest) =
                             request.url.scheme != "file"
                     }
-                    loadUrl(android.net.Uri.fromFile(fichero).toString())
+                    if (html != null) {
+                        val base = fichero.parentFile?.let { android.net.Uri.fromFile(it).toString() + "/" }
+                        loadDataWithBaseURL(base, html, "text/html", "utf-8", null)
+                    } else {
+                        loadUrl(android.net.Uri.fromFile(fichero).toString())
+                    }
                     vista = this
                 }
             },
             modifier = Modifier.fillMaxSize(),
+            // Al cerrar la guía: se guarda por dónde iba y se destruye el WebView para soltar su memoria.
+            onRelease = { w ->
+                prefs.edit().putInt(clave, w.scrollY).apply()
+                vista = null
+                w.stopLoading()
+                w.destroy()
+            },
         )
         }
     }

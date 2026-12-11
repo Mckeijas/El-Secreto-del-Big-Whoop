@@ -7,9 +7,9 @@ import java.text.Normalizer
  * Guías, soluciones y manuales de un juego, para «Pistas» en el menú de pausa.
  *
  * Genérico para cualquier juego importado; se buscan en tres sitios:
- * 1. La carpeta del juego (y sus subcarpetas, hasta [PROFUNDIDAD]): ficheros .pdf, .htm(l), .txt o .md.
- *    Un .txt solo cuenta si su nombre dice qué es (guía, solución, manual…): muchos juegos traen .txt
- *    de datos.
+ * 1. La carpeta del juego (y sus subcarpetas, hasta [PROFUNDIDAD]): ficheros .pdf, .htm(l), .txt,
+ *    .md, .docx, .rtf o imágenes. Un .txt o una imagen solo cuentan si su nombre dice qué son (guía,
+ *    solución, manual, códigos…): muchos juegos traen .txt de datos e imágenes sueltas.
  * 2. `<carpeta de juegos>/guias/`: un fichero o una subcarpeta con el nombre del ID del juego
  *    (`monkey.pdf`, `monkey/…`), de su entrada en scummvm.ini o de su carpeta. Ahí el usuario pone
  *    las suyas sin tocar las de los juegos.
@@ -19,7 +19,8 @@ import java.text.Normalizer
  */
 object Guias {
 
-    enum class Tipo { PDF, HTML, TEXTO }
+    /** WORD (.docx), RTF e IMAGEN se leen pasándolos a HTML ([Documentos], D-041). */
+    enum class Tipo { PDF, HTML, TEXTO, WORD, RTF, IMAGEN }
     enum class Clase { GUIA, MANUAL, OTRO }
 
     data class Guia(
@@ -41,6 +42,8 @@ object Guias {
     private val PALABRAS_GUIA = listOf(
         "guia", "guide", "walkthrough", "walktrough", "solucion", "solution", "soluc", "pista", "hint",
         "claves", "trucos", "cheat", "faq", "tutorial", "ayuda", "help",
+        // Códigos y respuestas de la protección anticopia de la época
+        "codigo", "code", "contrasena", "password", "proteccion", "protection", "respuesta", "answer",
     )
     private val PALABRAS_MANUAL = listOf("manual", "reference", "referencia", "instruc", "docs", "libro", "book")
     private val PALABRAS_OTRO = listOf("leeme", "readme", "lisezmoi", "liesmich", "info")
@@ -49,10 +52,16 @@ object Guias {
         "pdf" -> Tipo.PDF
         "htm", "html" -> Tipo.HTML
         "txt", "md" -> Tipo.TEXTO
+        "docx" -> Tipo.WORD
+        "rtf" -> Tipo.RTF
+        "png", "jpg", "jpeg", "gif", "bmp", "webp" -> Tipo.IMAGEN
         else -> null
     }
 
-    /** Qué es un fichero según su nombre (y su carpeta); null si un .txt no dice qué es. */
+    /**
+     * Qué es un fichero según su nombre (y su carpeta); null si un .txt o una imagen no dicen qué
+     * son: muchos juegos traen .txt de datos e imágenes que no son guías.
+     */
     fun clase(nombre: String, carpeta: String = ""): Clase? {
         val n = normalizar(nombre.substringBeforeLast('.'))
         val c = normalizar(carpeta)
@@ -61,7 +70,7 @@ object Guias {
             PALABRAS_GUIA.any { it in n } -> Clase.GUIA
             PALABRAS_MANUAL.any { it in n } -> Clase.MANUAL
             PALABRAS_OTRO.any { it in n } -> Clase.OTRO
-            t != Tipo.TEXTO -> if (PALABRAS_MANUAL.any { it in c }) Clase.MANUAL else Clase.OTRO
+            t != Tipo.TEXTO && t != Tipo.IMAGEN -> if (PALABRAS_MANUAL.any { it in c }) Clase.MANUAL else Clase.OTRO
             else -> null
         }
     }

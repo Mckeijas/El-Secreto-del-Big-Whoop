@@ -1,0 +1,104 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Big Whoop <bigwhoop@localhost>
+Date: Tue, 8 Dec 2026 14:23:17 +0100
+Subject: [PATCH] ANDROID: Big Whoop menu: do not ask a game that is still
+ starting
+
+Big Whoop (D-038): the panel on the second screen of the AYN Thor asks
+the engine for its saves (MENU_ACTION_PREPARE) right after a game is
+launched. g_engine exists from createInstance() on, but engines only
+finish setting up inside run(): SCI asserted in getSciVersion() and
+crashed in canLoadGameStateCurrently(), so SCI games (and others) closed
+as soon as they started, only on devices with a second screen.
+
+Launcher menu actions are now kept until the engine has been running
+for 3 seconds (engineInit() starts the clock); with no engine running
+they are dropped.
+
+To test: on the Thor, Larry 3 or Laura Bow 2 with the panel on the
+second screen: the game starts and the panel lists its saves.
+---
+ backends/platform/android/android.cpp |  3 +++
+ backends/platform/android/events.cpp  | 37 +++++++++++++++++++++------
+ 2 files changed, 32 insertions(+), 8 deletions(-)
+
+diff --git a/backends/platform/android/android.cpp b/backends/platform/android/android.cpp
+index 11579e789a..0046c0c38d 100644
+--- a/backends/platform/android/android.cpp
++++ b/backends/platform/android/android.cpp
+@@ -460,8 +460,11 @@ void OSystem_Android::initBackend() {
+ 	BaseBackend::initBackend();
+ }
+ 
++void launcherMenuEngineStarted(uint32 now); // events.cpp (Big Whoop)
++
+ void OSystem_Android::engineInit() {
+ 	_engineRunning = true;
++	launcherMenuEngineStarted(getMillis(true));
+ 	updateOnScreenControls();
+ 	dynamic_cast<AndroidGraphicsManager *>(_graphicsManager)->applyTouchSettings();
+ 
+diff --git a/backends/platform/android/events.cpp b/backends/platform/android/events.cpp
+index e9ea02fc6f..d096473d9f 100644
+--- a/backends/platform/android/events.cpp
++++ b/backends/platform/android/events.cpp
+@@ -255,6 +255,33 @@ static BigWhoopPadResult bigWhoopTranslatePad(Common::Event &event, const Common
+ // EVENT_MAINMENU opens the Global Main Menu from inside the event loop.
+ static volatile int s_launcherMenuAction = 0;
+ 
++// Big Whoop: the launcher's pause menu and the panel on a second screen may ask for the engine
++// state while a game is still starting. g_engine exists from createInstance() on, but engines
++// finish setting up only inside run() (SCI sets its version there, Tinsel creates its movie
++// player), and canSaveGameStateCurrently()/canLoadGameStateCurrently() crashed them. Actions
++// now wait until the engine has been running for a while; with no engine they are dropped.
++static const uint32 kLauncherMenuSettleMs = 3000;
++static uint32 s_launcherMenuEngineSince = 0;
++
++// Called from OSystem_Android::engineInit()
++void launcherMenuEngineStarted(uint32 now) {
++	s_launcherMenuEngineSince = now;
++}
++
++static int launcherMenuTakeAction(bool engineRunning, uint32 now) {
++	if (s_launcherMenuAction == 0)
++		return 0;
++	if (!engineRunning) {
++		s_launcherMenuAction = 0;
++		return 0;
++	}
++	if (now - s_launcherMenuEngineSince < kLauncherMenuSettleMs)
++		return 0; // kept for later
++	int action = s_launcherMenuAction;
++	s_launcherMenuAction = 0;
++	return action;
++}
++
+ // Big Whoop: the launcher's own save/load/options screens talk to the engine through files in
+ // <ScummVM data dir>/launcher-menu/ (MENU_ACTION_PREPARE and MENU_ACTION_ORDER in ScummVMActivity).
+ static Common::Path launcherMenuFile(const Common::String &name) {
+@@ -1989,11 +2016,8 @@ bool OSystem_Android::pollEvent(Common::Event &event) {
+ 		}
+ 
+ 		// Before the pause too: the menu asks for the engine state just before it pauses the game
+-		if (s_launcherMenuAction != 0) {
+-			int menuAction = s_launcherMenuAction;
+-			s_launcherMenuAction = 0;
++		if (int menuAction = launcherMenuTakeAction(_engineRunning, getMillis(true)))
+ 			launcherMenuAction(menuAction);
+-		}
+ 
+ 		if (JNI::pause) {
+ 			LOGD("main thread going to sleep");
+@@ -2001,11 +2025,8 @@ bool OSystem_Android::pollEvent(Common::Event &event) {
+ 			LOGD("main thread woke up");
+ 		}
+ 
+-		if (s_launcherMenuAction != 0) {
+-			int menuAction = s_launcherMenuAction;
+-			s_launcherMenuAction = 0;
++		if (int menuAction = launcherMenuTakeAction(_engineRunning, getMillis(true)))
+ 			launcherMenuAction(menuAction);
+-		}
+ 
+ 		// Big Whoop: the key asked for by the pause menu, pressed now and released 150 ms later
+ 		if (s_bigWhoopMenuKeyStage == 1 || (s_bigWhoopMenuKeyStage == 2 && getMillis(true) - s_bigWhoopMenuKeyTime >= 150)) {

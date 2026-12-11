@@ -34,6 +34,7 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.bigwhoop.launcher.R
+import com.bigwhoop.launcher.datos.Consola
 import com.bigwhoop.launcher.datos.Historial
 import com.bigwhoop.launcher.datos.Juego
 import androidx.compose.foundation.background
@@ -54,6 +55,11 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.drawscope.Stroke
 import kotlinx.coroutines.launch
 
 /**
@@ -120,7 +126,8 @@ fun PantallaRuleta(
             .focusable()
             .onPreviewKeyEvent { e ->
                 if (e.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
-                when (e.key.nativeKeyCode) {
+                // En la Thor, X e Y llegan cruzados: se usan por la letra que llevan escrita (D-044).
+                when (Consola.segunLetra(e.key.nativeKeyCode)) {
                     KeyEvent.KEYCODE_DPAD_UP -> { scope.launch { estado.mover(-1) }; true }
                     KeyEvent.KEYCODE_DPAD_DOWN -> { scope.launch { estado.mover(1) }; true }
                     KeyEvent.KEYCODE_BUTTON_L1, KeyEvent.KEYCODE_PAGE_UP -> { scope.launch { estado.mover(-10) }; true }
@@ -227,17 +234,52 @@ fun PantallaRuleta(
     }
 }
 
-/** «⟳» en un círculo, como el Ⓒ de créditos: refrescar la lista de juegos. */
+/**
+ * Flecha circular en un círculo, como el Ⓒ de créditos: refrescar la lista de juegos. Se dibuja en
+ * vez de usar el carácter «⟳», que en muchas letras sale torcido, pequeño o sin centrar.
+ */
 @Composable
 private fun SimboloRefrescar(modifier: Modifier = Modifier) {
     Box(
         modifier
             .border(2.dp, Noche.Naranja, CircleShape)
-            .background(Noche.Superficie.copy(alpha = 0.85f), CircleShape),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text("⟳", style = MaterialTheme.typography.titleSmall, color = Noche.Texto, maxLines = 1)
-    }
+            .background(Noche.Superficie.copy(alpha = 0.85f), CircleShape)
+            .drawBehind {
+                val grosor = 2.4.dp.toPx()
+                val radio = size.minDimension * 0.24f
+                // La punta sobresale a la izquierda del arco (lo que mide «brazo»): se desplaza
+                // todo medio brazo a la derecha para que el dibujo entero quede centrado.
+                val brazo = radio * 0.6f
+                val centro = Offset(size.width / 2 + brazo / 2, size.height / 2)
+                // Degradado de naranja (izquierda) a amarillo (derecha).
+                val pincel = Brush.horizontalGradient(
+                    listOf(Color(0xFFF15A24), Color(0xFFFFD43B)),
+                    startX = centro.x - radio - brazo,
+                    endX = centro.x + radio,
+                )
+                // Arco de 270°: empieza abajo (las 6) y sube por la derecha hasta la izquierda (las 9).
+                drawArc(
+                    brush = pincel,
+                    startAngle = 90f,
+                    sweepAngle = -270f,
+                    useCenter = false,
+                    topLeft = Offset(centro.x - radio, centro.y - radio),
+                    size = Size(radio * 2, radio * 2),
+                    style = Stroke(width = grosor, cap = StrokeCap.Butt),
+                )
+                // Punta abierta (una V) que apunta hacia abajo desde el final del arco.
+                val fin = Offset(centro.x - radio, centro.y)
+                val vertice = Offset(fin.x, fin.y + brazo)
+                val punta = Path().apply {
+                    moveTo(fin.x, fin.y)
+                    lineTo(vertice.x, vertice.y)
+                    moveTo(vertice.x - brazo, vertice.y - brazo)
+                    lineTo(vertice.x, vertice.y)
+                    lineTo(vertice.x + brazo, vertice.y - brazo)
+                }
+                drawPath(punta, pincel, style = Stroke(width = grosor, cap = StrokeCap.Round, join = StrokeJoin.Round))
+            },
+    )
 }
 
 /** Botón del pie: insignia naranja con el botón del mando y el nombre de la acción. */

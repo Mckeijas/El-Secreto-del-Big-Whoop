@@ -1,0 +1,40 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Big Whoop <bigwhoop@localhost>
+Date: Tue, 8 Dec 2026 14:38:02 +0100
+Subject: [PATCH] SCUMM: Big Whoop: no aspect ratio dialog in FM-TOWNS games
+
+Big Whoop (D-039): the launcher enables aspect ratio correction for
+every game, since most of them are 320x200. The v3 FM-TOWNS games
+(Zak McKracken, Indiana Jones and the Last Crusade) run at 320x240,
+where the correction is not applied anyway, and showed a dialog at
+every start telling the player to change an option in the ScummVM
+launcher, which Big Whoop does not show.
+
+The dialog is removed. The picture does not change.
+
+To test: Zak McKracken (FM-TOWNS): the game starts with no dialog.
+---
+ engines/scumm/scumm.cpp | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
+
+diff --git a/engines/scumm/scumm.cpp b/engines/scumm/scumm.cpp
+index 3c4e5683c1..ccf03a23c0 100644
+--- a/engines/scumm/scumm.cpp
++++ b/engines/scumm/scumm.cpp
+@@ -330,13 +330,9 @@ ScummEngine::ScummEngine(OSystem *syst, const DetectorResult &dr)
+ 
+ 	_supportsEGADithering = ((_game.version == 6 || (_game.version > 3 && _game.platform == Common::kPlatformDOS)) && Common::find(egaModeIDs, &egaModeIDs[ARRAYSIZE(egaModeIDs)], _game.id) != &egaModeIDs[ARRAYSIZE(egaModeIDs)]);
+ 
+-	if (_game.platform == Common::kPlatformFMTowns && _game.id != GID_LOOM && _game.version == 3)
+-		if (ConfMan.getBool("aspect_ratio") && !ConfMan.getBool("trim_fmtowns_to_200_pixels")) {
+-			GUI::MessageDialog dialog(
+-				_("You have enabled 'aspect ratio correction'. However, FM-TOWNS' natural resolution is 320x240, which doesn't allow aspect ratio correction.\n"
+-				  "Aspect ratio correction can be achieved by trimming the resolution to 320x200, under 'engine' tab."));
+-			dialog.runModal();
+-		}
++	// Big Whoop: no dialog about 'aspect ratio correction' in FM-TOWNS games. The launcher turns it
++	// on for every game (most are 320x200); at 320x240 the backend just does not apply it, so the
++	// dialog only stopped the game at every start with a question the player cannot act on.
+ 
+ 	switch (_renderMode) {
+ 	case Common::kRenderHercA:

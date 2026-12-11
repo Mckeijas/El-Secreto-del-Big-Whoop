@@ -100,6 +100,31 @@ class MandoTest {
     }
 
     @Test
+    fun enCrusaderLaCrucetaVaAlJuego() {
+        val e = editor()
+        e.poner("remorse", "engineid", "ultima")
+        e.poner("remorse", "gameid", "remorse")
+        e.poner("ultima8", "engineid", "ultima")
+        e.poner("ultima8", "gameid", "ultima8")
+        assertTrue(Mando.ponerAlDia(e))
+        // Recomendado: solo la cruceta; el resto, de la global
+        assertEquals("juego", e.leer("remorse", "bw_mando_cruceta"))
+        assertNull(e.leer("remorse", "bw_mando"))
+        assertNull(e.leer("remorse", "bw_mando_a"))
+        // Ultima 8 (mismo motor) sigue moviendo el ratón con la global
+        assertNull(e.leer("ultima8", "bw_mando_cruceta"))
+        assertFalse(Mando.ponerAlDia(e))
+        // Con plantilla propia también; con la original, nada
+        Mando.escribirJuego(e, "remorse", "cambiado")
+        assertEquals("juego", e.leer("remorse", "bw_mando_cruceta"))
+        assertEquals("clic_der", e.leer("remorse", "bw_mando_a"))
+        Mando.escribirJuego(e, "remorse", "original")
+        assertNull(e.leer("remorse", "bw_mando_cruceta"))
+        Mando.escribirJuego(e, "remorse", null)
+        assertEquals("juego", e.leer("remorse", "bw_mando_cruceta"))
+    }
+
+    @Test
     fun recomendadoEnUnMotorSinRatonEsLaOriginal() {
         val e = editor()
         Mando.escribirJuego(e, "grim-win", "clasico")
@@ -107,5 +132,16 @@ class MandoTest {
         Mando.escribirJuego(e, "grim-win", null)
         assertEquals("original", e.leer("grim-win", "bw_mando"))
         assertNull(e.leer("grim-win", "bw_mando_a"))
+    }
+
+    @Test
+    fun r1SacaElTecladoYUnIniViejoSePoneAlDia() {
+        // D-045: un ini de antes, con R1 en clic central, pasa a teclado al abrir el launcher
+        val e = editor()
+        e.poner("scummvm", "bw_mando", "clasico")
+        e.poner("scummvm", "bw_mando_r1", "clic_medio")
+        assertTrue(Mando.ponerAlDia(e))
+        assertEquals("teclado", e.leer("scummvm", "bw_mando_r1"))
+        assertEquals("teclado", Mando.CAMBIADO.botones["r1"])
     }
 }

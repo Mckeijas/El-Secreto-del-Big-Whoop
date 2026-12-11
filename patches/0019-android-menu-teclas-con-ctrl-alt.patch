@@ -1,0 +1,45 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Big Whoop <bigwhoop@localhost>
+Date: Tue, 8 Dec 2026 15:02:07 +0100
+Subject: [PATCH] ANDROID: Big Whoop menu keys: Ctrl, Alt and Shift
+ combinations
+
+Big Whoop (D-040): the "Keys" panel of the launcher's pause menu sends
+one key to the game ("key\tNAME" in order.txt, patch 0012). Names can
+now start with "ctrl+", "alt+" and "shift+", which add the modifier,
+e.g. "ctrl+alt+x".
+
+Ctrl+Alt+X skips the copy protection questions of the Leisure Suit
+Larry games (Spanish versions, whose answers are hard to find), and the
+handhelds have no keyboard to type it.
+
+To test: Leisure Suit Larry 3, at the copy protection screen: Start,
+Keys, Ctrl+Alt+X: the game goes on.
+---
+ backends/platform/android/events.cpp | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/backends/platform/android/events.cpp b/backends/platform/android/events.cpp
+index d096473d9f..772a33cac2 100644
+--- a/backends/platform/android/events.cpp
++++ b/backends/platform/android/events.cpp
+@@ -419,6 +419,19 @@ static uint32 s_bigWhoopMenuKeyTime = 0;
+ 
+ // f1..f12, esc, intro, espacio, tab, retroceso, a single letter a-z or digit 0-9
+ static bool bigWhoopMenuKeyByName(const Common::String &name, Common::KeyState &kbd) {
++	// Big Whoop: "ctrl+", "alt+" and "shift+" in front add the modifier (Ctrl+Alt+X skips the copy
++	// protection of the Leisure Suit Larry games in SCI)
++	static const struct { const char *prefix; byte flag; } modifiers[] = {
++		{ "ctrl+", Common::KBD_CTRL }, { "alt+", Common::KBD_ALT }, { "shift+", Common::KBD_SHIFT }
++	};
++	for (const auto &m : modifiers) {
++		if (name.hasPrefix(m.prefix)) {
++			if (!bigWhoopMenuKeyByName(name.substr(strlen(m.prefix)), kbd))
++				return false;
++			kbd.flags |= m.flag;
++			return true;
++		}
++	}
+ 	if (name.size() == 1 && name[0] >= 'a' && name[0] <= 'z') {
+ 		kbd = Common::KeyState((Common::KeyCode)(Common::KEYCODE_a + (name[0] - 'a')), name[0]);
+ 	} else if (name.size() == 1 && name[0] >= '0' && name[0] <= '9') {

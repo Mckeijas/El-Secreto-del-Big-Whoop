@@ -7,7 +7,7 @@ plugins {
 }
 
 // Versión de la app. Para instalar encima de la anterior: subir esto y versionCode (y firmar con la misma clave).
-val versionApp = "0.0.45"
+val versionApp = "0.0.46"
 
 // Nombre del APK que genera Android Studio: BigWhoop-<versión>-<debug|release>.apk
 // (el sufijo del tipo de compilación lo añade siempre Android Studio).
@@ -52,7 +52,7 @@ android {
         applicationId = "com.bigwhoop.launcher"
         minSdk = 26
         targetSdk = 37
-        versionCode = 45
+        versionCode = 46
         versionName = versionApp
 
         buildConfigField("String", "SS_DEVID", textoBuildConfig(screenScraper.getProperty("devid", "")))

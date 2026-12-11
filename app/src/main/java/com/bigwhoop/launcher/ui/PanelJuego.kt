@@ -84,6 +84,9 @@ fun PestanasPanel(actual: PestanaPanel, onElegir: (PestanaPanel) -> Unit) {
     }
 }
 
+/** Tiempo desde que se lanza el juego hasta que el panel le pide sus partidas (D-038). */
+private const val ESPERA_ARRANQUE_MS = 4_000L
+
 /**
  * Guardar y cargar sin salir del juego (D-021). Pide al juego su estado al abrirse y tras cada
  * acción; el juego no se pausa. Cargar pide una segunda pulsación: se pierde lo no guardado.
@@ -105,7 +108,9 @@ fun PanelPartidas(desde: Long) {
         vuelta++
         leyendo = false
     }
-    LaunchedEffect(desde) { delay(300); releer() }
+    // No se pregunta al juego mientras arranca: los motores aún no están listos y algunos (SCI)
+    // se cerraban. ScummVM además guarda la pregunta hasta 3 s después de arrancar (D-038).
+    LaunchedEffect(desde) { delay(maxOf(300L, desde + ESPERA_ARRANQUE_MS - System.currentTimeMillis())); releer() }
     LaunchedEffect(confirmar) { if (confirmar != null) { delay(4_000); confirmar = null } }
 
     val txtGuardando = stringResource(R.string.panel_guardando)

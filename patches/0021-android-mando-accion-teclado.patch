@@ -1,0 +1,141 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Big Whoop <bigwhoop@localhost>
+Date: Fri, 11 Dec 2026 16:32:55 +0100
+Subject: [PATCH] ANDROID: Big Whoop gamepad layer: "teclado" toggles the
+ keyboard
+
+Big Whoop (D-045): patch 0015 removed ScummVM's on-screen menu and
+keyboard icons, so the on-screen keyboard only appeared when a game
+asked for it. Some games never ask (naming a saved game in The Curse of
+Monkey Island) and there was no way to type.
+
+New action "teclado": each press shows or hides the on-screen keyboard
+(toggleScreenKeyboard, as a long press on the old icon did), even if
+Android reports a hardware keyboard. The game does not see the button.
+
+To test: The Curse of Monkey Island, save a game, press the button: the
+keyboard appears, type a name and Enter; press it again: it hides.
+---
+ backends/platform/android/events.cpp              |  6 ++++++
+ backends/platform/android/jni-android.cpp         | 15 +++++++++++++++
+ backends/platform/android/jni-android.h           |  2 ++
+ .../android/org/scummvm/scummvm/ScummVM.java      |  3 +++
+ .../org/scummvm/scummvm/ScummVMActivity.java      |  7 +++++++
+ 5 files changed, 33 insertions(+)
+
+diff --git a/backends/platform/android/events.cpp b/backends/platform/android/events.cpp
+index 4363e903ae..295ce1e642 100644
+--- a/backends/platform/android/events.cpp
++++ b/backends/platform/android/events.cpp
+@@ -115,6 +115,7 @@ enum {
+ //           cursor_lento nada   (no key: the button is left to ScummVM)
+ //           juego   the button is left to ScummVM too, even if [scummvm] gives it an action: a game
+ //                   section can hand back one button of the global profile (D-043)
++//           teclado shows or hides the on-screen keyboard, in any game (D-045)
+ //   bw_mando_cruceta=raton  the D-pad moves the mouse in every game (D-033). Engines bind the
+ //           D-pad in their own keymaps (to walk, or as arrow keys), and those win over the global
+ //           virtual mouse, so without a stick (Retroid Pocket Classic) there was no way to move the
+@@ -236,6 +237,11 @@ static BigWhoopPadResult bigWhoopTranslatePad(Common::Event &event, const Common
+ 		default: return kBigWhoopPadSwallow;
+ 		}
+ 		out.joystick.position = down ? Common::JOYAXIS_MAX : 0;
++	} else if (action == "teclado") {
++		// On press only; the game never sees the button
++		if (down)
++			JNI::toggleVirtualKeyboard();
++		return kBigWhoopPadSwallow;
+ 	} else if (action == "cursor_lento") {
+ 		// Same event the global VMOUSESLOW action sends: the virtual mouse watches for it.
+ 		out.type = Common::EVENT_CUSTOM_BACKEND_ACTION_AXIS;
+diff --git a/backends/platform/android/jni-android.cpp b/backends/platform/android/jni-android.cpp
+index 5f52a848bb..5b317664e0 100644
+--- a/backends/platform/android/jni-android.cpp
++++ b/backends/platform/android/jni-android.cpp
+@@ -96,6 +96,7 @@ jmethodID JNI::_MID_setTextInClipboard = 0;
+ jmethodID JNI::_MID_isConnectionLimited = 0;
+ jmethodID JNI::_MID_setWindowCaption = 0;
+ jmethodID JNI::_MID_showVirtualKeyboard = 0;
++jmethodID JNI::_MID_toggleVirtualKeyboard = 0;
+ jmethodID JNI::_MID_showOnScreenControls = 0;
+ jmethodID JNI::_MID_setTouchMode = 0;
+ jmethodID JNI::_MID_getTouchMode = 0;
+@@ -417,6 +418,19 @@ void JNI::setWindowCaption(const Common::U32String &caption) {
+ 	env->DeleteLocalRef(java_caption);
+ }
+ 
++void JNI::toggleVirtualKeyboard() {
++	JNIEnv *env = JNI::getEnv();
++
++	env->CallVoidMethod(_jobj, _MID_toggleVirtualKeyboard);
++
++	if (env->ExceptionCheck()) {
++		LOGE("Error trying to toggle virtual keyboard");
++
++		env->ExceptionDescribe();
++		env->ExceptionClear();
++	}
++}
++
+ void JNI::showVirtualKeyboard(bool enable) {
+ 	JNIEnv *env = JNI::getEnv();
+ 
+@@ -809,6 +823,7 @@ void JNI::create(JNIEnv *env, jobject self, jobject asset_manager,
+ 	FIND_METHOD(, isConnectionLimited, "()Z");
+ 	FIND_METHOD(, setWindowCaption, "(Ljava/lang/String;)V");
+ 	FIND_METHOD(, showVirtualKeyboard, "(Z)V");
++	FIND_METHOD(, toggleVirtualKeyboard, "()V");
+ 	FIND_METHOD(, showOnScreenControls, "(I)V");
+ 	FIND_METHOD(, setTouchMode, "(I)V");
+ 	FIND_METHOD(, getTouchMode, "()I");
+diff --git a/backends/platform/android/jni-android.h b/backends/platform/android/jni-android.h
+index 5763d61075..6b85a24ffb 100644
+--- a/backends/platform/android/jni-android.h
++++ b/backends/platform/android/jni-android.h
+@@ -89,6 +89,7 @@ public:
+ 	static bool setTextInClipboard(const Common::U32String &text);
+ 	static bool isConnectionLimited();
+ 	static void showVirtualKeyboard(bool enable);
++	static void toggleVirtualKeyboard();
+ 	static void showOnScreenControls(int enableMask);
+ 	static void setTouchMode(int touchMode);
+ 	static int getTouchMode();
+@@ -153,6 +154,7 @@ private:
+ 	static jmethodID _MID_isConnectionLimited;
+ 	static jmethodID _MID_setWindowCaption;
+ 	static jmethodID _MID_showVirtualKeyboard;
++	static jmethodID _MID_toggleVirtualKeyboard;
+ 	static jmethodID _MID_showOnScreenControls;
+ 	static jmethodID _MID_setTouchMode;
+ 	static jmethodID _MID_getTouchMode;
+diff --git a/backends/platform/android/org/scummvm/scummvm/ScummVM.java b/backends/platform/android/org/scummvm/scummvm/ScummVM.java
+index 3e27a10248..1fe7a773f6 100644
+--- a/backends/platform/android/org/scummvm/scummvm/ScummVM.java
++++ b/backends/platform/android/org/scummvm/scummvm/ScummVM.java
+@@ -111,6 +111,9 @@ public abstract class ScummVM implements SurfaceHolder.Callback,
+ 	abstract protected void setWindowCaption(String caption);
+ 	/** @noinspection unused */ @Keep
+ 	abstract protected void showVirtualKeyboard(boolean enable);
++
++	// Big Whoop (D-045): the gamepad layer's "teclado" action
++	abstract protected void toggleVirtualKeyboard();
+ 	/** @noinspection unused */ @Keep
+ 	abstract protected void showOnScreenControls(int enableMask);
+ 	/** @noinspection unused */ @Keep
+diff --git a/backends/platform/android/org/scummvm/scummvm/ScummVMActivity.java b/backends/platform/android/org/scummvm/scummvm/ScummVMActivity.java
+index da046f762d..a3fdbe4876 100644
+--- a/backends/platform/android/org/scummvm/scummvm/ScummVMActivity.java
++++ b/backends/platform/android/org/scummvm/scummvm/ScummVMActivity.java
+@@ -835,6 +835,13 @@ public class ScummVMActivity extends Activity {
+ 			});
+ 		}
+ 
++		@Override
++		protected void toggleVirtualKeyboard() {
++			// Big Whoop (D-045): shown even if Android reports a hardware keyboard (some
++			// handhelds report their built-in pad as one)
++			runOnUiThread(ScummVMActivity.this::toggleScreenKeyboard);
++		}
++
+ 		@Override
+ 		protected void showOnScreenControls(final int enableMask) {
+ 			runOnUiThread(new Runnable() {

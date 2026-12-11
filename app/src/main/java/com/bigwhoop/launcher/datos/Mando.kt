@@ -39,6 +39,10 @@ object Mando {
         "rueda_abajo" to "Rueda abajo",
         "cursor_lento" to "Cursor lento",
         "raton" to "Mover el ratón (solo la cruceta)",
+        // Saca o quita el teclado en pantalla en cualquier juego (D-045, parche 0021)
+        "teclado" to "Teclado en pantalla",
+        // Lo mismo que sin clave, pero en la sección de un juego quita el botón a la plantilla global (D-043)
+        "juego" to "Lo que haga el juego",
         "nada" to "Nada",
     )
 
@@ -51,7 +55,9 @@ object Mando {
             "x" to "punto",
             "y" to "esc",
             "l1" to "cursor_lento",
-            "r1" to "clic_medio",
+            // Para escribir donde el juego no saca el teclado solo, como al guardar partida (D-045).
+            // Antes era clic central, que casi ningún juego usa.
+            "r1" to "teclado",
             "l2" to "rueda_arriba",
             "r2" to "rueda_abajo",
             "select" to "f5",
@@ -75,6 +81,13 @@ object Mando {
     /** Motores 3D que se juegan con el mando propio de ScummVM, sin ratón (Grim Fandango, Monkey Island 4). */
     val MOTORES_SIN_RATON = setOf("grim")
 
+    /**
+     * Juegos (gameid de ScummVM) que se mueven con la cruceta y no usan el ratón al jugar: Crusader
+     * No Remorse y No Regret (D-043). Con cualquier plantilla que no sea la original, su cruceta va
+     * al juego en vez de mover el ratón; el resto de botones sigue la plantilla.
+     */
+    val JUEGOS_CRUCETA_DEL_JUEGO = setOf("remorse", "regret")
+
     fun plantilla(id: String?): Plantilla? = PLANTILLAS.firstOrNull { it.id == id }
 
     fun claveBoton(boton: String) = "${CLAVE}_$boton"
@@ -82,16 +95,20 @@ object Mando {
     /** Todas las claves que puede escribir el launcher (para "Restaurar"). */
     val CLAVES: List<String> = listOf(CLAVE) + BOTONES.map { claveBoton(it.first) }
 
-    /** Claves que deja la plantilla en una sección; null = quitar la clave. Sin plantilla, se quita todo. */
-    fun claves(p: Plantilla?): Map<String, String?> = buildMap {
+    /**
+     * Claves que deja la plantilla en una sección; null = quitar la clave. Sin plantilla, se quita todo,
+     * salvo en los juegos de [JUEGOS_CRUCETA_DEL_JUEGO], que guardan la cruceta para el juego.
+     */
+    fun claves(p: Plantilla?, gameId: String? = null): Map<String, String?> = buildMap {
         put(CLAVE, p?.id)
         BOTONES.forEach { (b, _) -> put(claveBoton(b), p?.botones?.get(b)) }
+        if (gameId in JUEGOS_CRUCETA_DEL_JUEGO && p?.id != ORIGINAL) put(claveBoton("cruceta"), "juego")
     }
 
     /** Escribe las claves en la sección. Devuelve true si algo cambió. */
-    private fun asegurar(editor: EditorIni, seccion: String, p: Plantilla?): Boolean {
+    private fun asegurar(editor: EditorIni, seccion: String, p: Plantilla?, gameId: String? = null): Boolean {
         var cambios = false
-        for ((clave, valor) in claves(p)) {
+        for ((clave, valor) in claves(p, gameId)) {
             if (editor.leer(seccion, clave) != valor) {
                 editor.poner(seccion, clave, valor)
                 cambios = true
@@ -109,7 +126,7 @@ object Mando {
 
     /** Guarda en la sección de un juego la plantilla elegida (null = "Recomendado"). */
     fun escribirJuego(editor: EditorIni, target: String, id: String?) {
-        asegurar(editor, target, paraJuego(id, editor.leer(target, "engineid")))
+        asegurar(editor, target, paraJuego(id, editor.leer(target, "engineid")), editor.leer(target, "gameid"))
     }
 
     /** Guarda la plantilla de todos los juegos en [scummvm]. */
@@ -123,7 +140,8 @@ object Mando {
      * Al arrancar el launcher, con ScummVM parado:
      * - [scummvm] lleva siempre una plantilla (Clásico si no hay ninguna), con sus botones al día;
      * - cada juego con plantilla propia conocida se pone al día (por si cambió la plantilla);
-     * - los juegos de motores sin ratón sin elección propia pasan a "original".
+     * - los juegos de motores sin ratón sin elección propia pasan a "original";
+     * - los de [JUEGOS_CRUCETA_DEL_JUEGO] sin elección propia guardan solo la cruceta para el juego.
      * Una plantilla desconocida (escrita a mano) no se toca. Devuelve true si algo cambió.
      */
     fun ponerAlDia(editor: EditorIni): Boolean {
@@ -132,10 +150,12 @@ object Mando {
         for (seccion in editor.secciones()) {
             if (seccion == "scummvm") continue
             val engineId = editor.leer(seccion, "engineid") ?: continue
+            val gameId = editor.leer(seccion, "gameid")
             val propia = editor.leer(seccion, CLAVE)
             when {
                 propia == null && engineId in MOTORES_SIN_RATON -> cambios = asegurar(editor, seccion, ORIGINAL_SCUMMVM) || cambios
-                propia != null && plantilla(propia) != null -> cambios = asegurar(editor, seccion, plantilla(propia)) || cambios
+                propia == null && gameId in JUEGOS_CRUCETA_DEL_JUEGO -> cambios = asegurar(editor, seccion, null, gameId) || cambios
+                propia != null && plantilla(propia) != null -> cambios = asegurar(editor, seccion, plantilla(propia), gameId) || cambios
             }
         }
         return cambios

@@ -1,0 +1,44 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Big Whoop <bigwhoop@localhost>
+Date: Tue, 8 Dec 2026 23:53:32 +0100
+Subject: [PATCH] ANDROID: Big Whoop gamepad layer: "juego" leaves a button to
+ the game
+
+Big Whoop (D-043): the "Classic" profile sends the D-pad as the virtual
+mouse in every game (bw_mando_cruceta=raton, patch 0016). Crusader: No
+Remorse and No Regret walk the Silencer with the D-pad (JOY_UP... in the
+ultima8 keymap) and do not use the mouse while playing, so the D-pad did
+nothing there.
+
+New action "juego": the button is left to ScummVM, as with no key. A
+game section can now set bw_mando_cruceta=juego and keep the rest of
+the global profile.
+
+To test: Crusader: No Remorse with the Classic profile: the D-pad walks
+the Silencer.
+---
+ backends/platform/android/events.cpp | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/backends/platform/android/events.cpp b/backends/platform/android/events.cpp
+index 772a33cac2..4363e903ae 100644
+--- a/backends/platform/android/events.cpp
++++ b/backends/platform/android/events.cpp
+@@ -113,6 +113,8 @@ enum {
+ //   bw_mando_<button>=<action>  button: a b x y l1 r1 l2 r2 select l3 r3
+ //   action: clic_izq clic_der clic_medio esc punto espacio intro f5 rueda_arriba rueda_abajo
+ //           cursor_lento nada   (no key: the button is left to ScummVM)
++//           juego   the button is left to ScummVM too, even if [scummvm] gives it an action: a game
++//                   section can hand back one button of the global profile (D-043)
+ //   bw_mando_cruceta=raton  the D-pad moves the mouse in every game (D-033). Engines bind the
+ //           D-pad in their own keymaps (to walk, or as arrow keys), and those win over the global
+ //           virtual mouse, so without a stick (Retroid Pocket Classic) there was no way to move the
+@@ -196,7 +198,7 @@ static BigWhoopPadResult bigWhoopTranslatePad(Common::Event &event, const Common
+ 	const Common::String profile = g_engine ? ConfMan.get("bw_mando") : Common::String();
+ 	const char *key = bigWhoopPadKey(button);
+ 	const Common::String action = (profile.empty() || profile == "original" || !key) ? Common::String() : ConfMan.get(key);
+-	if (action.empty()) {
++	if (action.empty() || action == "juego") {
+ 		// Left to ScummVM. L2/R2 as keys were never mapped by this backend.
+ 		return isTriggerKey ? kBigWhoopPadSwallow : kBigWhoopPadPass;
+ 	}

@@ -151,12 +151,15 @@ object MenuMotor {
     /**
      * Teclas para las pantallas que solo atienden al teclado (Fascination pide F1 o F2 al empezar,
      * otros juegos Esc, un número o S/N). De 5 en 5: cada grupo es una fila del panel.
+     * Ctrl+Alt+X salta las preguntas de edad y la protección anticopia de los Larry de Sierra
+     * (parche 0019 para las combinaciones, D-040).
      */
     val TECLAS: List<Tecla> =
         (1..10).map { Tecla("f$it", "F$it") } +
             listOf(Tecla("esc", "Esc"), Tecla("intro", "Intro"), Tecla("espacio", "Espacio"), Tecla("tab", "Tab"), Tecla("retroceso", "⌫")) +
             ((1..9) + 0).map { Tecla("$it", "$it") } +
-            listOf("s", "n", "y").map { Tecla(it, it.uppercase()) }
+            listOf("s", "n", "y").map { Tecla(it, it.uppercase()) } +
+            Tecla("ctrl+alt+x", "Ctrl+Alt+X")
 
     /** Teclas por fila en el panel. */
     const val TECLAS_POR_FILA = 5

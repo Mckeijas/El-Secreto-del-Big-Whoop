@@ -4,6 +4,108 @@ Registro de decisiones que se apartan del plan o lo concretan. La más reciente 
 
 ---
 
+## D-045 · R1 saca el teclado en pantalla en cualquier juego (0.0.46)
+
+- **Problema:** el teclado en pantalla solo salía cuando el juego lo pedía (Larry 2). En otros no
+  había forma de escribir: al guardar partida en The Curse of Monkey Island no salía.
+- **Causa:** el parche 0015 quitó los iconos de ScummVM, y con ellos el del teclado.
+- **Arreglo:**
+  - parche 0021: acción `teclado` de la capa de mando. Cada pulsación saca o quita el teclado
+    (`toggleScreenKeyboard`, lo que hacía la pulsación larga en el icono), aunque Android crea
+    que hay un teclado físico. El juego no ve el botón.
+  - plantillas Clásico y A↔B: **R1 = teclado** (antes clic central, que casi ningún juego usa).
+    Al abrir el launcher se pone al día en todos los juegos. R1 existe en la Odin 2 Portal y en la
+    Retroid Classic (que no tiene L3/R3).
+- Intro: la tecla del propio teclado en pantalla. En la Odin también R3.
+
+---
+
+## D-044 · En la Thor, X e Y de la pantalla principal van por su letra (0.0.46)
+
+- **Problema:** en la AYN Thor, X (ajustes del juego) abría «elegir carpeta de juegos», que es Y.
+- **Causa:** la Thor lleva las letras al estilo Nintendo (X arriba, Y a la izquierda) pero manda a
+  Android el botón por su sitio, como un mando de Xbox: la X llega como `BUTTON_Y` y al revés.
+  En la Odin 2 Portal y la Retroid Classic cada letra llega como ella misma.
+- **Arreglo:** `Consola.xyCruzados` reconoce la Thor (`thor` en fabricante, modelo, dispositivo o
+  producto de `Build`) y `Consola.segunLetra` cruza X e Y en la ruleta. Solo en la Thor; el pie
+  sigue diciendo X = Ajustes e Y = Buscar, que ahora coincide con la letra escrita.
+- Dentro de los juegos no se ha tocado: si allí también salen cruzados, se arregla aparte.
+
+---
+
+## D-043 · En Crusader la cruceta va al juego (0.0.46)
+
+- **Problema:** en Crusader: No Remorse y No Regret las direcciones del mando no hacían nada.
+- **Causa:** el motor ultima8 mueve al Silencer con la cruceta (`JOY_UP`… → «Move up»…) y no usa el
+  ratón al jugar. La plantilla Clásico convierte la cruceta en ratón (D-033, parche 0016) antes de
+  que llegue al mapa del juego.
+- **Arreglo:**
+  - parche 0020: acción nueva `juego`, que deja el botón a ScummVM aunque la global le dé otra;
+  - `Mando.JUEGOS_CRUCETA_DEL_JUEGO` (gameid `remorse` y `regret`): con cualquier plantilla que no
+    sea la original, el launcher pone `bw_mando_cruceta=juego` en la sección del juego. El resto de
+    botones sigue la plantilla (Y = menú del juego, L3 = Espacio = disparar, R3 = Intro = usar).
+  - Ultima 8, del mismo motor, sigue con la cruceta como ratón: se juega con el cursor.
+- Va por gameid de ScummVM, no por fichero ni por título: vale para cualquier copia que se importe.
+
+---
+
+## D-042 · Lector de Pistas más estable; los Ultima se quedan en la APK (0.0.46)
+
+- PDF: la proporción de cada página se calcula en segundo plano y con el cerrojo, igual que el
+  pintado; el `PdfRenderer` también se cierra con el cerrojo, después de la página en curso.
+- PDF: cada página pintada tiene un tope de 6 Mpx (unos 24 MB); con mucho zoom se ve algo menos nítida.
+- Word, RTF y HTML: el WebView se destruye al cerrar la guía (antes se quedaba en memoria).
+- Revisado el peso: recortar motores no compensa (de 1 a 4 MB cada uno) y rompería que valga para
+  cualquier juego. `ultima.dat` (15,6 MB) se deja dentro de la APK por decisión del usuario.
+
+---
+
+## D-041 · Guías en la carpeta de cada juego, en su formato y en español (0.0.46)
+
+- **Petición (8-dic-2026):** que las guías, manuales y códigos de la época vayan con su juego y estén en español. Así no hace falta importar una carpeta de guías aparte.
+- **Formatos:** no se pasan a PDF, porque cuesta demasiado. «Pistas» lee cada fichero tal cual:
+  - PDF, HTML y TXT, como antes;
+  - **Word (.docx), RTF e imágenes** (PNG, JPG, GIF, BMP, WebP), nuevos.
+  - `datos/Documentos.kt` convierte el Word y el RTF a HTML, con sus imágenes como `data:`, y la imagen va en una página HTML. Así todo se muestra con el mismo `WebView`.
+  - El .doc antiguo (binario) no se lee.
+- **Zoom:** en todos los lectores. Con L2/R2 (o −/+) y pellizcando con dos dedos. El PDF se vuelve a pintar a más resolución al acercar, y el texto aumenta el tamaño de letra.
+- **Qué cuenta como guía:** se añaden «código», «contraseña», «protección» y «respuesta» (y sus equivalentes en inglés). Una imagen, como un .txt, solo cuenta si su nombre dice lo que es; si no, cualquier captura de la carpeta saldría en Pistas.
+- **Las guías:**
+  - las 31 en español y los ficheros de códigos se movieron de `Big Whoop FINAL\guias` a la carpeta de su juego en `C:\Proyecto\roms`, como «Guía - X» o «Códigos - X»;
+  - las 35 en inglés se tradujeron a `Guía - X.txt` (UTF-8). En los juegos de escribir órdenes, la orden original va entre corchetes.
+  - Las de Gabriel Knight 1 y Goblins 3 ya estaban cortadas en el original, y lo indican.
+- **Aviso:** la pantalla de elegir la carpeta de juegos explica que las guías se leen de la carpeta de cada juego.
+
+---
+
+## D-040 · Ctrl+Alt+X en el menú de teclas: saltar la protección de los Larry (0.0.46)
+
+- **Petición (8-dic-2026):** los Larry de Sierra hacen preguntas de protección anticopia. Ctrl+Alt+X las salta, y el usuario tiene que poder elegir entre contestarlas o saltarlas.
+- **Arreglo:**
+  - parche `0019` (ScummVM): `bigWhoopMenuKeyByName` admite los prefijos `ctrl+`, `alt+` y `shift+`, que se pueden combinar;
+  - `MenuMotor.kt`: se añade la tecla «Ctrl+Alt+X» a las teclas del menú de pausa. Sale en todos los juegos, porque la lista es genérica, pero solo hace algo en los Larry.
+
+---
+
+## D-039 · Sin el aviso de proporción en los juegos de FM-Towns (0.0.46)
+
+- **Problema (8-dic-2026):** Zak McKracken e Indiana Jones y la Última Cruzada, en sus versiones de FM-Towns, muestran al arrancar un aviso en inglés. Dice que la corrección de proporción no se puede aplicar a 320×240 y manda a una pestaña del launcher de ScummVM que Big Whoop no enseña.
+- **Causa:** el perfil recomendado activa `aspect_ratio` para todos los juegos (D-034), porque casi todos son de 320×200. A 320×240 ScummVM no la aplica, así que la imagen es la misma con o sin ella.
+- **Arreglo:** parche `0018` (motor SCUMM): se quita ese aviso. Vale para cualquier juego SCUMM v3 de FM-Towns. No se recorta la imagen (`trim_fmtowns_to_200_pixels`), para no perder las 40 líneas de abajo.
+
+---
+
+## D-038 · No preguntar al juego mientras arranca: cierres en la Thor (0.0.46)
+
+- **Problema (8-dic-2026):** en la AYN Thor, muchos juegos entraban y se salían al momento: los de Sierra (SCI), los Discworld, los Crusader y Broken Sword 2. A veces arrancaban. En la Odin, con una sola pantalla, no pasaba. Parecía la memoria, pero no lo era.
+- **Causa (log de la Thor):** el panel de la segunda pantalla (pestaña Partidas, D-021) pide al juego su estado (`MENU_ACTION_PREPARE`) a los 300 ms de lanzarlo. El motor ya existe, pero aún no ha terminado de prepararse dentro de `run()`. SCI aborta en `getSciVersion()` (`g_sciVersion != SCI_VERSION_NONE`) o falla en `canLoadGameStateCurrently()`. Que arrancara a veces dependía de quién llegaba antes.
+- **Arreglo:**
+  - Parche `0017` (ScummVM): las órdenes del menú propio esperan hasta 3 s después de `engineInit()`. Sin juego en marcha se descartan.
+  - `PanelJuego.kt`: el panel pide las partidas a los 4 s de lanzar el juego, no a los 300 ms.
+- **De paso:** Drascula, Lure of the Temptress y Toonstruck no arrancaban porque su carpeta traía un `.dat` viejo (versiones 6, 6 y 3.5) que tapaba el de la APK (7, 7 y 4.6). Se movieron a `Big Whoop FINAL/a borrar/dat_antiguos/`. No es un fallo de la app.
+
+---
+
 ## D-037 · Código público en GitHub, con licencia GPLv3
 
 - **Decisión del usuario (7-dic-2026):** el proyecto se publica en https://github.com/Mckeijas/El-Secreto-del-Big-Whoop sin juegos.

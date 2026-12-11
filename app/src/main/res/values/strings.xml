@@ -74,7 +74,7 @@
 	<string name="pistas_clase_manual">Manual</string>
 	<string name="pistas_clase_otro">Otro</string>
 	<string name="pistas_ayuda_lista">▲▼ elegir · A abrir · B volver al menú</string>
-	<string name="pistas_ayuda_lector">▲▼ desplazar · L1/R1 página · B volver</string>
+	<string name="pistas_ayuda_lector">▲▼ desplazar · L1/R1 página · L2/R2 zoom · B volver</string>
 	<string name="pistas_no_abre">No se ha podido abrir este documento.</string>
 	<string name="pausa_op_estirado">Formato</string>
 	<string name="pausa_op_filtro">Filtro</string>
@@ -162,7 +162,7 @@
 	<string name="ajustes_ayuda">▲▼ · Elegir ajuste   ◀ ▶ · Cambiar valor   B · Volver. «Recomendado» usa el perfil de esta pantalla (16:9 o 4:3) y lo elegido para todos los juegos.</string>
 	<string name="ajustes_todos">Para todos los juegos</string>
 	<string name="ajustes_sonido_explicacion">Música: AdLib suena como las tarjetas FM de la época; General MIDI usa la soundfont elegida. Para añadir soundfonts, pon ficheros .sf2 o .sf3 en la carpeta «soundfonts» de tu carpeta de juegos. Para el Roland MT-32, pon sus ROM (MT32_CONTROL.ROM y MT32_PCM.ROM) en la carpeta «mt32».</string>
-	<string name="ajustes_mando_explicacion">Clásico: A clic · B clic derecho · X saltar frase · Y saltar escena (Esc) · L1 cursor lento · R1 clic central · L2/R2 rueda · Select menú del juego (F5) · L3 pausa · R3 Intro. Stick y cruceta mueven el cursor; Start abre el menú de pausa. «Original de ScummVM» deja los controles de cada motor.</string>
+	<string name="ajustes_mando_explicacion">Clásico: A clic · B clic derecho · X saltar frase · Y saltar escena (Esc) · L1 cursor lento · R1 teclado en pantalla · L2/R2 rueda · Select menú del juego (F5) · L3 pausa · R3 Intro. Stick y cruceta mueven el cursor; Start abre el menú de pausa. «Original de ScummVM» deja los controles de cada motor.</string>
 	<string name="ajustes_motor_abierto">ScummVM sigue abierto con un juego en segundo plano. Ciérralo para poder cambiar los ajustes; lo que no hayas guardado en ese juego se perderá.</string>
 	<string name="ajustes_cerrar_motor">Cerrar ScummVM</string>
 	<string name="volver">Volver</string>
@@ -199,7 +199,7 @@
 	<string name="permiso_texto">Big Whoop necesita el permiso «Acceso a todos los archivos» para leer tus juegos, sus capturas y sus vídeos. Se activa una sola vez en Ajustes.</string>
 	<string name="permiso_boton">Abrir Ajustes</string>
 	<string name="sin_carpeta_titulo">¿Dónde están tus juegos?</string>
-	<string name="sin_carpeta_texto">Elige la carpeta donde copiaste los juegos de ScummVM (la que tiene gamelist.xml y snaps). ScummVM la revisará entera para reconocerlos.</string>
+	<string name="sin_carpeta_texto">Elige la carpeta donde copiaste los juegos de ScummVM (la que tiene gamelist.xml y snaps). ScummVM la revisará entera para reconocerlos.\n\nSi dentro de la carpeta de cada juego hay guías, manuales o códigos (PDF, Word, RTF, HTML, TXT o imágenes), Big Whoop los enseñará en «Pistas». No hace falta importar otra carpeta aparte.</string>
 	<string name="elegir_carpeta">Elegir carpeta</string>
 	<string name="usar_sugerida">Usar %1$s</string>
 	<string name="carpeta_no_valida">No puedo abrir el selector de carpetas.</string>

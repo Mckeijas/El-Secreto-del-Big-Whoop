@@ -14,6 +14,8 @@ Pensado para consolas portátiles Android: AYN Odin 2 Portal, Retroid Pocket Cla
 - Detecta los juegos con ScummVM y elige la mejor versión de cada uno (voces de PC, idioma…).
 - Perfiles de mando: la cruceta mueve el ratón en todos los motores, también sin seta analógica.
 - Ajustes sencillos de imagen y sonido por juego o para todos, menú de pausa, guías y manuales.
+- Guías, manuales y códigos dentro de la carpeta de cada juego: los lee en PDF, Word (.docx), RTF,
+  HTML, TXT o imagen, con zoom (L2/R2 o pellizcando).
 - Refrescar a mano (botón ⟳ o Select): la colección no se vuelve a buscar sola.
 
 ## Cómo compilar
